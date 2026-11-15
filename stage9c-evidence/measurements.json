@@ -1,0 +1,3785 @@
+{
+  "referenceCommit": "516d6e5",
+  "frozenContract": "stage9c-evidence/comparison-contract.json",
+  "applicationHashes": {
+    "before": "8cc80080cc84349091508f3d2dde5277f674f632f2bd6161a3f1c9c068b48d78",
+    "after": "ed07e3a659a6816af6e81d48b3cdeb8baf0f4415005acfdb7004649c2378dbf0"
+  },
+  "changedRuntimeFiles": [
+    "src/scene/effects/Stage3BattleEffects.tsx",
+    "src/scene/effects/stage3/sharedResources.ts",
+    "src/scene/effects/stage4a/sharedResources.ts",
+    "src/scene/installations/RadarInstallations.tsx",
+    "src/scene/materials/SurfaceMaterial.ts",
+    "src/scene/materials/surfaceTextures.ts",
+    "src/scene/vehicles/Btr80Model.tsx",
+    "src/scene/vehicles/F35BModel.tsx",
+    "src/scene/vehicles/PantsirModel.tsx",
+    "src/scene/vehicles/Su30MkkGeometry.ts",
+    "src/scene/vehicles/SupportVehicleGeometry.ts",
+    "src/scene/vehicles/T72BModel.tsx",
+    "src/scene/vehicles/WaspModel.tsx",
+    "src/scene/vehicles/landingModelResources.ts",
+    "src/scene/vehicles/navalModelShared.ts",
+    "src/scene/world/WorldShell.tsx",
+    "src/scene/world/stage2/Stage2Structures.tsx",
+    "src/scene/world/stage2/environment/EnvironmentPrimitives.tsx",
+    "src/scene/world/stage2/stage2Materials.ts",
+    "src/scene/world/stage4c/ServiceEquipment.tsx",
+    "src/scene/world/stage4c/weathering.ts",
+    "src/scene/world/stage8a/RoadsideDetail.tsx"
+  ],
+  "startup": {
+    "before": {
+      "meta": {
+        "viewport": [1280, 720],
+        "buffer": [1280, 720],
+        "dpr": 1,
+        "aa": true,
+        "shadows": [true, 1],
+        "tone": [4, 1.12],
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "visible": "visible",
+        "focus": true,
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+      },
+      "readyAt": 4843.699999988079,
+      "jobs": 9,
+      "lifecycle": {
+        "disposed": false,
+        "scheduledFrames": 0,
+        "timers": 0,
+        "observers": 1,
+        "listeners": 0,
+        "attachments": 1,
+        "channels": 0,
+        "peakChannels": 1
+      },
+      "paused": true,
+      "t": 0,
+      "preset": "overview",
+      "guide": null
+    },
+    "after": {
+      "meta": {
+        "viewport": [1280, 720],
+        "buffer": [1280, 720],
+        "dpr": 1,
+        "aa": true,
+        "shadows": [true, 1],
+        "tone": [4, 1.12],
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "visible": "visible",
+        "focus": true,
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+      },
+      "readyAt": 8159.0999999940395,
+      "jobs": 9,
+      "lifecycle": {
+        "disposed": false,
+        "scheduledFrames": 0,
+        "timers": 0,
+        "observers": 1,
+        "listeners": 0,
+        "attachments": 1,
+        "channels": 0,
+        "peakChannels": 1
+      },
+      "paused": true,
+      "t": 0,
+      "preset": "overview",
+      "guide": null
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "wasp-opening",
+      "pose": {
+        "time": 0,
+        "preset": "wasp",
+        "cue": 0,
+        "position": [-4540, 130.00000000000003, -3020],
+        "target": [-4800, 18, -2700],
+        "quaternion": [-0.04424183734598555, 0.9340927095287734, 0.12461063382924935, 0.33164085962094386],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [151, 248440, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 304
+        },
+        "gpu": {
+          "geometries": 1003,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [151, 248440, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 317
+        },
+        "gpu": {
+          "geometries": 1169,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "f35-lift",
+      "pose": {
+        "time": 14.7,
+        "preset": "f35-02",
+        "cue": 11,
+        "position": [-4741.924655709084, 43.95300976754962, -2769.2868957404544],
+        "target": [-4661.873422114591, 14.95300976754961, -2774.653458886454],
+        "quaternion": [-0.12602896099914132, -0.6728029690350955, -0.11786297693274313, 0.7194172534180626],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1222, 603078, 0, 0],
+        "shadow": [14, 380, 0, 0],
+        "scene": {
+          "lights": 9,
+          "meshes": 2742,
+          "geometries": 1174,
+          "materials": 309
+        },
+        "gpu": {
+          "geometries": 1004,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [1222, 603078, 0, 0],
+        "shadow": [14, 380, 0, 0],
+        "scene": {
+          "lights": 9,
+          "meshes": 2742,
+          "geometries": 1174,
+          "materials": 322
+        },
+        "gpu": {
+          "geometries": 1170,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "f35-close",
+      "pose": {
+        "time": 2,
+        "preset": "f35-01",
+        "cue": null,
+        "position": [-4733.439122094245, 21.882647464144654, -2724.3857191462034],
+        "target": [-4729.397193987459, 15.800934695257222, -2740.8986106851294],
+        "quaternion": [-0.16970334838161227, -0.117976843099239, -0.02046737882176525, 0.9781939094292975],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [78, 236702, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 304
+        },
+        "gpu": {
+          "geometries": 1003,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [78, 236702, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 317
+        },
+        "gpu": {
+          "geometries": 1169,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "radar-guided",
+      "pose": {
+        "time": 24.8,
+        "preset": "radar-hill",
+        "cue": 21.5,
+        "position": [3800, 1500, 2050],
+        "target": [3800, 165, 3750],
+        "quaternion": [0, 0.9451134450288439, 0.3267423694988308, 0],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [262, 445760, 0, 0],
+        "shadow": [78, 25692, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 305
+        },
+        "gpu": {
+          "geometries": 1006,
+          "textures": 7,
+          "programs": 417
+        }
+      },
+      "candidate": {
+        "submitted": [262, 445760, 0, 0],
+        "shadow": [78, 25692, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 1170,
+          "textures": 9,
+          "programs": 422
+        }
+      }
+    },
+    {
+      "id": "search-intact",
+      "pose": {
+        "time": 37,
+        "preset": "search-radar",
+        "cue": null,
+        "position": [3655, 259, 4264],
+        "target": [3550, 220, 4150],
+        "quaternion": [-0.11452953966435783, 0.36087218381248, 0.04470698346867432, 0.9244758174900053],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1253, 533589, 0, 0],
+        "shadow": [9, 14060, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2758,
+          "geometries": 1190,
+          "materials": 326
+        },
+        "gpu": {
+          "geometries": 1195,
+          "textures": 7,
+          "programs": 417
+        }
+      },
+      "candidate": {
+        "submitted": [1253, 533589, 0, 0],
+        "shadow": [9, 14060, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2758,
+          "geometries": 1190,
+          "materials": 339
+        },
+        "gpu": {
+          "geometries": 1188,
+          "textures": 9,
+          "programs": 422
+        }
+      }
+    },
+    {
+      "id": "search-wreck",
+      "pose": {
+        "time": 52,
+        "preset": "search-radar",
+        "cue": null,
+        "position": [3655, 259, 4264],
+        "target": [3550, 220, 4150],
+        "quaternion": [-0.11452953966435783, 0.36087218381248, 0.04470698346867432, 0.9244758174900053],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1217, 534187, 0, 0],
+        "shadow": [9, 14060, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2782,
+          "geometries": 1210,
+          "materials": 356
+        },
+        "gpu": {
+          "geometries": 1211,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [1217, 534187, 0, 0],
+        "shadow": [9, 14060, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2782,
+          "geometries": 1210,
+          "materials": 369
+        },
+        "gpu": {
+          "geometries": 1204,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "pantsir-intact",
+      "pose": {
+        "time": 114,
+        "preset": "secondary-pantsir",
+        "cue": null,
+        "position": [5411.628421577729, 63.87428308797557, -1727.3364002168448],
+        "target": [5444.750578485397, 44.87428308797557, -1746.38693096493],
+        "quaternion": [-0.1979504213053885, -0.4874436179801288, -0.11450384710015353, 0.8426762242965717],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [179, 376385, 0, 0],
+        "shadow": [33, 2618, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2701,
+          "geometries": 1050,
+          "materials": 380
+        },
+        "gpu": {
+          "geometries": 1038,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [179, 376385, 0, 0],
+        "shadow": [33, 2618, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2701,
+          "geometries": 1050,
+          "materials": 389
+        },
+        "gpu": {
+          "geometries": 1031,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "pantsir-wreck",
+      "pose": {
+        "time": 145,
+        "preset": "secondary-pantsir",
+        "cue": null,
+        "position": [5402.732894146776, 63.74563047323964, -1725.2350551603265],
+        "target": [5432, 44.74563047323965, -1749.8],
+        "quaternion": [-0.207263073295477, -0.4113581002014211, -0.09663083743726938, 0.8823202440740909],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [189, 376931, 0, 0],
+        "shadow": [33, 2618, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2784,
+          "geometries": 1056,
+          "materials": 389
+        },
+        "gpu": {
+          "geometries": 1038,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [189, 376931, 0, 0],
+        "shadow": [33, 2618, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2784,
+          "geometries": 1056,
+          "materials": 398
+        },
+        "gpu": {
+          "geometries": 1031,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "harbor-intact",
+      "pose": {
+        "time": 32,
+        "preset": "harbor",
+        "cue": null,
+        "position": [-4650, 650, 2700],
+        "target": [-3890, 40, 3560],
+        "quaternion": [0.08561906921189041, 0.9074729359863275, 0.22618004596543792, -0.34351831428137336],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [388, 344032, 0, 0],
+        "shadow": [121, 2180, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 305
+        },
+        "gpu": {
+          "geometries": 1003,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [388, 344032, 0, 0],
+        "shadow": [121, 2180, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 996,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "harbor-damaged",
+      "pose": {
+        "time": 65,
+        "preset": "harbor",
+        "cue": null,
+        "position": [-4650, 650, 2700],
+        "target": [-3890, 40, 3560],
+        "quaternion": [0.08561906921189041, 0.9074729359863275, 0.22618004596543792, -0.34351831428137336],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [408, 344468, 0, 0],
+        "shadow": [131, 2488, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2783,
+          "geometries": 1211,
+          "materials": 357
+        },
+        "gpu": {
+          "geometries": 1003,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [408, 344468, 0, 0],
+        "shadow": [131, 2488, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2783,
+          "geometries": 1211,
+          "materials": 370
+        },
+        "gpu": {
+          "geometries": 996,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "warehouse-close",
+      "pose": {
+        "time": 32,
+        "preset": "harbor",
+        "cue": null,
+        "position": [-3660, 67, 4060],
+        "target": [-3620, 26, 4245],
+        "quaternion": [0.01131309959713673, 0.9886868821619268, 0.10585523964765237, -0.10566423736331813],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [144, 251907, 0, 0],
+        "shadow": [67, 960, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 305
+        },
+        "gpu": {
+          "geometries": 1143,
+          "textures": 7,
+          "programs": 405
+        }
+      },
+      "candidate": {
+        "submitted": [144, 251907, 0, 0],
+        "shadow": [67, 960, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 996,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "talwar-intact",
+      "pose": {
+        "time": 32,
+        "preset": "talwar",
+        "cue": null,
+        "position": [-3950, 142, 3640],
+        "target": [-3766, 43, 3847],
+        "quaternion": [0.06070234426607031, 0.9209851130828145, 0.1596592647536161, -0.3501579158876372],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [211, 284152, 0, 0],
+        "shadow": [38, 684, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 305
+        },
+        "gpu": {
+          "geometries": 1003,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [211, 284152, 0, 0],
+        "shadow": [38, 684, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 996,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "talwar-aftermath",
+      "pose": {
+        "time": 150,
+        "preset": "talwar",
+        "cue": null,
+        "position": [-3950, 142, 3640],
+        "target": [-3766, 43, 3847],
+        "quaternion": [0.06070234426607031, 0.9209851130828145, 0.1596592647536161, -0.3501579158876372],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [242, 292950, 0, 0],
+        "shadow": [38, 684, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2776,
+          "geometries": 1055,
+          "materials": 381
+        },
+        "gpu": {
+          "geometries": 1006,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [242, 292950, 0, 0],
+        "shadow": [38, 684, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2776,
+          "geometries": 1055,
+          "materials": 390
+        },
+        "gpu": {
+          "geometries": 999,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "molniya-close",
+      "pose": {
+        "time": 100,
+        "preset": "molniya",
+        "cue": null,
+        "position": [-4503.895800551446, 29.159757721750125, 3403.273739257443],
+        "target": [-4466.5130425026655, 3.188149911694064, 3458.8975200389305],
+        "quaternion": [0.053591203741574785, 0.940253480864878, 0.17581757737030873, -0.28659998969058764],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [249, 260602, 0, 0],
+        "shadow": [14, 540, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2764,
+          "geometries": 1127,
+          "materials": 376
+        },
+        "gpu": {
+          "geometries": 1005,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [249, 260602, 0, 0],
+        "shadow": [14, 540, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2764,
+          "geometries": 1127,
+          "materials": 387
+        },
+        "gpu": {
+          "geometries": 998,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "bay-pass",
+      "pose": {
+        "time": 58,
+        "preset": "inspection-bay",
+        "cue": 53,
+        "position": [4397.230313581159, 49.36963547700951, 209.87631869817645],
+        "target": [4358.34334929888, 45.76729691853704, 230.16927336004582],
+        "quaternion": [-0.021231211870745014, 0.8544547021754015, 0.035027616627822174, 0.5179087406543935],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1554, 570625, 0, 0],
+        "shadow": [134, 10242, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2783,
+          "geometries": 1211,
+          "materials": 357
+        },
+        "gpu": {
+          "geometries": 1177,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [1554, 570625, 0, 0],
+        "shadow": [134, 10242, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2783,
+          "geometries": 1211,
+          "materials": 370
+        },
+        "gpu": {
+          "geometries": 1170,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "convoy",
+      "pose": {
+        "time": 67,
+        "preset": "support-convoy",
+        "cue": 64,
+        "position": [4320.353573108596, 180.49991134993166, 417.11541946107513],
+        "target": [4243.429588977789, 45.49991134993168, 167.70070324440275],
+        "quaternion": [-0.23376751925276307, 0.1447994626014782, 0.03523029099676564, 0.960804188775744],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [481, 437592, 0, 0],
+        "shadow": [134, 10242, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2783,
+          "geometries": 1211,
+          "materials": 357
+        },
+        "gpu": {
+          "geometries": 1177,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [481, 437592, 0, 0],
+        "shadow": [134, 10242, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2783,
+          "geometries": 1211,
+          "materials": 370
+        },
+        "gpu": {
+          "geometries": 1170,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "convoy-close",
+      "pose": {
+        "time": 58,
+        "preset": "support-convoy",
+        "cue": null,
+        "position": [4299.121412430386, 52.13117423278722, 176.84954582669184],
+        "target": [4307.584807539066, 47.18815982044626, 190.1641074700114],
+        "quaternion": [0.04224475692009361, 0.9491478696974985, 0.14520844191249938, -0.2761307848806554],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [450, 454660, 0, 0],
+        "shadow": [134, 10242, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2783,
+          "geometries": 1211,
+          "materials": 357
+        },
+        "gpu": {
+          "geometries": 1177,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [450, 454660, 0, 0],
+        "shadow": [134, 10242, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2783,
+          "geometries": 1211,
+          "materials": 370
+        },
+        "gpu": {
+          "geometries": 1170,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "btr-intact",
+      "pose": {
+        "time": 92,
+        "preset": "btr",
+        "cue": null,
+        "position": [1198.9987807796265, 70.47678838686161, 1085.7020166473362],
+        "target": [1134.5007241535634, 48.476788386861614, 1093.7643172781216],
+        "quaternion": [-0.1075138856143035, 0.7397194857147386, 0.12178989947368257, 0.6530107711517684],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1181, 463407, 0, 0],
+        "shadow": [60, 19916, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2817,
+          "geometries": 1180,
+          "materials": 374
+        },
+        "gpu": {
+          "geometries": 1137,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [1181, 463407, 0, 0],
+        "shadow": [60, 19916, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2817,
+          "geometries": 1180,
+          "materials": 386
+        },
+        "gpu": {
+          "geometries": 1130,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "btr-wreck",
+      "pose": {
+        "time": 146,
+        "preset": "btr",
+        "cue": null,
+        "position": [710.343810149246, 69.09882674664084, 1302.9688888011679],
+        "target": [768.7312264791908, 47.09882674664083, 1331.5330204055717],
+        "quaternion": [-0.08600608176262753, -0.8370956457604528, -0.1378222373695023, 0.5223780859063627],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [523, 492536, 0, 0],
+        "shadow": [58, 17212, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2776,
+          "geometries": 1055,
+          "materials": 381
+        },
+        "gpu": {
+          "geometries": 1038,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [523, 492536, 0, 0],
+        "shadow": [58, 17212, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2776,
+          "geometries": 1055,
+          "materials": 390
+        },
+        "gpu": {
+          "geometries": 1031,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "t72-intact",
+      "pose": {
+        "time": 124,
+        "preset": "t72",
+        "cue": null,
+        "position": [5893.666666666666, 83.67914739071392, 204.33333333333331],
+        "target": [6000.666666666666, 47.67914739071392, 250.33333333333331],
+        "quaternion": [-0.08213424321677128, -0.8257871319300873, -0.12471269628126536, 0.5438532175285403],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [486, 347050, 0, 0],
+        "shadow": [69, 5748, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2717,
+          "geometries": 1051,
+          "materials": 383
+        },
+        "gpu": {
+          "geometries": 1038,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [486, 347050, 0, 0],
+        "shadow": [69, 5748, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2717,
+          "geometries": 1051,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1031,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "t72-wreck",
+      "pose": {
+        "time": 152,
+        "preset": "t72",
+        "cue": null,
+        "position": [5896.666666666666, 83.7045975904066, 204.33333333333331],
+        "target": [6003.666666666666, 47.70459759040661, 250.33333333333331],
+        "quaternion": [-0.08213424321677128, -0.8257871319300873, -0.12471269628126536, 0.5438532175285403],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [517, 348750, 0, 0],
+        "shadow": [79, 6056, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2800,
+          "geometries": 1056,
+          "materials": 382
+        },
+        "gpu": {
+          "geometries": 1038,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [517, 348750, 0, 0],
+        "shadow": [79, 6056, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2800,
+          "geometries": 1056,
+          "materials": 391
+        },
+        "gpu": {
+          "geometries": 1031,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "su30-intact",
+      "pose": {
+        "time": 116,
+        "preset": "su30",
+        "cue": null,
+        "position": [3807.155472876394, 1174.8578647102527, 3052.318280431504],
+        "target": [3793.3454952202833, 1159.819708836502, 3061.2702849586753],
+        "quaternion": [-0.17276000427528118, 0.8191032426600326, 0.3178694537128087, 0.44517734576564555],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [317, 485071, 0, 0],
+        "shadow": [51, 16080, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2743,
+          "geometries": 1061,
+          "materials": 393
+        },
+        "gpu": {
+          "geometries": 1041,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [317, 485071, 0, 0],
+        "shadow": [51, 16080, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2743,
+          "geometries": 1061,
+          "materials": 402
+        },
+        "gpu": {
+          "geometries": 1034,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "su30-damaged",
+      "pose": {
+        "time": 140,
+        "preset": "su30",
+        "cue": null,
+        "position": [1307.6211079531074, 944.9153086315108, -2069.2556059202575],
+        "target": [1292.7278218545325, 928.3382393369203, -2069.8807481347544],
+        "quaternion": [-0.2937911403645128, 0.6321914547799596, 0.28171802431354803, 0.6592842218067929],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [110, 322768, 0, 0],
+        "shadow": [31, 6846, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2776,
+          "geometries": 1055,
+          "materials": 381
+        },
+        "gpu": {
+          "geometries": 1041,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [110, 322768, 0, 0],
+        "shadow": [31, 6846, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2776,
+          "geometries": 1055,
+          "materials": 390
+        },
+        "gpu": {
+          "geometries": 1034,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "fuel-intact",
+      "pose": {
+        "time": 82,
+        "preset": "fuel-storage",
+        "cue": null,
+        "position": [-2000.0000000000002, 899.9999999999999, 900.0000000000002],
+        "target": [-550, 120, 1950],
+        "quaternion": [0.09275912426705211, 0.8719182656577279, 0.18169602111312527, -0.445130136914238],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1773, 548189, 0, 0],
+        "shadow": [549, 32072, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2838,
+          "geometries": 1219,
+          "materials": 374
+        },
+        "gpu": {
+          "geometries": 1214,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [1773, 548189, 0, 0],
+        "shadow": [549, 32072, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2838,
+          "geometries": 1219,
+          "materials": 387
+        },
+        "gpu": {
+          "geometries": 1207,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "fuel-busy",
+      "pose": {
+        "time": 98,
+        "preset": "fuel-storage",
+        "cue": null,
+        "position": [-2000.0000000000002, 899.9999999999999, 900.0000000000002],
+        "target": [-550, 120, 1950],
+        "quaternion": [0.09275912426705211, 0.8719182656577279, 0.18169602111312527, -0.445130136914238],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1646, 544565, 0, 0],
+        "shadow": [489, 30788, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2771,
+          "geometries": 1126,
+          "materials": 374
+        },
+        "gpu": {
+          "geometries": 1119,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [1646, 544565, 0, 0],
+        "shadow": [489, 30788, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2771,
+          "geometries": 1126,
+          "materials": 385
+        },
+        "gpu": {
+          "geometries": 1112,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "tank-close",
+      "pose": {
+        "time": 82,
+        "preset": "fuel-storage",
+        "cue": null,
+        "position": [-910, 61.000000000000014, 2412],
+        "target": [-781, 42, 2520],
+        "quaternion": [0.023778907245204525, 0.9046410673548505, 0.0509202070375618, -0.42245264271933786],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [465, 445127, 0, 0],
+        "shadow": [91, 11408, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2838,
+          "geometries": 1219,
+          "materials": 374
+        },
+        "gpu": {
+          "geometries": 1214,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [465, 445127, 0, 0],
+        "shadow": [91, 11408, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2838,
+          "geometries": 1219,
+          "materials": 387
+        },
+        "gpu": {
+          "geometries": 1207,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "tank-aftermath",
+      "pose": {
+        "time": 165,
+        "preset": "fuel-storage",
+        "cue": null,
+        "position": [-910, 61.000000000000014, 2412],
+        "target": [-781, 42, 2520],
+        "quaternion": [0.023778907245204525, 0.9046410673548505, 0.0509202070375618, -0.42245264271933786],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [425, 448603, 0, 0],
+        "shadow": [79, 10960, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2806,
+          "geometries": 1057,
+          "materials": 388
+        },
+        "gpu": {
+          "geometries": 1041,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [425, 448603, 0, 0],
+        "shadow": [79, 10960, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2806,
+          "geometries": 1057,
+          "materials": 397
+        },
+        "gpu": {
+          "geometries": 1034,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "industrial",
+      "pose": {
+        "time": 113,
+        "preset": "industrial",
+        "cue": null,
+        "position": [400.0000000000003, 2600, -250],
+        "target": [400, 100, 2280],
+        "quaternion": [-2.1340247281369672e-17, 0.9250166124538624, 0.3799266596125903, 5.1957615370474924e-17],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1627, 557381, 0, 0],
+        "shadow": [567, 41260, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2701,
+          "geometries": 1050,
+          "materials": 380
+        },
+        "gpu": {
+          "geometries": 1041,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [1627, 557381, 0, 0],
+        "shadow": [567, 41260, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2701,
+          "geometries": 1050,
+          "materials": 389
+        },
+        "gpu": {
+          "geometries": 1034,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "ammo-intact",
+      "pose": {
+        "time": 112,
+        "preset": "ammunition",
+        "cue": null,
+        "position": [1800.0000000000002, 1000, 949.9999999999998],
+        "target": [1800, 85, 2100],
+        "quaternion": [-3.259877751232533e-17, 0.9440671864859412, 0.32975316131997734, 9.332870698115635e-17],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [424, 494489, 0, 0],
+        "shadow": [190, 27520, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2705,
+          "geometries": 1049,
+          "materials": 383
+        },
+        "gpu": {
+          "geometries": 1041,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [424, 494489, 0, 0],
+        "shadow": [190, 27520, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2705,
+          "geometries": 1049,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1034,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "ammo-aftermath",
+      "pose": {
+        "time": 144,
+        "preset": "ammunition",
+        "cue": null,
+        "position": [1800.0000000000002, 1000, 949.9999999999998],
+        "target": [1800, 85, 2100],
+        "quaternion": [-3.259877751232533e-17, 0.9440671864859412, 0.32975316131997734, 9.332870698115635e-17],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [429, 494641, 0, 0],
+        "shadow": [190, 27520, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2784,
+          "geometries": 1056,
+          "materials": 389
+        },
+        "gpu": {
+          "geometries": 1041,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [429, 494641, 0, 0],
+        "shadow": [190, 27520, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2784,
+          "geometries": 1056,
+          "materials": 398
+        },
+        "gpu": {
+          "geometries": 1034,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "bunker-close",
+      "pose": {
+        "time": 112,
+        "preset": "ammunition",
+        "cue": null,
+        "position": [1250, 58.000000000000014, 2428],
+        "target": [1300, 34, 2354],
+        "quaternion": [-0.1251534358921566, -0.290236520573606, -0.03831811294435981, 0.9479615508184379],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1188, 616066, 0, 0],
+        "shadow": [6, 14108, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2705,
+          "geometries": 1049,
+          "materials": 383
+        },
+        "gpu": {
+          "geometries": 994,
+          "textures": 7,
+          "programs": 405
+        }
+      },
+      "candidate": {
+        "submitted": [1188, 616066, 0, 0],
+        "shadow": [6, 14108, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2705,
+          "geometries": 1049,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1034,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "shore-break",
+      "pose": {
+        "time": 158,
+        "preset": "shore-break",
+        "cue": 152,
+        "position": [5540, 12.499999999999995, -2987],
+        "target": [5501, 0.3, -2925],
+        "quaternion": [-0.022839044643233847, 0.9575789044922202, 0.07920238700311241, 0.2761304068810116],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1999, 709839, 0, 0],
+        "shadow": [51, 7438, 0, 0],
+        "scene": {
+          "lights": 14,
+          "meshes": 2798,
+          "geometries": 1059,
+          "materials": 387
+        },
+        "gpu": {
+          "geometries": 1042,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [1999, 709839, 0, 0],
+        "shadow": [51, 7438, 0, 0],
+        "scene": {
+          "lights": 14,
+          "meshes": 2798,
+          "geometries": 1059,
+          "materials": 396
+        },
+        "gpu": {
+          "geometries": 1035,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "unloading",
+      "pose": {
+        "time": 168.75,
+        "preset": "lav-east",
+        "cue": 164,
+        "position": [5482.3907773276815, 18.316522037936533, -2846.6497094168058],
+        "target": [5455.194773181677, 5.316522037936536, -2854.419996315664],
+        "quaternion": [-0.17064718614712446, 0.5882777818475755, 0.1287194135933334, 0.779897494423949],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [248, 422826, 0, 0],
+        "shadow": [50, 6742, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2806,
+          "geometries": 1057,
+          "materials": 388
+        },
+        "gpu": {
+          "geometries": 1042,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [248, 422826, 0, 0],
+        "shadow": [50, 6742, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2806,
+          "geometries": 1057,
+          "materials": 397
+        },
+        "gpu": {
+          "geometries": 1035,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "last-ramp",
+      "pose": {
+        "time": 186.75,
+        "preset": "lcac-east",
+        "cue": 173,
+        "position": [5494.387763909727, 29.64084591358545, -2848.0531838930056],
+        "target": [5450, 3.640845913585453, -2860],
+        "quaternion": [-0.2020309711326738, 0.5882807900385958, 0.15484464418799618, 0.7675495651363807],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [200, 412470, 0, 0],
+        "shadow": [50, 6742, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2727,
+          "geometries": 1055,
+          "materials": 367
+        },
+        "gpu": {
+          "geometries": 1042,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [200, 412470, 0, 0],
+        "shadow": [50, 6742, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2727,
+          "geometries": 1055,
+          "materials": 376
+        },
+        "gpu": {
+          "geometries": 1035,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "lcac-close",
+      "pose": {
+        "time": 187.9,
+        "preset": "lcac-east",
+        "cue": null,
+        "position": [5445.500321597406, 14.275795330099935, -2837.7143376768513],
+        "target": [5452.409105628998, 5.188548723306034, -2855.7290719883013],
+        "quaternion": [-0.2146622149253901, -0.17769069434813406, -0.039750779303380376, 0.959565540320294],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [141, 354159, 0, 0],
+        "shadow": [50, 6742, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2727,
+          "geometries": 1055,
+          "materials": 367
+        },
+        "gpu": {
+          "geometries": 1042,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [141, 354159, 0, 0],
+        "shadow": [50, 6742, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2727,
+          "geometries": 1055,
+          "materials": 376
+        },
+        "gpu": {
+          "geometries": 1035,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "lav-close",
+      "pose": {
+        "time": 207,
+        "preset": "lav-east",
+        "cue": null,
+        "position": [5526.859017728707, 12.688662340153796, -2711.4693338731213],
+        "target": [5529.543905153062, 9.890280404231786, -2720.344886704311],
+        "quaternion": [-0.14445072529185055, -0.1447798890989816, -0.02137024867413657, 0.9786296971514559],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [137, 355939, 0, 0],
+        "shadow": [50, 6742, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2727,
+          "geometries": 1055,
+          "materials": 367
+        },
+        "gpu": {
+          "geometries": 1042,
+          "textures": 7,
+          "programs": 416
+        }
+      },
+      "candidate": {
+        "submitted": [137, 355939, 0, 0],
+        "shadow": [50, 6742, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2727,
+          "geometries": 1055,
+          "materials": 376
+        },
+        "gpu": {
+          "geometries": 1035,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "btr-wreck-close",
+      "pose": {
+        "time": 146,
+        "preset": "btr",
+        "cue": null,
+        "position": [709.7026080240927, 51.00348225019859, 1327.9853356686617],
+        "target": [720.6157580781891, 46.96817652098055, 1331.0560788309135],
+        "quaternion": [-0.10273452565635294, -0.7855156951529289, -0.13563150302149976, 0.594991432959084],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [816, 544610, 0, 0],
+        "shadow": [58, 17212, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2776,
+          "geometries": 1055,
+          "materials": 381
+        },
+        "gpu": {
+          "geometries": 1003,
+          "textures": 7,
+          "programs": 405
+        }
+      },
+      "candidate": {
+        "submitted": [816, 544610, 0, 0],
+        "shadow": [58, 17212, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2776,
+          "geometries": 1055,
+          "materials": 390
+        },
+        "gpu": {
+          "geometries": 1035,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "t72-wreck-close",
+      "pose": {
+        "time": 164,
+        "preset": "t72",
+        "cue": null,
+        "position": [6084.214223782457, 54.93631655030293, 259.8692543555501],
+        "target": [6075.000036634468, 49.41922344575967, 249.99806198189842],
+        "quaternion": [-0.17929547565882015, 0.35985673669022045, 0.07067769892096945, 0.9128860412681201],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0.0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [796, 470536, 0, 0],
+        "shadow": [69, 5748, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2790,
+          "geometries": 1056,
+          "materials": 387
+        },
+        "gpu": {
+          "geometries": 1003,
+          "textures": 7,
+          "programs": 405
+        }
+      },
+      "candidate": {
+        "submitted": [796, 470536, 0, 0],
+        "shadow": [69, 5748, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2790,
+          "geometries": 1056,
+          "materials": 396
+        },
+        "gpu": {
+          "geometries": 1035,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    },
+    {
+      "id": "bay-close",
+      "pose": {
+        "time": 58,
+        "preset": "inspection-bay",
+        "cue": null,
+        "position": [4393, 53, 233],
+        "target": [4357, 45, 227],
+        "quaternion": [-0.08216481815887251, 0.6426163579625802, 0.06960404317444732, 0.7585831769223452],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxCameraMatrixValueDelta": 0,
+      "deltas": {
+        "submittedDraws": 0,
+        "submittedTriangleIncreasePercent": 0.0,
+        "shadowDraws": 0,
+        "shadowTriangles": 0,
+        "addedLights": 0
+      },
+      "reference": {
+        "submitted": [1348, 521319, 0, 0],
+        "shadow": [134, 10242, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2783,
+          "geometries": 1211,
+          "materials": 357
+        },
+        "gpu": {
+          "geometries": 1176,
+          "textures": 7,
+          "programs": 405
+        }
+      },
+      "candidate": {
+        "submitted": [1348, 521319, 0, 0],
+        "shadow": [134, 10242, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2783,
+          "geometries": 1211,
+          "materials": 370
+        },
+        "gpu": {
+          "geometries": 1206,
+          "textures": 9,
+          "programs": 421
+        }
+      }
+    }
+  ],
+  "separate1xPacing": {
+    "fuel-pacing": {
+      "before": {
+        "frames": 604,
+        "medianMs": 16.6,
+        "meanMs": 16.63,
+        "p95Ms": 17.5,
+        "maxMs": 33.2,
+        "longTasksMs": [],
+        "endSeconds": 101.23333333333277,
+        "visibleAndFocused": true
+      },
+      "after": {
+        "frames": 605,
+        "medianMs": 16.6,
+        "meanMs": 16.6,
+        "p95Ms": 17.5,
+        "maxMs": 18.5,
+        "longTasksMs": [],
+        "endSeconds": 101.23333333333277,
+        "visibleAndFocused": true
+      }
+    },
+    "unloading-pacing": {
+      "before": {
+        "frames": 618,
+        "medianMs": 16.6,
+        "meanMs": 16.73,
+        "p95Ms": 17.6,
+        "maxMs": 33.6,
+        "longTasksMs": [],
+        "endSeconds": 176.03333333333273,
+        "visibleAndFocused": true
+      },
+      "after": {
+        "frames": 620,
+        "medianMs": 16.6,
+        "meanMs": 16.68,
+        "p95Ms": 17.6,
+        "maxMs": 33.3,
+        "longTasksMs": [],
+        "endSeconds": 176.03333333333273,
+        "visibleAndFocused": true
+      }
+    }
+  },
+  "boundedColdStartup": {
+    "method": "Fresh Chrome process and browser data for every trial on an already running development server. Ordering alternated. Times start at navigation.",
+    "trials": {
+      "before": [
+        {
+          "order": "reference first",
+          "firstUiMs": 2697.7999999821186,
+          "firstDrawMs": 3760.399999976158,
+          "readyMs": 4797.5999999940395,
+          "tasksBeforeReady": [
+            {
+              "start": 2603.2999999821186,
+              "duration": 78,
+              "name": "self"
+            },
+            {
+              "start": 2767,
+              "duration": 674,
+              "name": "self"
+            },
+            {
+              "start": 3441.0999999940395,
+              "duration": 326,
+              "name": "self"
+            },
+            {
+              "start": 4353.5999999940395,
+              "duration": 68,
+              "name": "self"
+            },
+            {
+              "start": 4663.799999982119,
+              "duration": 58,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1124,
+            "textures": 7,
+            "programs": 403
+          },
+          "navigationMs": [70.39999997615814],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3768.5,
+              "end": 3810.899999976158
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3820.899999976158,
+              "end": 3920.5
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3930.899999976158,
+              "end": 4038.699999988079
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 4058.2999999821186,
+              "end": 4184.0999999940395
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 4199.5,
+              "end": 4305
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4319.799999982119,
+              "end": 4454.5
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4462.799999982119,
+              "end": 4571.199999988079
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4586.299999982119,
+              "end": 4719.899999976158
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 4734.5999999940395,
+              "end": 4794
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2768.899999976158, 4.100000023841858],
+            ["2d", 3128.699999988079, 0.09999999403953552],
+            ["2d", 3156.2999999821186, 0]
+          ]
+        },
+        {
+          "order": "candidate first",
+          "firstUiMs": 2636.5999999940395,
+          "firstDrawMs": 3708.5,
+          "readyMs": 4786.4000000059605,
+          "tasksBeforeReady": [
+            {
+              "start": 2546.0999999940395,
+              "duration": 75,
+              "name": "self"
+            },
+            {
+              "start": 2698.0999999940395,
+              "duration": 692,
+              "name": "self"
+            },
+            {
+              "start": 3390.199999988079,
+              "duration": 324,
+              "name": "self"
+            },
+            {
+              "start": 4204.299999982119,
+              "duration": 70,
+              "name": "self"
+            },
+            {
+              "start": 4387.199999988079,
+              "duration": 55,
+              "name": "self"
+            },
+            {
+              "start": 4669.699999988079,
+              "duration": 56,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1124,
+            "textures": 7,
+            "programs": 403
+          },
+          "navigationMs": [73.09999999403954],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3716.2999999821186,
+              "end": 3757.2999999821186
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3767,
+              "end": 3889.2999999821186
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3899.5999999940395,
+              "end": 4008.699999988079
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 4025.4000000059605,
+              "end": 4145.5999999940395
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 4160.9000000059605,
+              "end": 4290
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4304.299999982119,
+              "end": 4439.5
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4453.5,
+              "end": 4573
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4587.5,
+              "end": 4723.199999988079
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 4738.5,
+              "end": 4782.5
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2699.7999999821186, 3.9000000059604645],
+            ["2d", 3069.199999988079, 0.20000001788139343],
+            ["2d", 3098.7999999821186, 0]
+          ]
+        },
+        {
+          "order": "reference first",
+          "firstUiMs": 2672.4000000059605,
+          "firstDrawMs": 3645.4000000059605,
+          "readyMs": 4624.4000000059605,
+          "tasksBeforeReady": [
+            {
+              "start": 2584.5999999940395,
+              "duration": 73,
+              "name": "self"
+            },
+            {
+              "start": 2734.2999999821186,
+              "duration": 638,
+              "name": "self"
+            },
+            {
+              "start": 3372.699999988079,
+              "duration": 277,
+              "name": "self"
+            },
+            {
+              "start": 3720.2999999821186,
+              "duration": 54,
+              "name": "self"
+            },
+            {
+              "start": 3828.199999988079,
+              "duration": 56,
+              "name": "self"
+            },
+            {
+              "start": 3954.5,
+              "duration": 61,
+              "name": "self"
+            },
+            {
+              "start": 4185.0999999940395,
+              "duration": 73,
+              "name": "self"
+            },
+            {
+              "start": 4326.199999988079,
+              "duration": 56,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1124,
+            "textures": 7,
+            "programs": 403
+          },
+          "navigationMs": [78.40000000596046],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3650.9000000059605,
+              "end": 3685.5
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3693.0999999940395,
+              "end": 3792.4000000059605
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3801.7999999821186,
+              "end": 3902.4000000059605
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 3917.7999999821186,
+              "end": 4034.2999999821186
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 4048.0999999940395,
+              "end": 4147.199999988079
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4160.199999988079,
+              "end": 4290.299999982119
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4298.4000000059605,
+              "end": 4409.4000000059605
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4422.5999999940395,
+              "end": 4534.4000000059605
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 4546.799999982119,
+              "end": 4621
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2736.0999999940395, 3.5],
+            ["2d", 3075.699999988079, 0.09999999403953552],
+            ["2d", 3102.199999988079, 0]
+          ]
+        }
+      ],
+      "after": [
+        {
+          "order": "reference first",
+          "firstUiMs": 2829.300000011921,
+          "firstDrawMs": 3957.4000000059605,
+          "readyMs": 5229.700000017881,
+          "tasksBeforeReady": [
+            {
+              "start": 2543.2000000178814,
+              "duration": 50,
+              "name": "self"
+            },
+            {
+              "start": 2735.100000023842,
+              "duration": 77,
+              "name": "self"
+            },
+            {
+              "start": 2889.800000011921,
+              "duration": 684,
+              "name": "self"
+            },
+            {
+              "start": 3574.7000000178814,
+              "duration": 388,
+              "name": "self"
+            },
+            {
+              "start": 4414,
+              "duration": 55,
+              "name": "self"
+            },
+            {
+              "start": 4513.5,
+              "duration": 79,
+              "name": "self"
+            },
+            {
+              "start": 4663,
+              "duration": 88,
+              "name": "self"
+            },
+            {
+              "start": 4842.800000011921,
+              "duration": 80,
+              "name": "self"
+            },
+            {
+              "start": 5009,
+              "duration": 91,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1124,
+            "textures": 9,
+            "programs": 411
+          },
+          "navigationMs": [76.2000000178814],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3965,
+              "end": 4008.5
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 4018.4000000059605,
+              "end": 4134.9000000059605
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 4145.100000023842,
+              "end": 4300.100000023842
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 4318.100000023842,
+              "end": 4466.100000023842
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 4482.100000023842,
+              "end": 4622.300000011921
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4631.200000017881,
+              "end": 4788.600000023842
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4803.300000011921,
+              "end": 4952.800000011921
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4968.300000011921,
+              "end": 5125.5
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 5141.9000000059605,
+              "end": 5224.600000023842
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2891.9000000059605, 3.9000000059604645],
+            ["2d", 3257.300000011921, 0.09999999403953552],
+            ["2d", 3287.2000000178814, 0]
+          ]
+        },
+        {
+          "order": "candidate first",
+          "firstUiMs": 2904,
+          "firstDrawMs": 4000.800000011921,
+          "readyMs": 5145.199999988079,
+          "tasksBeforeReady": [
+            {
+              "start": 2806.300000011921,
+              "duration": 80,
+              "name": "self"
+            },
+            {
+              "start": 2966,
+              "duration": 679,
+              "name": "self"
+            },
+            {
+              "start": 3645.300000011921,
+              "duration": 361,
+              "name": "self"
+            },
+            {
+              "start": 4407.9000000059605,
+              "duration": 61,
+              "name": "self"
+            },
+            {
+              "start": 4509.199999988079,
+              "duration": 77,
+              "name": "self"
+            },
+            {
+              "start": 4653.300000011921,
+              "duration": 81,
+              "name": "self"
+            },
+            {
+              "start": 4812.699999988079,
+              "duration": 77,
+              "name": "self"
+            },
+            {
+              "start": 4970.199999988079,
+              "duration": 84,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1124,
+            "textures": 9,
+            "programs": 411
+          },
+          "navigationMs": [72.90000000596046],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 4008.300000011921,
+              "end": 4046.5999999940395
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 4056.800000011921,
+              "end": 4176.0999999940395
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 4185.199999988079,
+              "end": 4300.5999999940395
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 4317.4000000059605,
+              "end": 4466.300000011921
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 4479.5999999940395,
+              "end": 4603.699999988079
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4617.5999999940395,
+              "end": 4768.199999988079
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4781.199999988079,
+              "end": 4919.699999988079
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4933.5999999940395,
+              "end": 5088.800000011921
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 5097.9000000059605,
+              "end": 5141.9000000059605
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2968, 4],
+            ["2d", 3330.699999988079, 0],
+            ["2d", 3358.9000000059605, 0]
+          ]
+        },
+        {
+          "order": "reference first",
+          "firstUiMs": 2459.699999988079,
+          "firstDrawMs": 3508.899999976158,
+          "readyMs": 4570,
+          "tasksBeforeReady": [
+            {
+              "start": 2363.699999988079,
+              "duration": 79,
+              "name": "self"
+            },
+            {
+              "start": 2520.5,
+              "duration": 645,
+              "name": "self"
+            },
+            {
+              "start": 3166,
+              "duration": 347,
+              "name": "self"
+            },
+            {
+              "start": 3962.699999988079,
+              "duration": 68,
+              "name": "self"
+            },
+            {
+              "start": 4123.0999999940395,
+              "duration": 73,
+              "name": "self"
+            },
+            {
+              "start": 4393.399999976158,
+              "duration": 64,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1124,
+            "textures": 9,
+            "programs": 411
+          },
+          "navigationMs": [59.79999998211861],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3514.2999999821186,
+              "end": 3544.5
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3554.7999999821186,
+              "end": 3656.899999976158
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3667,
+              "end": 3774.0999999940395
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 3790.699999988079,
+              "end": 3917.699999988079
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 3931.7999999821186,
+              "end": 4069.199999988079
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4082.899999976158,
+              "end": 4227.799999982119
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4240.799999982119,
+              "end": 4357
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4364.699999988079,
+              "end": 4495.0999999940395
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 4502.699999988079,
+              "end": 4565.899999976158
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2522.199999988079, 3.699999988079071],
+            ["2d", 2863.399999976158, 0],
+            ["2d", 2889.5999999940395, 0]
+          ]
+        }
+      ]
+    },
+    "medians": {
+      "before": {
+        "firstUiMs": 2672.4000000059605,
+        "firstDrawMs": 3708.5,
+        "readyMs": 4786.4000000059605,
+        "compileMs": 0,
+        "reflectionMs": 0
+      },
+      "after": {
+        "firstUiMs": 2829.300000011921,
+        "firstDrawMs": 3957.4000000059605,
+        "readyMs": 5145.199999988079,
+        "compileMs": 0,
+        "reflectionMs": 0
+      }
+    },
+    "textureBake": {
+      "trials": [
+        {
+          "bakeMs": 46,
+          "baseBytes": 2162688,
+          "mipCountedBytes": 2883540,
+          "layers": [17, 16]
+        },
+        {
+          "bakeMs": 42.19999998807907,
+          "baseBytes": 2162688,
+          "mipCountedBytes": 2883540,
+          "layers": [17, 16]
+        },
+        {
+          "bakeMs": 36.79999998211861,
+          "baseBytes": 2162688,
+          "mipCountedBytes": 2883540,
+          "layers": [17, 16]
+        }
+      ],
+      "medianMs": 42.19999998807907
+    }
+  },
+  "textureBake": {
+    "trials": [
+      {
+        "bakeMs": 46,
+        "baseBytes": 2162688,
+        "mipCountedBytes": 2883540,
+        "layers": [17, 16]
+      },
+      {
+        "bakeMs": 42.19999998807907,
+        "baseBytes": 2162688,
+        "mipCountedBytes": 2883540,
+        "layers": [17, 16]
+      },
+      {
+        "bakeMs": 36.79999998211861,
+        "baseBytes": 2162688,
+        "mipCountedBytes": 2883540,
+        "layers": [17, 16]
+      }
+    ],
+    "medianMs": 42.19999998807907
+  },
+  "preservation": {
+    "events": 51,
+    "eventDigest": "a335a1d385306a713839f43230ff4f7535ffa4bb8883f98aa6c4580aaff5e84e",
+    "scriptedEnd": 180,
+    "cameras": 27,
+    "cameraDigest": "6698643872c2467270cfbd176ac9277a1ffec3f93367fe94a40350c1668209db",
+    "cues": 10,
+    "cueDigest": "f35de507ab151a259c973e0c742bba3efa03a9d60a673ffbcf47c942076149a6",
+    "highlights": 4,
+    "highlightDigest": "df12a2b1dab446e75e57534307c558ffd16826ab72c296925cf2a6b8c39d67bd",
+    "sampledWorlds": 24,
+    "worldDigest": "30c4d73bb293a35af4e16da1aeadaafecda718aaf83f6bfcadba5e26c1982c0e",
+    "mountedDigest": "3f3c2601feee99837bc7b5148aef9b8986ac6c17cd4837c92cfb58dfc9e2544b",
+    "craftPerSample": 2,
+    "lavsPerSample": 8,
+    "wheelsPerSample": 64,
+    "maxWheelCenterError": 9.094947017729282e-13,
+    "sampledTimes": [0, 14.7, 24.8, 42.1, 46, 49, 58, 67, 82, 92, 98, 111, 116, 121.1, 132.65, 135, 140, 156.4, 168.75, 180, 186.75, 188.2, 207, 7200],
+    "litScene": [
+      {
+        "t": 0,
+        "count": 7,
+        "digest": "535ad4c24ee6b9685d7ef01595fe5c6093f98332d4f90492c7480479aa35592d"
+      },
+      {
+        "t": 14.7,
+        "count": 9,
+        "digest": "7ff7abd746c9fbe3b65d50a74975adf6b812422a29c6ee5226f2e677a5fd43fc"
+      },
+      {
+        "t": 24.8,
+        "count": 7,
+        "digest": "1c873bf7784e1881c3f1fa7c6313e1c8bad3226c71388089b6d69f6cfe1a64ba"
+      },
+      {
+        "t": 42.1,
+        "count": 9,
+        "digest": "84f3d109bce3f456f23c4fc6fd0c7d9142581433b0503d6b44056c6df43757dc"
+      },
+      {
+        "t": 46,
+        "count": 10,
+        "digest": "5be9368d3d32b9797f69b5db71106f546f7623a1ddbca051a53d306d3f0e6d90"
+      },
+      {
+        "t": 49,
+        "count": 10,
+        "digest": "70c820c695da2a0686fa6592ce1342b98a096fead20370ecf7887031c0097226"
+      },
+      {
+        "t": 58,
+        "count": 10,
+        "digest": "a342b0179fbf81bce5510e67427c9faa8d25c30cad92120f736b0caac9f6c233"
+      },
+      {
+        "t": 67,
+        "count": 10,
+        "digest": "cfe7e3b0cd558e67930f6eb6db6562f75f7d7903124b73819505e08e5c29907e"
+      },
+      {
+        "t": 82,
+        "count": 12,
+        "digest": "671f0587f267187d6d64aacdce102d8e59fccb78a8c3f50e54ff04ca3af834a9"
+      },
+      {
+        "t": 92,
+        "count": 13,
+        "digest": "e518cba3c8ea580673239e6b2906806ef5219c4aa457590ffa8c56cd857ce58d"
+      },
+      {
+        "t": 98,
+        "count": 12,
+        "digest": "0e102707c72d00cc75c06e35214fd95da76f1215d2587af5958b7b7018b3f0ec"
+      },
+      {
+        "t": 111,
+        "count": 12,
+        "digest": "bac006bff8373a1b5dcae9c5a47d36419245608a28f43bae6266158b08289bb8"
+      },
+      {
+        "t": 116,
+        "count": 13,
+        "digest": "1b33a1ce3ceeb48ca68facec03dfe28ae38b1f6a7c70869195eeafbd970b5bcd"
+      },
+      {
+        "t": 121.1,
+        "count": 14,
+        "digest": "417e8c708142b523e0a98ee56ec8866242aed58799e2d1575c08435d7842709e"
+      },
+      {
+        "t": 132.65,
+        "count": 13,
+        "digest": "90c989cd557b7ad6a26c17a9d34cc11c8d3250b8a438e1aa946916977ad4a1f9"
+      },
+      {
+        "t": 135,
+        "count": 13,
+        "digest": "92598fdb0f693bd030a865501350e4b1fe0a00c0abd32acb24dea8952d102e61"
+      },
+      {
+        "t": 140,
+        "count": 13,
+        "digest": "4236d2c319ee4a80aabd8e989a134ad9448d30d479d6c43381a224140fd954c1"
+      },
+      {
+        "t": 156.4,
+        "count": 13,
+        "digest": "26a2b6c95c01da7207bea89b66f04c5f560ac141f1dbcaf3287f1dd221c0bb1e"
+      },
+      {
+        "t": 168.75,
+        "count": 13,
+        "digest": "840b2195b8348924c81d5c851f530bef4d93b9e6473bebf7d4d202865c88d009"
+      },
+      {
+        "t": 180,
+        "count": 13,
+        "digest": "f5827c92a12b4ea03be6e2e0f149026e8f3d010fa56173719e881f4c6177a528"
+      },
+      {
+        "t": 186.75,
+        "count": 13,
+        "digest": "0cff4fa7fbe180c6426875dd6dbdfce1e4461a041ebc405fb22d57a953d84201"
+      },
+      {
+        "t": 188.2,
+        "count": 13,
+        "digest": "c88229d5196dba4db09c6cae699eb45b4e78145102dd86526f5091e864417877"
+      },
+      {
+        "t": 207,
+        "count": 13,
+        "digest": "916cc68bd647fd4d974b54a62f47e7a6645fd00e4272e49cc49f7f996e7c02ce"
+      },
+      {
+        "t": 7200,
+        "count": 13,
+        "digest": "52bcd362242ffead1df41ebb2387e53d2ce386664cf76484159596e7a34c10ed"
+      }
+    ],
+    "meshBuffersAndMatrices": [
+      {
+        "t": 0,
+        "count": 2737,
+        "digest": "1de33eec26d38eaf2340d662b5f15b23d515b9242236bab08e3734bd14dfe7da"
+      },
+      {
+        "t": 14.7,
+        "count": 2742,
+        "digest": "ff1054adde9852a4abf23909a26c04ed378430b4ea455c996c0c44eac021cd1c"
+      },
+      {
+        "t": 24.8,
+        "count": 2737,
+        "digest": "ce38d04f059bc3cc9271a9a57948781e58eff4c4bcaa21983c3f8c306a78c2b4"
+      },
+      {
+        "t": 42.1,
+        "count": 2773,
+        "digest": "0d3332e5f83d21ddf287d6cd3f2d61e0fb0b665fb0439a6db502a65729211728"
+      },
+      {
+        "t": 46,
+        "count": 2783,
+        "digest": "ea33baca6000d8b9e20df8de7b6daa221013b51c6d794bf61e93b958cf0ae357"
+      },
+      {
+        "t": 49,
+        "count": 2794,
+        "digest": "6d684670161c52ff0673893a05f569536840ec2849de9f8d7bb9d6a62f4bc73c"
+      },
+      {
+        "t": 58,
+        "count": 2783,
+        "digest": "358860f771f492044734e9efbd0cacc7ca2b63d6ca7a3b9a5fbe2b64b5debefd"
+      },
+      {
+        "t": 67,
+        "count": 2783,
+        "digest": "b37db4b1f209407508f6a8f81226f1f6c735e0b5a7dc827b4302fff3e2686a3f"
+      },
+      {
+        "t": 82,
+        "count": 2838,
+        "digest": "ce7da8c036d3f68572f9060fbe436be5e657019a502c0ebe273b689d84735b6b"
+      },
+      {
+        "t": 92,
+        "count": 2817,
+        "digest": "d7c5085cac217a48a017759fff3cd7702342764c6973b5ae139194b1d2d82b19"
+      },
+      {
+        "t": 98,
+        "count": 2771,
+        "digest": "eca879101f905e025336c6faa66e190425f4187c32a568cc34fb067c19920913"
+      },
+      {
+        "t": 111,
+        "count": 2704,
+        "digest": "2254c81d4c99dec1703415721dbcfebf9dd3dd0982f0c26ce0b340e17043db0d"
+      },
+      {
+        "t": 116,
+        "count": 2743,
+        "digest": "26486801d20e43f379fbb2ca1e6cd9b75b4dabaec5564e83378d8a2ee2543e85"
+      },
+      {
+        "t": 121.1,
+        "count": 2719,
+        "digest": "9abe9da05ad77aa5b77ab421b081dc9b59fc3fabfa54b28d2511c74276234b22"
+      },
+      {
+        "t": 132.65,
+        "count": 2710,
+        "digest": "1d05554bac75948d6d48d6855c567b6329598b2c4ed6c61b9a6147f25c1ca68c"
+      },
+      {
+        "t": 135,
+        "count": 2710,
+        "digest": "67cb51d97ac5cda7aca81c57bebf8fb65afa58c8bece2541f0a42ca6c5b83ec3"
+      },
+      {
+        "t": 140,
+        "count": 2776,
+        "digest": "80f4b47057ca4623c3734d278593664e7c265ab9008a977a680aac013b8799ef"
+      },
+      {
+        "t": 156.4,
+        "count": 2800,
+        "digest": "232b1feb62efb7d17b8c3c54710275f257ee6a86ea8ade8b882bdc62111b446f"
+      },
+      {
+        "t": 168.75,
+        "count": 2806,
+        "digest": "d0241ce2f7845d979dfd3a9de5484f6fcced0196063a2f4d3427418e05ff7d72"
+      },
+      {
+        "t": 180,
+        "count": 2778,
+        "digest": "57d98d48028c7a55728bfef63ad4dbed0913197ccf82fc3413c3f9cb78141acb"
+      },
+      {
+        "t": 186.75,
+        "count": 2727,
+        "digest": "b52a27280b28a26e337e88a4b9e855bdb341fb3ec9d0304204bac3ee81835c96"
+      },
+      {
+        "t": 188.2,
+        "count": 2727,
+        "digest": "871d0e147f7e1b6802427fd200ce1c144bcd039338c49be98b4ace41210ae070"
+      },
+      {
+        "t": 207,
+        "count": 2727,
+        "digest": "e58d41a4e02673a57846a49250421913f1febc8865be44fe93fe937f7cc989ec"
+      },
+      {
+        "t": 7200,
+        "count": 2727,
+        "digest": "57725f669ee59527e8cbe8239efc6928045840eea9feeb7d3510ef95ddddfe5f"
+      }
+    ],
+    "actorRootsPerSample": 35,
+    "actorDigest": "6fa9e8eb92664638bb65b4b41a9c853d4b6868caddac9fb38fe4b28a100255ad",
+    "environmentSamples": [
+      {
+        "t": 58,
+        "preset": "inspection-bay",
+        "meshes": 34,
+        "digest": "7afd3e1bfff0e0f93d213fbd82aa253fd326f4c9933151ed5ca12334fe7db14e"
+      },
+      {
+        "t": 92.95,
+        "preset": "fuel-shock",
+        "meshes": 34,
+        "digest": "2a71971f592bc98839c0f95ef88786576c6421343fdebb6dad06d6fd430f8c0f"
+      },
+      {
+        "t": 93.44,
+        "preset": "fuel-shock",
+        "meshes": 34,
+        "digest": "e30dd46b0c9bb458782f580064702d3e2271b766fdbc3a13b2d2d4df75f6d4d0"
+      },
+      {
+        "t": 157.25,
+        "preset": "shore-break",
+        "meshes": 34,
+        "digest": "200197d5180f627236ab5503f088e316b9482d75f41ed44ee056bfd33f41d82c"
+      },
+      {
+        "t": 188.2,
+        "preset": "shore-break",
+        "meshes": 34,
+        "digest": "611dd4d7354c2705fd335056cfda2422abc5813a8ad4722c113a5e109ae18e15"
+      },
+      {
+        "t": 7200,
+        "preset": "shore-break",
+        "meshes": 34,
+        "digest": "82f7b1ee4de3bdba4cc55b84efa6d0117a919954312f4970205cb5a3f069073b"
+      }
+    ],
+    "surfDigest": "fac9231492ff229afd1461f8bfcc2df9460c448f60597b99a6077d3db2bc2443",
+    "cycles": {
+      "before": {
+        "end": {
+          "t": 168.75,
+          "preset": "lav-east"
+        },
+        "modelCounts": {
+          "meshes": 268,
+          "geometries": 14,
+          "materials": 16,
+          "textures": 3
+        },
+        "manualPlaybackWindow": [98, 98.25],
+        "arrays": [],
+        "repeated": [
+          {
+            "geometries": 1031,
+            "textures": 7,
+            "programs": 410
+          },
+          {
+            "geometries": 1031,
+            "textures": 7,
+            "programs": 410
+          },
+          {
+            "geometries": 1031,
+            "textures": 7,
+            "programs": 410
+          },
+          {
+            "geometries": 1031,
+            "textures": 7,
+            "programs": 410
+          },
+          {
+            "geometries": 1031,
+            "textures": 7,
+            "programs": 410
+          }
+        ],
+        "recovery": null,
+        "disposal": {
+          "landingOwners": 33,
+          "once": true,
+          "activeRoot": false,
+          "shared": null
+        },
+        "logs": [
+          ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+          ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+        ]
+      },
+      "after": {
+        "end": {
+          "t": 168.75,
+          "preset": "lav-east"
+        },
+        "modelCounts": {
+          "meshes": 268,
+          "geometries": 14,
+          "materials": 16,
+          "textures": 3
+        },
+        "manualPlaybackWindow": [98, 98.25],
+        "arrays": [
+          ["60a5bbe1-b8b7-490a-b5d3-04646afa3e3d", 128, 128, 17, 1114112, true],
+          ["8da14ac3-3a57-4134-9a66-3738ea4939d9", 128, 128, 16, 1048576, true]
+        ],
+        "repeated": [
+          {
+            "geometries": 1031,
+            "textures": 9,
+            "programs": 418
+          },
+          {
+            "geometries": 1031,
+            "textures": 9,
+            "programs": 418
+          },
+          {
+            "geometries": 1031,
+            "textures": 9,
+            "programs": 418
+          },
+          {
+            "geometries": 1031,
+            "textures": 9,
+            "programs": 418
+          },
+          {
+            "geometries": 1031,
+            "textures": 9,
+            "programs": 418
+          }
+        ],
+        "recovery": {
+          "lost": {
+            "timeSeconds": 169.04999999999998,
+            "isPlaying": false,
+            "speed": 1,
+            "preset": "lav-east",
+            "cue": 164,
+            "requestId": 91
+          },
+          "restored": {
+            "timeSeconds": 169.04999999999998,
+            "isPlaying": false,
+            "speed": 1,
+            "preset": "lav-east",
+            "cue": 164,
+            "requestId": 91
+          },
+          "jobs": 9
+        },
+        "disposal": {
+          "landingOwners": 33,
+          "once": true,
+          "activeRoot": false,
+          "shared": {
+            "disposals": [1, 1],
+            "retained": true
+          }
+        },
+        "logs": [
+          ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+          ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: delete: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context"],
+          ["warning", "WebGL: too many errors, no more errors will be reported to the console for this context."]
+        ]
+      }
+    }
+  },
+  "fixtures": {
+    "src/simulation/fixtures/stage7cConstructionPreservation.json": {
+      "sha256": "8fd42db977266f73474c3b5170e7eac8a4d1343cf043de1e9702631d42aef7f8",
+      "bytes": 53062,
+      "exactCommittedBlob": true,
+      "formatterExcluded": true
+    },
+    "src/simulation/fixtures/stage7cPresentationPreservation.json": {
+      "sha256": "b9b2edaa99a7a2ad8cea44e9e643be0e478c8edeb7d034cadc7aa2caed1e0df3",
+      "bytes": 58811,
+      "exactCommittedBlob": true,
+      "formatterExcluded": true
+    }
+  },
+  "media": {
+    "tracked": false,
+    "paired1x": {
+      "offshore-pass": {
+        "windowSeconds": [3.7, 17.7],
+        "stream": {
+          "codec_name": "h264",
+          "width": 2560,
+          "height": 762,
+          "avg_frame_rate": "30/1",
+          "duration": "14.000000",
+          "nb_frames": "420"
+        },
+        "outputFrames": 420,
+        "nativeFrames": {
+          "before": 426,
+          "after": 422
+        },
+        "sharedSourceTicksUsed": 331,
+        "maxOffsetFromOutputTimeMs": 66.67,
+        "hudTextMaskPixelTolerances": {
+          "clock": 25,
+          "preset": 45,
+          "event": 75
+        },
+        "cuts": [[11.033333333333308, "f35-02", 11]]
+      },
+      "inspection-pass": {
+        "windowSeconds": [53.2, 64.8],
+        "stream": {
+          "codec_name": "h264",
+          "width": 2560,
+          "height": 762,
+          "avg_frame_rate": "30/1",
+          "duration": "11.600000",
+          "nb_frames": "348"
+        },
+        "outputFrames": 348,
+        "nativeFrames": {
+          "before": 354,
+          "after": 354
+        },
+        "sharedSourceTicksUsed": 262,
+        "maxOffsetFromOutputTimeMs": 66.67,
+        "hudTextMaskPixelTolerances": {
+          "clock": 25,
+          "preset": 45,
+          "event": 75
+        },
+        "cuts": [[64.03333333333272, "support-convoy", 64]]
+      },
+      "fuel-transition": {
+        "windowSeconds": [90, 99.5],
+        "stream": {
+          "codec_name": "h264",
+          "width": 2560,
+          "height": 762,
+          "avg_frame_rate": "30/1",
+          "duration": "9.500000",
+          "nb_frames": "285"
+        },
+        "outputFrames": 285,
+        "nativeFrames": {
+          "before": 291,
+          "after": 293
+        },
+        "sharedSourceTicksUsed": 219,
+        "maxOffsetFromOutputTimeMs": 66.67,
+        "hudTextMaskPixelTolerances": {
+          "clock": 25,
+          "preset": 45,
+          "event": 75
+        },
+        "cuts": []
+      },
+      "guided-unloading": {
+        "windowSeconds": [164.2, 176.6],
+        "stream": {
+          "codec_name": "h264",
+          "width": 2560,
+          "height": 762,
+          "avg_frame_rate": "30/1",
+          "duration": "12.400000",
+          "nb_frames": "372"
+        },
+        "outputFrames": 372,
+        "nativeFrames": {
+          "before": 378,
+          "after": 379
+        },
+        "sharedSourceTicksUsed": 286,
+        "maxOffsetFromOutputTimeMs": 66.67,
+        "hudTextMaskPixelTolerances": {
+          "clock": 25,
+          "preset": 45,
+          "event": 75
+        },
+        "cuts": [[173.03333333333282, "lcac-east", 173]]
+      }
+    },
+    "sha256": {
+      "stage9c-evidence/stills/wasp-opening.png": "2657ac13d148945e788261ab6b07fad5605b3e7955114e14fb3436f547ffd905",
+      "stage9c-evidence/stills/f35-lift.png": "0dd2a4f180ecee3010a7182339e0bc408dc77ad9241f0e4d3b492a163cfe3cda",
+      "stage9c-evidence/stills/f35-close.png": "ee87cb29651868d3db74383f75e9dbc32fa2beff57a66b5c02c7513f93d30c19",
+      "stage9c-evidence/stills/radar-guided.png": "0da6ac733137ccf2f3fc01063f97e33689ccaa087da88d7ed4e207d7f6e5b5e3",
+      "stage9c-evidence/stills/search-intact.png": "e435516699aadf7c9ea1bd1757a9a9597a60a883bc2fe6be13a6416976e8e825",
+      "stage9c-evidence/stills/search-wreck.png": "a66acf4403f6d1404043c0fa0ee6518d830e31264b5ba2726beb1fd06131bee7",
+      "stage9c-evidence/stills/pantsir-intact.png": "12580a831edeb46126d1fca736b0da617ebfc490b7e134fe7fb62df1574be552",
+      "stage9c-evidence/stills/pantsir-wreck.png": "8cd3a3a00c41ef1dbf3e0d06ce25851a633d0268fe9d6b963a3c0937a2bb3808",
+      "stage9c-evidence/stills/harbor-intact.png": "a13872e499780548896c84af3551a8ad7bd28b9cb663b9a1584197fbf8a588b6",
+      "stage9c-evidence/stills/harbor-damaged.png": "4e0d5e275e22164f7faf2904dd53e158dea235169dfed96b0982402815381f37",
+      "stage9c-evidence/stills/warehouse-close.png": "d0d4559bf9ab2dcbf8449fcfc03e10f330ee960d639f9e0e9ba89a3634a7e7f8",
+      "stage9c-evidence/stills/talwar-intact.png": "efde5febc72095858baa13ff47cff4bf58807d66de5f900b8f23b3117a41d5ec",
+      "stage9c-evidence/stills/talwar-aftermath.png": "2fe34987231bd92518ff1746abfa4498dc93725487a148a6b2c8029d49e153ea",
+      "stage9c-evidence/stills/molniya-close.png": "e336a9af531a1ca7319c309cb6b83e0ab81d01dcfc85b0c39b3acaffd9768a9e",
+      "stage9c-evidence/stills/bay-pass.png": "579c541b54d770056522917185c29dbd4783a7ad9c3a9f0ae204c2557a7514ab",
+      "stage9c-evidence/stills/convoy.png": "98758c37ee78cad4f3377ac216beab8e1333a4a2d72f3ee74e62387935c29fb3",
+      "stage9c-evidence/stills/convoy-close.png": "3dce715f1b504ef68a0fdc399418c277f41384716ebf51476daafaf7074f8731",
+      "stage9c-evidence/stills/btr-intact.png": "27a79ba9d8340a60d40d9f0a7b0f17e53aa058fc7df7cfbaa56761adab6eb9e0",
+      "stage9c-evidence/stills/btr-wreck.png": "d9e38c6fe792c859baefe856ce7a9789d0533fd50699e4340220e15369ce9d29",
+      "stage9c-evidence/stills/t72-intact.png": "0d74aa78eeb6f4b0ddac6574ec55dc0eee8c4145df5826f5260dbd1a1ed5a3f3",
+      "stage9c-evidence/stills/t72-wreck.png": "d1d6e66cb05d43a9b9393d1a3ad8e955e79a6d3b4a0d90c1598d1b265ed1b4d2",
+      "stage9c-evidence/stills/su30-intact.png": "905980068828c2a0f3397d63d827a44a2721f7a1c273f4befb0c97922d903665",
+      "stage9c-evidence/stills/su30-damaged.png": "6ec6dcf8bdd27c71261af26b788cc4af1c9b0310a5a0ade1839c21f0d5a8b59d",
+      "stage9c-evidence/stills/fuel-intact.png": "ea14fee8c54fcb298797dc84125a406199c48ad5d8bd64b73ddb39e749dcb76c",
+      "stage9c-evidence/stills/fuel-busy.png": "c86acb08dc289381698628ff3144e40626c05101cc2dcc19ef5ec6ef477728ea",
+      "stage9c-evidence/stills/tank-close.png": "24b78900555215b72ba88e3c2ce28864467a55574ff27ee1c4cea8c38540be99",
+      "stage9c-evidence/stills/tank-aftermath.png": "a5d463718a9f4fac10e1418ad8b6a2091d2427f23c2c17e7b1ee3cde1a331469",
+      "stage9c-evidence/stills/industrial.png": "8b40fee7d7dc0abde940316b37db025ab115733459c20de79a91964cc0dc3684",
+      "stage9c-evidence/stills/ammo-intact.png": "ddfc5606d3416689004d0f060ebbd78e41a3c1c201c203e90338341d348fe8f7",
+      "stage9c-evidence/stills/ammo-aftermath.png": "9916e403846d772f8ea47ecdedf8d39d9458784ce5ca036e53a468040539fae6",
+      "stage9c-evidence/stills/bunker-close.png": "f60f51e7461ca1304d5c91739ef92b54e9a479e67975099c17669422cf2e3483",
+      "stage9c-evidence/stills/shore-break.png": "42c1b7c11751109d40a8813a36f78cdf20ea47cb68d2ee58895d2810fc9f84d6",
+      "stage9c-evidence/stills/unloading.png": "a72f0256ee3515ab2a1852b01708f6ed681e021b6c4624dce6587200377eb7db",
+      "stage9c-evidence/stills/last-ramp.png": "11f9caed2fd7ad34826109c1e50d7834a33b904fbb285904b319d2f77b649857",
+      "stage9c-evidence/stills/lcac-close.png": "91578fbc66138f719cbb4788887788a0923732c43aa8ab02e84ecea1506ca8e0",
+      "stage9c-evidence/stills/lav-close.png": "a1861c341f66733c125d60900800ce9a605544c6b681b8d4a39a7b49ccce74ed",
+      "stage9c-evidence/stills/btr-wreck-close.png": "07b1972936b6ed931aa48ea6397962b0ea6cdef71ff791d1401151c9faaaa307",
+      "stage9c-evidence/stills/t72-wreck-close.png": "35e3ed26dcfcb9b534bd717d36978edda390a83d9375e50acf8056b4a46a8567",
+      "stage9c-evidence/stills/bay-close.png": "6e0e94d0cfa4d70d405c5244e5ba13bc0ded99653ce5a3ed75c0f2d2a8a8c574",
+      "stage9c-evidence/offshore-pass-paired.mp4": "d9ba9419145ed7751e9d786c96c83c5656fe75d807c9e0d6012a5e434895776b",
+      "stage9c-evidence/inspection-pass-paired.mp4": "0335bb814f27c8dd14e0e4c82cd1149efe9b87c3157146f6f63663db532cfa52",
+      "stage9c-evidence/fuel-transition-paired.mp4": "ecb2aa74b8058774134b08b3866fda9cdacf014066a033d1cd7566af886491bc",
+      "stage9c-evidence/guided-unloading-paired.mp4": "77f3a4c9e8c461c10eb56be73e17b219d4408b54a91d2337a11be8d01e62e634"
+    }
+  }
+}

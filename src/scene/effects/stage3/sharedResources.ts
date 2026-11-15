@@ -1,5 +1,7 @@
 import { AdditiveBlending, BoxGeometry, ConeGeometry, CylinderGeometry, DoubleSide, IcosahedronGeometry, Matrix4, MeshBasicMaterial, MeshStandardMaterial, Quaternion, RingGeometry, Shape, ShapeGeometry, Vector3 } from 'three'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
+
 import type { Stage3Vec3 } from './types.ts'
 
 import { createGrassGeometry, createScrubGeometry } from '../../world/landscape/landscapeGeometry'
@@ -50,14 +52,16 @@ export const STAGE3_GEOMETRIES = {
 } as const
 
 export const STAGE3_MATERIALS = {
-  antenna: new MeshStandardMaterial({ color: '#4b5451', metalness: 0.52, roughness: 0.58 }),
+  antenna: new SurfaceMaterial('metal', { color: '#4b5451', metalness: 0.52, roughness: 0.58 }),
   bombBody: new MeshStandardMaterial({ color: '#252b2a', metalness: 0.62, roughness: 0.48 }),
   bombFin: new MeshStandardMaterial({ color: '#353c3a', metalness: 0.52, roughness: 0.56 }),
-  charred: new MeshStandardMaterial({ color: '#34352e', metalness: 0.2, roughness: 0.94, flatShading: true }),
-  debris: new MeshStandardMaterial({ color: '#2b302e', metalness: 0.42, roughness: 0.72, flatShading: true }),
+  charred: new SurfaceMaterial('wreck', { color: '#34352e', metalness: 0.2, roughness: 0.94, flatShading: true }),
+  debris: new SurfaceMaterial('wreck', { color: '#2b302e', metalness: 0.42, roughness: 0.72, flatShading: true }),
+  talwarDeckWreck: new SurfaceMaterial('wreck', { color: '#202321', metalness: 0.45, roughness: 0.86 }),
+  talwarHangarWreck: new SurfaceMaterial('wreck', { color: '#191c1b', metalness: 0.48, roughness: 0.88 }),
   dust: new MeshBasicMaterial({ color: '#8f7759', depthWrite: false, opacity: 0.15, transparent: true }),
   ember: new MeshBasicMaterial({ blending: AdditiveBlending, color: '#ffc45b', depthWrite: false, opacity: 0.82, toneMapped: false, transparent: true }),
-  fence: new MeshStandardMaterial({ color: '#555b57', metalness: 0.38, roughness: 0.7 }),
+  fence: new SurfaceMaterial('metal', { color: '#555b57', metalness: 0.38, roughness: 0.7 }),
   softFireInner: createSoftFlameMaterial('#ffd06c', 0.9),
   softFireOuter: createSoftFlameMaterial('#ed4912', 0.88),
   fireInner: new MeshBasicMaterial({ blending: AdditiveBlending, color: '#ffd067', depthWrite: false, opacity: 0.78, toneMapped: false, transparent: true }),

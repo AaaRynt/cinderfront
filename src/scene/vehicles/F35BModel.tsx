@@ -3,6 +3,8 @@ import type { ThreeElements } from '@react-three/fiber'
 import { memo } from 'react'
 import * as THREE from 'three'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
+
 import { clamp01, createPrismGeometryXZ, createSectionedBodyGeometry } from './modelGeometry'
 
 export interface F35BModelProps extends Omit<ThreeElements['group'], 'children'> {
@@ -27,27 +29,27 @@ const MAIN_WHEEL = new THREE.CylinderGeometry(0.29, 0.29, 0.14, 12)
 const CANOPY = new THREE.SphereGeometry(1, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2)
 
 const MATERIALS = {
-  airframe: new THREE.MeshStandardMaterial({
+  airframe: new SurfaceMaterial('airframe', {
     color: '#4b555d',
     roughness: 0.62,
     metalness: 0.42,
     flatShading: true,
   }),
-  airframeLight: new THREE.MeshStandardMaterial({
+  airframeLight: new SurfaceMaterial('airframe', {
     color: '#606b72',
     roughness: 0.68,
     metalness: 0.34,
     flatShading: true,
   }),
-  dark: new THREE.MeshStandardMaterial({ color: '#11181d', roughness: 0.48, metalness: 0.6 }),
-  canopy: new THREE.MeshStandardMaterial({
-    color: '#101a22',
-    roughness: 0.08,
-    metalness: 0.88,
+  dark: new SurfaceMaterial('metal', { color: '#11181d', roughness: 0.48, metalness: 0.6 }),
+  canopy: new SurfaceMaterial('glass', {
+    color: '#19303b',
+    roughness: 0.16,
+    metalness: 0.58,
   }),
-  gear: new THREE.MeshStandardMaterial({ color: '#9ba3a5', roughness: 0.58, metalness: 0.66 }),
-  tire: new THREE.MeshStandardMaterial({ color: '#101214', roughness: 0.94, metalness: 0.04 }),
-  fan: new THREE.MeshStandardMaterial({ color: '#7b8589', roughness: 0.38, metalness: 0.82 }),
+  gear: new SurfaceMaterial('metal', { color: '#9ba3a5', roughness: 0.58, metalness: 0.66 }),
+  tire: new SurfaceMaterial('rubber', { color: '#101214', roughness: 0.94, metalness: 0.04 }, { mapping: 'cylinder' }),
+  fan: new SurfaceMaterial('metal', { color: '#7b8589', roughness: 0.38, metalness: 0.82 }),
 }
 
 const FUSELAGE = createSectionedBodyGeometry(

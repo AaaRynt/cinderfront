@@ -3,6 +3,8 @@ import type { ThreeElements } from '@react-three/fiber'
 import { memo } from 'react'
 import * as THREE from 'three'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
+
 import { clamp01 } from './modelGeometry'
 
 export interface Btr80ModelProps extends Omit<ThreeElements['group'], 'children'> {
@@ -102,16 +104,16 @@ const SEARCHLIGHT = new THREE.SphereGeometry(0.075, 10, 6)
 const HUB_MARKER = new THREE.BoxGeometry(0.035, 0.24, 0.055)
 
 const MATERIALS = {
-  olive: new THREE.MeshStandardMaterial({ color: '#626b45', metalness: 0.16, roughness: 0.86 }),
-  oliveDark: new THREE.MeshStandardMaterial({ color: '#48513a', metalness: 0.17, roughness: 0.89 }),
-  oliveLight: new THREE.MeshStandardMaterial({ color: '#727a52', metalness: 0.12, roughness: 0.84 }),
-  tire: new THREE.MeshStandardMaterial({ color: '#121412', metalness: 0.01, roughness: 0.98 }),
-  hub: new THREE.MeshStandardMaterial({ color: '#384034', metalness: 0.32, roughness: 0.72 }),
-  metal: new THREE.MeshStandardMaterial({ color: '#242a25', metalness: 0.68, roughness: 0.54 }),
-  optics: new THREE.MeshStandardMaterial({ color: '#0b2026', metalness: 0.72, roughness: 0.16 }),
-  grille: new THREE.MeshStandardMaterial({ color: '#1b211c', metalness: 0.42, roughness: 0.78 }),
-  scorched: new THREE.MeshStandardMaterial({ color: '#35382d', metalness: 0.09, roughness: 0.96 }),
-  char: new THREE.MeshStandardMaterial({ color: '#191b19', metalness: 0.12, roughness: 0.98 }),
+  olive: new SurfaceMaterial('armor', { color: '#626b45', metalness: 0.16, roughness: 0.86 }),
+  oliveDark: new SurfaceMaterial('armor', { color: '#48513a', metalness: 0.17, roughness: 0.89 }),
+  oliveLight: new SurfaceMaterial('armor', { color: '#727a52', metalness: 0.12, roughness: 0.84 }),
+  tire: new SurfaceMaterial('rubber', { color: '#121412', metalness: 0.01, roughness: 0.98 }, { mapping: 'cylinder' }),
+  hub: new SurfaceMaterial('metal', { color: '#384034', metalness: 0.32, roughness: 0.72 }),
+  metal: new SurfaceMaterial('metal', { color: '#242a25', metalness: 0.68, roughness: 0.54 }),
+  optics: new SurfaceMaterial('glass', { color: '#0b2026', metalness: 0.72, roughness: 0.16 }, { strength: 0.64 }),
+  grille: new SurfaceMaterial('metal', { color: '#1b211c', metalness: 0.42, roughness: 0.78 }),
+  scorched: new SurfaceMaterial('wreck', { color: '#35382d', metalness: 0.09, roughness: 0.96 }, { meters: [2.9, 2.6] }),
+  char: new SurfaceMaterial('wreck', { color: '#191b19', metalness: 0.12, roughness: 0.98 }, { meters: [2.9, 2.6] }),
   lamp: new THREE.MeshStandardMaterial({ color: '#a9b5a0', emissive: '#293228', emissiveIntensity: 0.25, metalness: 0.18, roughness: 0.38 }),
 }
 

@@ -1,6 +1,8 @@
 import { useEffect, useMemo } from 'react'
 import { Color, DoubleSide, InstancedMesh, MeshDepthMaterial, MeshStandardMaterial, StaticDrawUsage, type BufferGeometry } from 'three'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
+
 import type { MotionClock } from '../stage8b/motionClock'
 
 import { applyLandscapeSurface } from '../landscape/landscapeMaterial'
@@ -25,6 +27,12 @@ function createResources(clock: MotionClock) {
   }
   const signs = new MeshStandardMaterial({ roughness: 0.9, map: texture })
   const ground = applyLandscapeSurface(new MeshStandardMaterial({ roughness: 0.98, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }), 0.55)
+  const finishes: Partial<Record<DetailKind, MeshStandardMaterial>> = {
+    shelter: new SurfaceMaterial('cladding', { roughness: 0.87, vertexColors: true, flatShading: true, side: DoubleSide }, { meters: [3.6, 4.8], strength: 0.72 }),
+    drum: new SurfaceMaterial('metal', { roughness: 0.83, vertexColors: true, flatShading: true, side: DoubleSide }),
+    tire: new SurfaceMaterial('rubber', { roughness: 0.97, vertexColors: true, flatShading: true, side: DoubleSide }),
+    remnant: new SurfaceMaterial('concrete', { roughness: 0.94, vertexColors: true, flatShading: true, side: DoubleSide }),
+  }
   function createBatches(site: DetailSite, prefix: string, layout: readonly DetailPlacement[], plate?: BufferGeometry) {
     const groups = new Map<DetailKind, DetailPlacement[]>()
     for (const placement of layout) {
@@ -35,7 +43,8 @@ function createResources(clock: MotionClock) {
     return [...groups].flatMap(([kind, placements]) => {
       const geometry = geometries[kind]
       const sign = kind === 'wash-sign' || kind === 'route-sign'
-      const mesh = new InstancedMesh(geometry, isWindKind(kind) ? plants.get(kind)! : solid, placements.length)
+      const material = isWindKind(kind) ? plants.get(kind)! : (finishes[kind] ?? solid)
+      const mesh = new InstancedMesh(geometry, material, placements.length)
       const face = sign && plate ? new InstancedMesh(plate, signs, placements.length) : null
       mesh.name = `${prefix}-${kind}`
       mesh.castShadow = CASTERS.has(kind)
@@ -80,6 +89,7 @@ function createResources(clock: MotionClock) {
       }
       Object.values(geometries).forEach((geometry) => geometry.dispose())
       plants.forEach((material) => material.dispose())
+      Object.values(finishes).forEach((material) => material.dispose())
       Object.values(treeDepth).forEach((material) => material.dispose())
       solid.dispose()
       signs.dispose()

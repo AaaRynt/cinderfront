@@ -3,6 +3,8 @@ import type { ThreeElements } from '@react-three/fiber'
 import { memo } from 'react'
 import * as THREE from 'three'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
+
 import { clamp01 } from './modelGeometry.ts'
 
 export interface T72BModelProps extends Omit<ThreeElements['group'], 'children'> {
@@ -72,14 +74,14 @@ const MUZZLE_SLEEVE = new THREE.CylinderGeometry(0.09, 0.09, 0.45, 10)
 const TREAD_MARKER = new THREE.BoxGeometry(0.5, 0.035, 0.24)
 
 const MATERIALS = {
-  armor: new THREE.MeshStandardMaterial({ color: '#596143', metalness: 0.17, roughness: 0.88 }),
-  armorDark: new THREE.MeshStandardMaterial({ color: '#444a35', metalness: 0.2, roughness: 0.9 }),
-  armorLight: new THREE.MeshStandardMaterial({ color: '#68704e', metalness: 0.13, roughness: 0.85 }),
-  char: new THREE.MeshStandardMaterial({ color: '#171a17', metalness: 0.14, roughness: 0.98 }),
-  optics: new THREE.MeshStandardMaterial({ color: '#08171a', metalness: 0.82, roughness: 0.13 }),
-  scorched: new THREE.MeshStandardMaterial({ color: '#34382d', metalness: 0.12, roughness: 0.97 }),
-  track: new THREE.MeshStandardMaterial({ color: '#171a18', metalness: 0.45, roughness: 0.8 }),
-  wheel: new THREE.MeshStandardMaterial({ color: '#30352c', metalness: 0.22, roughness: 0.86 }),
+  armor: new SurfaceMaterial('armor', { color: '#596143', metalness: 0.17, roughness: 0.88 }),
+  armorDark: new SurfaceMaterial('armor', { color: '#444a35', metalness: 0.2, roughness: 0.9 }),
+  armorLight: new SurfaceMaterial('armor', { color: '#68704e', metalness: 0.13, roughness: 0.85 }),
+  char: new SurfaceMaterial('wreck', { color: '#171a17', metalness: 0.14, roughness: 0.98 }, { meters: [2.9, 2.6] }),
+  optics: new SurfaceMaterial('glass', { color: '#08171a', metalness: 0.82, roughness: 0.13 }, { strength: 0.64 }),
+  scorched: new SurfaceMaterial('wreck', { color: '#34382d', metalness: 0.12, roughness: 0.97 }, { meters: [2.9, 2.6] }),
+  track: new SurfaceMaterial('metal', { color: '#171a18', metalness: 0.45, roughness: 0.8 }),
+  wheel: new SurfaceMaterial('metal', { color: '#30352c', metalness: 0.22, roughness: 0.86 }),
 } as const
 
 const ROAD_WHEEL_Z = [-2.35, -1.4, -0.45, 0.5, 1.45, 2.4] as const

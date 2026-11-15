@@ -2,6 +2,8 @@ import type { ThreeElements } from '@react-three/fiber'
 
 import * as THREE from 'three'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
+
 import { clamp01, createPrismGeometryXZ } from './modelGeometry'
 
 export interface WaspModelProps extends Omit<ThreeElements['group'], 'children'> {
@@ -22,23 +24,23 @@ const UNIT_CYLINDER = new THREE.CylinderGeometry(1, 1, 1, 8)
 const DECK_RING = new THREE.RingGeometry(5.5, 5.9, 32)
 
 const MATERIALS = {
-  hull: new THREE.MeshStandardMaterial({ color: '#929da2', roughness: 0.72, metalness: 0.28 }),
-  hullDark: new THREE.MeshStandardMaterial({
+  hull: new SurfaceMaterial('marine', { color: '#929da2', roughness: 0.72, metalness: 0.28 }, { waterline: 0.28, strength: 0.74 }),
+  hullDark: new SurfaceMaterial('marine', {
     color: '#263238',
     roughness: 0.78,
     metalness: 0.18,
   }),
-  deck: new THREE.MeshStandardMaterial({ color: '#343c40', roughness: 0.9, metalness: 0.08 }),
-  island: new THREE.MeshStandardMaterial({
-    color: '#a0aaae',
-    roughness: 0.76,
-    metalness: 0.24,
-  }),
-  windows: new THREE.MeshStandardMaterial({
-    color: '#101b22',
-    roughness: 0.2,
-    metalness: 0.65,
-  }),
+  deck: new SurfaceMaterial('traction', { color: '#343c40', roughness: 0.9, metalness: 0.08 }, { meters: [12, 14.4] }),
+  island: new SurfaceMaterial('paint', { color: '#a0aaae', roughness: 0.76, metalness: 0.24 }, { meters: [12, 7.8], strength: 0.59 }),
+  windows: new SurfaceMaterial(
+    'glass',
+    {
+      color: '#101b22',
+      roughness: 0.2,
+      metalness: 0.65,
+    },
+    { strength: 0.64 },
+  ),
   marking: new THREE.MeshBasicMaterial({ color: '#d8d8cf' }),
 }
 

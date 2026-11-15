@@ -29,6 +29,27 @@ const stage9bVehicleChanges: Readonly<Record<string, string>> = {
   'src/scene/vehicles/LandingModels.tsx': 'mount the revised shared presentation meshes under the existing landing and wheel transforms',
   'src/scene/vehicles/landingModelResources.ts': 'own the revised geometry and flush finish textures alongside the exact support geometry',
 }
+const stage9cMaterialChanges: Readonly<Record<string, string>> = {
+  'src/scene/effects/Stage3BattleEffects.tsx': 'assign the shared charred finish to the existing harbor debris and Talwar damage meshes',
+  'src/scene/effects/stage3/sharedResources.ts': 'use shared steel and charred finishes for fixed equipment and persistent debris',
+  'src/scene/effects/stage4a/sharedResources.ts': 'finish existing failed tank, pipe and rack surfaces with the charred recipe',
+  'src/scene/installations/RadarInstallations.tsx': 'finish radar and gun equipment, their concrete bases and wreck variants',
+  'src/scene/vehicles/Btr80Model.tsx': 'finish the intact armor, opaque optics, wheels and disabled material variants',
+  'src/scene/vehicles/F35BModel.tsx': 'finish airframe coatings, opaque glazing, wheels and exposed metal',
+  'src/scene/vehicles/PantsirModel.tsx': 'finish armor, radar, wheels, opaque glazing and charred material variants',
+  'src/scene/vehicles/Su30MkkGeometry.ts': 'finish the intact and scorched aircraft palettes, opaque canopy and engine metal',
+  'src/scene/vehicles/SupportVehicleGeometry.ts': 'finish the four support roles with paint, rubber, fabric and equipment metal',
+  'src/scene/vehicles/T72BModel.tsx': 'finish turret and hull plates, tracks, wheels and wreck surfaces',
+  'src/scene/vehicles/WaspModel.tsx': 'finish the existing flight deck, marine hull, island plating and opaque windows',
+  'src/scene/vehicles/landingModelResources.ts': 'layer metered finishes over the existing Stage 9B textures and materials',
+  'src/scene/vehicles/navalModelShared.ts': 'share the marine, deck, glazing and metal finishes between Talwar and Molniya',
+  'src/scene/world/stage2/Stage2Structures.tsx': 'select the original doors and tank wall meshes for roll-up and numbered finishes',
+  'src/scene/world/stage2/environment/EnvironmentPrimitives.tsx': 'finish the mounted pipes, utilities, fences, foundations and equipment',
+  'src/scene/world/stage2/stage2Materials.ts': 'set finish recipes for existing district shells, roofs, tank walls, piers and metalwork',
+  'src/scene/world/stage4c/ServiceEquipment.tsx': 'finish the existing steel, timber, concrete, reel, hose and pipe batches',
+  'src/scene/world/stage4c/weathering.ts': 'retire the two previous weathering shaders after migrating all surface assignments',
+  'src/scene/world/stage8a/RoadsideDetail.tsx': 'finish the shelter, drums, tires and remnants without replacing the sign atlas or plant shaders',
+}
 const bytes = new Map<string, Buffer>()
 
 function sourceAt(revision: string, path: string): Buffer {
@@ -43,10 +64,11 @@ function sourceAt(revision: string, path: string): Buffer {
 
 export function stage7cHistoricalSource(path: string): Buffer {
   if (Object.hasOwn(stage9bVehicleChanges, path)) return sourceAt('b7ad822', path)
+  if (Object.hasOwn(stage9cMaterialChanges, path)) return sourceAt('516d6e5', path)
   const viewerReference = Object.hasOwn(stage9aViewerChanges, path) ? sourceAt('94df448', path) : undefined
   if (path === 'src/scene/world/WorldShell.tsx') {
     // Stage 8B replaces the Stage 8A mount with the local presentation group.
-    return Buffer.from(readFileSync(path, 'utf8').replace("import { LocalEnvironmentMotion } from './stage8b/LocalEnvironmentMotion'\n", '').replace('        <LocalEnvironmentMotion />\n', ''))
+    return Buffer.from(sourceAt('516d6e5', path).toString('utf8').replace("import { LocalEnvironmentMotion } from './stage8b/LocalEnvironmentMotion'\n", '').replace('        <LocalEnvironmentMotion />\n', ''))
   }
   if (path === 'src/scene/effects/stage4a/Stage4AFuelDisaster.tsx') {
     // Stage 8C shares the two live front constants with the plants.

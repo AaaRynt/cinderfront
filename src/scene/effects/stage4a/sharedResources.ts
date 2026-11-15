@@ -1,4 +1,6 @@
-import { AdditiveBlending, BoxGeometry, CylinderGeometry, MeshBasicMaterial, MeshStandardMaterial } from 'three'
+import { AdditiveBlending, BoxGeometry, CylinderGeometry, MeshBasicMaterial } from 'three'
+
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
 
 import { STAGE3_GEOMETRIES } from '../stage3/sharedResources.ts'
 import { createSoftSmokeMaterial, createSoftFlameMaterial, SOFT_SMOKE_GEOMETRY, SOFT_FLAME_GEOMETRY } from '../stage3/softParticles'
@@ -19,7 +21,7 @@ export const STAGE4A_FUEL_MATERIALS = {
   burstHot: new MeshBasicMaterial({ blending: AdditiveBlending, color: '#ffe29a', depthWrite: false, opacity: 0.9, toneMapped: false, transparent: true }),
   burstInner: new MeshBasicMaterial({ blending: AdditiveBlending, color: '#ff9b35', depthWrite: false, opacity: 0.82, toneMapped: false, transparent: true }),
   burstOuter: new MeshBasicMaterial({ blending: AdditiveBlending, color: '#d94712', depthWrite: false, opacity: 0.68, toneMapped: false, transparent: true }),
-  charredMetal: new MeshStandardMaterial({ color: '#5b6258', flatShading: true, metalness: 0.18, roughness: 0.9 }),
+  charredMetal: new SurfaceMaterial('wreck', { color: '#5b6258', flatShading: true, metalness: 0.18, roughness: 0.9 }),
   fireInner: createSoftFlameMaterial('#ffd77a', 0.9),
   fireOuter: createSoftFlameMaterial('#e44a12', 0.9),
   flash: new MeshBasicMaterial({ blending: AdditiveBlending, color: '#fff1c6', depthWrite: false, opacity: 0.86, toneMapped: false, transparent: true }),

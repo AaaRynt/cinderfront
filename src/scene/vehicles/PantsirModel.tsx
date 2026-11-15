@@ -3,6 +3,8 @@ import type { ThreeElements } from '@react-three/fiber'
 import { memo } from 'react'
 import * as THREE from 'three'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
+
 import { clamp01 } from './modelGeometry'
 
 export interface PantsirModelProps extends Omit<ThreeElements['group'], 'children'> {
@@ -38,24 +40,28 @@ const WHEEL_HUB = new THREE.CylinderGeometry(0.26, 0.26, 0.395, 12)
 const WHEEL_MARKER = new THREE.BoxGeometry(0.032, 0.29, 0.065)
 
 const MATERIALS = {
-  body: new THREE.MeshStandardMaterial({ color: '#697250', roughness: 0.86, metalness: 0.14 }),
-  bodyDark: new THREE.MeshStandardMaterial({
+  body: new SurfaceMaterial('armor', { color: '#697250', roughness: 0.86, metalness: 0.14 }),
+  bodyDark: new SurfaceMaterial('armor', {
     color: '#4c543b',
     roughness: 0.88,
     metalness: 0.12,
   }),
-  wreck: new THREE.MeshStandardMaterial({ color: '#262824', roughness: 0.96, metalness: 0.1 }),
-  scorchedOlive: new THREE.MeshStandardMaterial({
-    color: '#3d4234',
-    roughness: 0.95,
-    metalness: 0.08,
-  }),
-  tire: new THREE.MeshStandardMaterial({ color: '#111312', roughness: 0.98, metalness: 0.02 }),
-  glass: new THREE.MeshStandardMaterial({ color: '#10232a', roughness: 0.12, metalness: 0.72 }),
-  metal: new THREE.MeshStandardMaterial({ color: '#202521', roughness: 0.55, metalness: 0.66 }),
-  radar: new THREE.MeshStandardMaterial({ color: '#7d865e', roughness: 0.76, metalness: 0.2 }),
+  wreck: new SurfaceMaterial('wreck', { color: '#262824', roughness: 0.96, metalness: 0.1 }, { meters: [2.9, 2.6] }),
+  scorchedOlive: new SurfaceMaterial(
+    'wreck',
+    {
+      color: '#3d4234',
+      roughness: 0.95,
+      metalness: 0.08,
+    },
+    { meters: [2.9, 2.6] },
+  ),
+  tire: new SurfaceMaterial('rubber', { color: '#111312', roughness: 0.98, metalness: 0.02 }, { mapping: 'cylinder' }),
+  glass: new SurfaceMaterial('glass', { color: '#10232a', roughness: 0.12, metalness: 0.72 }, { strength: 0.64 }),
+  metal: new SurfaceMaterial('metal', { color: '#202521', roughness: 0.55, metalness: 0.66 }),
+  radar: new SurfaceMaterial('paint', { color: '#7d865e', roughness: 0.76, metalness: 0.2 }),
   tubeMouth: new THREE.MeshStandardMaterial({ color: '#090b0a', roughness: 0.92, metalness: 0.05 }),
-  tubeCap: new THREE.MeshStandardMaterial({ color: '#79815c', roughness: 0.82, metalness: 0.14 }),
+  tubeCap: new SurfaceMaterial('armor', { color: '#79815c', roughness: 0.82, metalness: 0.14 }),
   ember: new THREE.MeshBasicMaterial({ color: '#ff7b25' }),
 }
 

@@ -1,6 +1,8 @@
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { BoxGeometry, BufferGeometry, CylinderGeometry, InstancedMesh, Matrix4, MeshStandardMaterial, StaticDrawUsage } from 'three'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
+
 import type { WorldPosition } from '../../worldData.ts'
 import type { EnvironmentResponseGroup, EnvironmentResponseInstance } from './responseGroups.ts'
 import type { DeterministicSeed } from './seededLayout.ts'
@@ -14,10 +16,10 @@ import { createEnvironmentUserData } from './responseGroups.ts'
 const UNIT_BOX_GEOMETRY = new BoxGeometry(1, 1, 1)
 const UNIT_CYLINDER_GEOMETRY = new CylinderGeometry(0.5, 0.5, 1, 8)
 
-const FENCE_MATERIAL = new MeshStandardMaterial({ color: '#5b605b', metalness: 0.34, roughness: 0.72 })
-const UTILITY_MATERIAL = new MeshStandardMaterial({ color: '#4b4940', metalness: 0.08, roughness: 0.88 })
-const WIRE_MATERIAL = new MeshStandardMaterial({ color: '#343938', metalness: 0.55, roughness: 0.54 })
-const LIGHT_STRUCTURE_MATERIAL = new MeshStandardMaterial({ color: '#626965', metalness: 0.48, roughness: 0.52 })
+const FENCE_MATERIAL = new SurfaceMaterial('metal', { color: '#5b605b', metalness: 0.34, roughness: 0.72 }, { strength: 0.71 })
+const UTILITY_MATERIAL = new SurfaceMaterial('paint', { color: '#4b4940', metalness: 0.08, roughness: 0.88 })
+const WIRE_MATERIAL = new SurfaceMaterial('metal', { color: '#343938', metalness: 0.55, roughness: 0.54 }, { strength: 0.71 })
+const LIGHT_STRUCTURE_MATERIAL = new SurfaceMaterial('metal', { color: '#626965', metalness: 0.48, roughness: 0.52 })
 const LIGHT_LENS_MATERIAL = new MeshStandardMaterial({
   color: '#d7b56d',
   emissive: '#8f5a20',
@@ -25,12 +27,12 @@ const LIGHT_LENS_MATERIAL = new MeshStandardMaterial({
   metalness: 0.04,
   roughness: 0.5,
 })
-const PIPE_MATERIAL = new MeshStandardMaterial({ color: '#7a7d70', metalness: 0.46, roughness: 0.58 })
-const PIPE_SUPPORT_MATERIAL = new MeshStandardMaterial({ color: '#505954', metalness: 0.35, roughness: 0.68 })
-const CONCRETE_MATERIAL = new MeshStandardMaterial({ color: '#77766c', metalness: 0, roughness: 0.96 })
-const EQUIPMENT_MATERIAL = new MeshStandardMaterial({ color: '#596057', metalness: 0.12, roughness: 0.82 })
-const EQUIPMENT_DARK_MATERIAL = new MeshStandardMaterial({ color: '#303633', metalness: 0.24, roughness: 0.72 })
-const INSULATOR_MATERIAL = new MeshStandardMaterial({ color: '#81745f', metalness: 0.02, roughness: 0.64 })
+const PIPE_MATERIAL = new SurfaceMaterial('pipe', { color: '#7a7d70', metalness: 0.46, roughness: 0.58 }, { mapping: 'cylinder' })
+const PIPE_SUPPORT_MATERIAL = new SurfaceMaterial('paint', { color: '#505954', metalness: 0.35, roughness: 0.68 })
+const CONCRETE_MATERIAL = new SurfaceMaterial('concrete', { color: '#77766c', metalness: 0, roughness: 0.96 })
+const EQUIPMENT_MATERIAL = new SurfaceMaterial('paint', { color: '#596057', metalness: 0.12, roughness: 0.82 })
+const EQUIPMENT_DARK_MATERIAL = new SurfaceMaterial('metal', { color: '#303633', metalness: 0.24, roughness: 0.72 })
+const INSULATOR_MATERIAL = new SurfaceMaterial('concrete', { color: '#81745f', metalness: 0.02, roughness: 0.64 }, { strength: 0.4, meters: [2, 2] })
 
 type StaticInstancedRunProps = Readonly<{
   castShadow?: boolean

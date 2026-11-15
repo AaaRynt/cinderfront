@@ -2,6 +2,7 @@ import * as THREE from 'three'
 
 import type { SupportSubtype } from '@/simulation/supportConvoyTypes'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
 import { SUPPORT_DIMENSIONS, SUPPORT_WHEEL_RADIUS_METERS } from '@/simulation/supportConvoy'
 
 export const BOX = new THREE.BoxGeometry(1, 1, 1)
@@ -9,17 +10,17 @@ export const TIRE = new THREE.CylinderGeometry(SUPPORT_WHEEL_RADIUS_METERS, SUPP
 export const HUB = new THREE.CylinderGeometry(0.24, 0.24, 0.315, 12)
 const REEL = new THREE.CylinderGeometry(0.2, 0.2, 0.8, 12)
 export const SUPPORT_MATERIALS = {
-  fire: new THREE.MeshStandardMaterial({ color: '#913c31', roughness: 0.78, metalness: 0.18 }),
-  engineering: new THREE.MeshStandardMaterial({ color: '#8b805b', roughness: 0.84, metalness: 0.16 }),
-  recovery: new THREE.MeshStandardMaterial({ color: '#64704f', roughness: 0.85, metalness: 0.2 }),
-  logistics: new THREE.MeshStandardMaterial({ color: '#6c765b', roughness: 0.85, metalness: 0.14 }),
-  tarp: new THREE.MeshStandardMaterial({ color: '#84785b', roughness: 0.98, metalness: 0.01 }),
-  tarpAlternate: new THREE.MeshStandardMaterial({ color: '#555e50', roughness: 0.97, metalness: 0.01 }),
-  chassis: new THREE.MeshStandardMaterial({ color: '#292e2b', roughness: 0.81, metalness: 0.36 }),
-  equipment: new THREE.MeshStandardMaterial({ color: '#888d83', roughness: 0.74, metalness: 0.52 }),
-  tire: new THREE.MeshStandardMaterial({ color: '#161a18', roughness: 0.98 }),
+  fire: new SurfaceMaterial('paint', { color: '#913c31', roughness: 0.78, metalness: 0.18 }, { strength: 0.74 }),
+  engineering: new SurfaceMaterial('paint', { color: '#8b805b', roughness: 0.84, metalness: 0.16 }),
+  recovery: new SurfaceMaterial('armor', { color: '#64704f', roughness: 0.85, metalness: 0.2 }),
+  logistics: new SurfaceMaterial('paint', { color: '#6c765b', roughness: 0.85, metalness: 0.14 }),
+  tarp: new SurfaceMaterial('fabric', { color: '#84785b', roughness: 0.98, metalness: 0.01 }),
+  tarpAlternate: new SurfaceMaterial('fabric', { color: '#555e50', roughness: 0.97, metalness: 0.01 }),
+  chassis: new SurfaceMaterial('metal', { color: '#292e2b', roughness: 0.81, metalness: 0.36 }),
+  equipment: new SurfaceMaterial('cladding', { color: '#888d83', roughness: 0.74, metalness: 0.52 }, { horizontalRibs: true, meters: [4, 2.5], strength: 0.72 }),
+  tire: new SurfaceMaterial('rubber', { color: '#161a18', roughness: 0.98 }, { mapping: 'cylinder' }),
   // Solid reflective glazing: sealed cab, no interior or occupants.
-  glass: new THREE.MeshStandardMaterial({ color: '#101e26', roughness: 0.12, metalness: 0.88 }),
+  glass: new SurfaceMaterial('glass', { color: '#101e26', roughness: 0.12, metalness: 0.88 }, { strength: 0.64 }),
 } as const
 
 interface Part {

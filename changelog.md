@@ -391,3 +391,9 @@ The native 1× run reached T+189.07. All 24 matched canvas captures and 1,053 sa
 Refined both shared landing vehicle models. Rounded rubber skirts, plated deck edges, ducted fans and inset machinery distinguish the LCAC assemblies. The LAV-25s have faceted armor, scalloped wheel arches and layered hubs. Flush finish textures leave the original support geometry intact.
 
 Two paired 1× clips show the existing guided approach and unloading. Both groups pass full mounted clearance checks, and the 31 mounted comparisons match the original contact and motion. Draw submissions fell by 15–67 across 19 matched poses, with a 3.30% maximum triangle increase and zero added lights. Both TypeScript checks, lint, 810 tests across 78 files and whitespace checks passed. [Stage 9B acceptance and evidence](STAGE9B_ACCEPTANCE.md)
+
+## Stage 9C — Vehicle, Building, and Facility Texture Upgrade (2026-11-15)
+
+Added shared procedural finishes to the mounted aircraft, ships, landing craft, armor, support trucks, buildings and facilities. Meter-scaled panel seams, corrugation, traction and wear vary color, surface relief and roughness. Tank numbers are painted directly into the material and damaged variants use soot and exposed metal.
+
+All 39 matched views retain the reference draw and triangle totals, including shadows. Four paired 1× clips show the offshore opening, inspection pass, fuel cascade and unloading. Warm resource counts stabilize with two extra textures and about 2.75 MiB of estimated texture memory. Median viewer readiness increased from 4.79 to 5.15 s in three paired trials. Both fixture pins, both TypeScript checks, lint, 814 tests and whitespace checks passed. [Stage 9C acceptance and evidence](STAGE9C_ACCEPTANCE.md)

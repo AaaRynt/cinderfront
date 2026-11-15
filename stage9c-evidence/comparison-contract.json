@@ -1,0 +1,329 @@
+{
+  "reference": "516d6e5",
+  "frozenBeforeMaterialEdits": true,
+  "viewport": [1280, 720],
+  "dpr": 1,
+  "poses": [
+    {
+      "id": "wasp-opening",
+      "t": 0,
+      "preset": "wasp",
+      "guided": true
+    },
+    {
+      "id": "f35-lift",
+      "t": 14.7,
+      "preset": "f35-02",
+      "guided": true
+    },
+    {
+      "id": "f35-close",
+      "t": 2,
+      "preset": "f35-01",
+      "close": {
+        "actor": "attacker_f35_01",
+        "eye": [13, 7, 10],
+        "aim": [0, 1, -1]
+      }
+    },
+    {
+      "id": "radar-guided",
+      "t": 24.8,
+      "preset": "radar-hill",
+      "guided": true
+    },
+    {
+      "id": "search-intact",
+      "t": 37,
+      "preset": "search-radar",
+      "close": {
+        "actor": "primary-search-radar",
+        "eye": [105, 49, 114],
+        "aim": [0, 10, 0]
+      }
+    },
+    {
+      "id": "search-wreck",
+      "t": 52,
+      "preset": "search-radar",
+      "close": {
+        "actor": "primary-search-radar",
+        "eye": [105, 49, 114],
+        "aim": [0, 10, 0]
+      }
+    },
+    {
+      "id": "pantsir-intact",
+      "t": 114,
+      "preset": "secondary-pantsir"
+    },
+    {
+      "id": "pantsir-wreck",
+      "t": 145,
+      "preset": "secondary-pantsir"
+    },
+    {
+      "id": "harbor-intact",
+      "t": 32,
+      "preset": "harbor"
+    },
+    {
+      "id": "harbor-damaged",
+      "t": 65,
+      "preset": "harbor"
+    },
+    {
+      "id": "warehouse-close",
+      "t": 32,
+      "preset": "harbor",
+      "absolute": {
+        "eye": [-3660, 67, 4060],
+        "aim": [-3620, 26, 4245]
+      }
+    },
+    {
+      "id": "talwar-intact",
+      "t": 32,
+      "preset": "talwar"
+    },
+    {
+      "id": "talwar-aftermath",
+      "t": 150,
+      "preset": "talwar"
+    },
+    {
+      "id": "molniya-close",
+      "t": 100,
+      "preset": "molniya",
+      "close": {
+        "actor": "defender-molniya-01",
+        "eye": [53, 29, -41],
+        "aim": [0, 3, 0]
+      }
+    },
+    {
+      "id": "bay-pass",
+      "t": 58,
+      "preset": "inspection-bay",
+      "guided": true
+    },
+    {
+      "id": "convoy",
+      "t": 67,
+      "preset": "support-convoy",
+      "guided": true
+    },
+    {
+      "id": "convoy-close",
+      "t": 58,
+      "preset": "support-convoy",
+      "close": {
+        "actor": "defender_support_fire_01",
+        "eye": [9.8, 6.6, -12.3],
+        "aim": [0, 1.5, 0]
+      }
+    },
+    {
+      "id": "btr-intact",
+      "t": 92,
+      "preset": "btr"
+    },
+    {
+      "id": "btr-wreck",
+      "t": 146,
+      "preset": "btr"
+    },
+    {
+      "id": "t72-intact",
+      "t": 124,
+      "preset": "t72"
+    },
+    {
+      "id": "t72-wreck",
+      "t": 152,
+      "preset": "t72"
+    },
+    {
+      "id": "su30-intact",
+      "t": 116,
+      "preset": "su30",
+      "close": {
+        "actor": "defender_su30_01",
+        "eye": [17, 9, 12],
+        "aim": [0, 1, 0]
+      }
+    },
+    {
+      "id": "su30-damaged",
+      "t": 140,
+      "preset": "su30",
+      "close": {
+        "actor": "defender_su30_01",
+        "eye": [17, 9, 12],
+        "aim": [0, 1, 0]
+      }
+    },
+    {
+      "id": "fuel-intact",
+      "t": 82,
+      "preset": "fuel-storage"
+    },
+    {
+      "id": "fuel-busy",
+      "t": 98,
+      "preset": "fuel-storage"
+    },
+    {
+      "id": "tank-close",
+      "t": 82,
+      "preset": "fuel-storage",
+      "absolute": {
+        "eye": [-910, 61, 2412],
+        "aim": [-781, 42, 2520]
+      }
+    },
+    {
+      "id": "tank-aftermath",
+      "t": 165,
+      "preset": "fuel-storage",
+      "absolute": {
+        "eye": [-910, 61, 2412],
+        "aim": [-781, 42, 2520]
+      }
+    },
+    {
+      "id": "industrial",
+      "t": 113,
+      "preset": "industrial"
+    },
+    {
+      "id": "ammo-intact",
+      "t": 112,
+      "preset": "ammunition"
+    },
+    {
+      "id": "ammo-aftermath",
+      "t": 144,
+      "preset": "ammunition"
+    },
+    {
+      "id": "bunker-close",
+      "t": 112,
+      "preset": "ammunition",
+      "absolute": {
+        "eye": [1250, 58, 2428],
+        "aim": [1300, 34, 2354]
+      }
+    },
+    {
+      "id": "shore-break",
+      "t": 158,
+      "preset": "shore-break",
+      "guided": true
+    },
+    {
+      "id": "unloading",
+      "t": 168.75,
+      "preset": "lav-east",
+      "guided": true
+    },
+    {
+      "id": "last-ramp",
+      "t": 186.75,
+      "preset": "lcac-east",
+      "guided": true
+    },
+    {
+      "id": "lcac-close",
+      "t": 187.9,
+      "preset": "lcac-east",
+      "close": {
+        "actor": "attacker_lcac_02",
+        "eye": [15, 9, -18],
+        "aim": [0, 1.2, -5]
+      }
+    },
+    {
+      "id": "lav-close",
+      "t": 207,
+      "preset": "lav-east",
+      "close": {
+        "actor": "attacker_lav_05",
+        "eye": [6.5, 3.7, -6.9],
+        "aim": [0, 1.25, -0.15]
+      }
+    },
+    {
+      "id": "btr-wreck-close",
+      "t": 146,
+      "preset": "btr",
+      "close": {
+        "actor": "defender_btr_01",
+        "eye": [8, 5, -8],
+        "aim": [0, 0.9, 0]
+      }
+    },
+    {
+      "id": "t72-wreck-close",
+      "t": 164,
+      "preset": "t72",
+      "close": {
+        "actor": "defender_t72_01",
+        "eye": [9.8, 6.6, -9.3],
+        "aim": [0, 1.1, 0]
+      }
+    },
+    {
+      "id": "bay-close",
+      "t": 58,
+      "preset": "inspection-bay",
+      "absolute": {
+        "eye": [4393, 53, 233],
+        "aim": [4357, 45, 227]
+      }
+    }
+  ],
+  "clips": [
+    {
+      "id": "offshore-pass",
+      "start": 3.7,
+      "end": 17.7,
+      "presets": ["wasp", "f35-02"]
+    },
+    {
+      "id": "inspection-pass",
+      "start": 53.2,
+      "end": 64.8,
+      "presets": ["inspection-bay", "support-convoy"]
+    },
+    {
+      "id": "fuel-transition",
+      "start": 90,
+      "end": 99.5,
+      "presets": ["fuel-storage"],
+      "manual": true
+    },
+    {
+      "id": "guided-unloading",
+      "start": 164.2,
+      "end": 176.6,
+      "presets": ["lav-east", "lcac-east"]
+    }
+  ],
+  "pacing": [
+    {
+      "id": "fuel-pacing",
+      "start": 91.2,
+      "end": 101.2,
+      "presets": ["fuel-storage"],
+      "manual": true
+    },
+    {
+      "id": "unloading-pacing",
+      "start": 165.7,
+      "end": 176,
+      "presets": ["lav-east", "lcac-east"]
+    }
+  ],
+  "mountedSampleTimes": [0, 14.7, 24.8, 42.1, 46, 49, 58, 67, 82, 92, 98, 111, 116, 121.1, 132.65, 135, 140, 156.4, 168.75, 180, 186.75, 188.2, 207, 7200]
+}

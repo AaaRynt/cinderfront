@@ -4,7 +4,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import { BoxGeometry, CylinderGeometry, Matrix4, Quaternion, StaticDrawUsage, Vector3 } from 'three'
 
 import type { WorldPosition, XZPoint } from '../worldData.ts'
-import type { Stage2Materials } from './stage2Materials.ts'
+import type { Stage2Materials, TankWallId } from './stage2Materials.ts'
 
 import { matrixBetween, transformMatrix } from './environment/primitiveLayout.ts'
 import { PolygonPrism, PolygonSurface } from './Stage2Meshes.tsx'
@@ -89,7 +89,7 @@ export function Warehouse({ baseY, heightM, id, materials, points }: { baseY: nu
             const z = edge.start[1] + (edge.end[1] - edge.start[1]) * progress
             return (
               <group key={`${id}:bay:${edgeIndex}:${bayIndex}`} position={[x, baseY, z]} rotation={[0, edge.heading, 0]}>
-                <mesh castShadow material={materials.darkSteel} position={[0, doorHeight / 2, 0]}>
+                <mesh castShadow material={materials.warehouseDoor} position={[0, doorHeight / 2, 0]}>
                   <boxGeometry args={[1.2, doorHeight, doorWidth]} />
                 </mesh>
                 <mesh castShadow material={materials.paintedSteel} position={[0, doorHeight + 0.7, 0]}>
@@ -164,13 +164,13 @@ export function GantryCrane({ headingRadians, id, materials, position, scale = 1
   )
 }
 
-export function FuelTank({ center, heightM, id, materials, radiusM }: { center: WorldPosition; heightM: number; id: string; materials: Stage2Materials; radiusM: number }) {
+export function FuelTank({ center, heightM, id, materials, radiusM }: { center: WorldPosition; heightM: number; id: TankWallId; materials: Stage2Materials; radiusM: number }) {
   const roofSpokeMatrices = useMemo(() => TANK_ROOF_SPOKE_ANGLES.map((angle) => matrixBetween([Math.cos(angle) * 7, heightM + 1.08, Math.sin(angle) * 7], [Math.cos(angle) * radiusM * 0.88, heightM + 1.08, Math.sin(angle) * radiusM * 0.88], 0.24)), [heightM, radiusM])
   const railPostMatrices = useMemo(() => TANK_RIB_ANGLES.map((angle) => transformMatrix([Math.cos(angle) * radiusM * 0.965, heightM + 2.25, Math.sin(angle) * radiusM * 0.965], [0.38, 1.9, 0.38])), [heightM, radiusM])
 
   return (
     <group name={id} position={center}>
-      <mesh castShadow material={materials.tankWall} position={[0, heightM / 2, 0]} receiveShadow>
+      <mesh castShadow material={materials[id]} position={[0, heightM / 2, 0]} receiveShadow>
         <cylinderGeometry args={[radiusM, radiusM, heightM, 28, 1, false]} />
       </mesh>
       {[0.24, 0.5, 0.76].map((heightFraction) => (

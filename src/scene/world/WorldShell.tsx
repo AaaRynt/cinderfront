@@ -2,6 +2,8 @@ import type { ThreeElements } from '@react-three/fiber'
 
 import { useEffect, useMemo } from 'react'
 
+import { retainSurfaceTextures } from '@/scene/materials/surfaceTextures'
+
 import { createLegacyRockResources, LegacyRockResourcesContext } from './landscape/legacyRockResources'
 import { SparseTrees } from './landscape/SparseTrees'
 import { BeachheadEnvironment } from './stage2/BeachheadEnvironment.tsx'
@@ -23,6 +25,7 @@ export type WorldShellProps = Pick<ThreeElements['group'], 'visible'>
 export function WorldShell({ visible = true }: WorldShellProps) {
   const materials = useMemo(() => createStage2Materials(), [])
   const rocks = useMemo(() => createLegacyRockResources(), [])
+  useEffect(retainSurfaceTextures, [])
   useEffect(() => () => rocks.dispose(), [rocks])
 
   useEffect(

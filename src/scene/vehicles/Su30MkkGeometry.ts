@@ -1,5 +1,7 @@
 import * as THREE from 'three'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
+
 import { SU30_ENGINE_OFFSETS } from '../../simulation/su30ModelData.ts'
 import { createPrismGeometryXZ, createSectionedBodyGeometry } from './modelGeometry.ts'
 
@@ -8,13 +10,13 @@ const NOZZLE = new THREE.CylinderGeometry(0.7, 0.85, 1, 16, 1, true)
 const EXHAUST_DISC = new THREE.CircleGeometry(0.675, 16)
 
 export const SU30_MATERIALS = {
-  upper: new THREE.MeshStandardMaterial({ color: '#65727b', roughness: 0.67, metalness: 0.32, flatShading: true }),
-  lower: new THREE.MeshStandardMaterial({ color: '#899294', roughness: 0.72, metalness: 0.24, flatShading: true }),
-  nose: new THREE.MeshStandardMaterial({ color: '#35424d', roughness: 0.76, metalness: 0.19 }),
-  canopy: new THREE.MeshStandardMaterial({ color: '#101c28', roughness: 0.09, metalness: 0.86 }),
-  intake: new THREE.MeshStandardMaterial({ color: '#090f13', roughness: 0.86, metalness: 0.2 }),
-  engine: new THREE.MeshStandardMaterial({ color: '#414b4e', roughness: 0.56, metalness: 0.72 }),
-  scorched: new THREE.MeshStandardMaterial({ color: '#252a29', roughness: 0.92, metalness: 0.26 }),
+  upper: new SurfaceMaterial('airframe', { color: '#65727b', roughness: 0.67, metalness: 0.32, flatShading: true }),
+  lower: new SurfaceMaterial('airframe', { color: '#899294', roughness: 0.72, metalness: 0.24, flatShading: true }),
+  nose: new SurfaceMaterial('airframe', { color: '#35424d', roughness: 0.76, metalness: 0.19 }, { strength: 0.42 }),
+  canopy: new SurfaceMaterial('glass', { color: '#101c28', roughness: 0.09, metalness: 0.86 }),
+  intake: new SurfaceMaterial('metal', { color: '#090f13', roughness: 0.86, metalness: 0.2 }),
+  engine: new SurfaceMaterial('metal', { color: '#414b4e', roughness: 0.56, metalness: 0.72 }),
+  scorched: new SurfaceMaterial('wreck', { color: '#252a29', roughness: 0.92, metalness: 0.26 }, { meters: [2.9, 2.6] }),
 } as const
 
 const NOSE = createSectionedBodyGeometry(

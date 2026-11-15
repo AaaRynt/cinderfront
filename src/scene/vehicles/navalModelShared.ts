@@ -1,5 +1,7 @@
 import * as THREE from 'three'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
+
 /** One faceted cross-section of a ship hull. All values are raw meters. */
 export interface NavalHullSection {
   z: number
@@ -73,15 +75,15 @@ export const NAVAL_GEOMETRIES = {
 
 /** Shared restrained naval palette; glazing is opaque and contains no occupants. */
 export const NAVAL_MATERIALS = {
-  hull: new THREE.MeshStandardMaterial({ color: '#829096', roughness: 0.74, metalness: 0.28, flatShading: true }),
-  hullDark: new THREE.MeshStandardMaterial({ color: '#4d5a5f', roughness: 0.82, metalness: 0.2, flatShading: true }),
-  underwater: new THREE.MeshStandardMaterial({ color: '#3f2929', roughness: 0.9, metalness: 0.12, flatShading: true }),
-  deck: new THREE.MeshStandardMaterial({ color: '#364044', roughness: 0.9, metalness: 0.12 }),
-  superstructure: new THREE.MeshStandardMaterial({ color: '#99a5a8', roughness: 0.72, metalness: 0.3, flatShading: true }),
-  superstructureDark: new THREE.MeshStandardMaterial({ color: '#657277', roughness: 0.78, metalness: 0.28, flatShading: true }),
-  metal: new THREE.MeshStandardMaterial({ color: '#263035', roughness: 0.48, metalness: 0.72 }),
-  glazing: new THREE.MeshStandardMaterial({ color: '#101c22', roughness: 0.14, metalness: 0.82 }),
-  radar: new THREE.MeshStandardMaterial({ color: '#bdc5c3', roughness: 0.66, metalness: 0.34 }),
-  launchCap: new THREE.MeshStandardMaterial({ color: '#242d30', roughness: 0.72, metalness: 0.35 }),
+  hull: new SurfaceMaterial('marine', { color: '#829096', roughness: 0.74, metalness: 0.28, flatShading: true }, { waterline: 0.2, strength: 0.74 }),
+  hullDark: new SurfaceMaterial('marine', { color: '#4d5a5f', roughness: 0.82, metalness: 0.2, flatShading: true }),
+  underwater: new SurfaceMaterial('marine', { color: '#3f2929', roughness: 0.9, metalness: 0.12, flatShading: true }),
+  deck: new SurfaceMaterial('traction', { color: '#364044', roughness: 0.9, metalness: 0.12 }, { meters: [8.4, 10.8] }),
+  superstructure: new SurfaceMaterial('paint', { color: '#99a5a8', roughness: 0.72, metalness: 0.3, flatShading: true }, { meters: [9.6, 7.2], strength: 0.51 }),
+  superstructureDark: new SurfaceMaterial('paint', { color: '#657277', roughness: 0.78, metalness: 0.28, flatShading: true }, { meters: [9.6, 7.2], strength: 0.6 }),
+  metal: new SurfaceMaterial('metal', { color: '#263035', roughness: 0.48, metalness: 0.72 }),
+  glazing: new SurfaceMaterial('glass', { color: '#101c22', roughness: 0.14, metalness: 0.82 }, { strength: 0.64 }),
+  radar: new SurfaceMaterial('paint', { color: '#bdc5c3', roughness: 0.66, metalness: 0.34 }),
+  launchCap: new SurfaceMaterial('metal', { color: '#242d30', roughness: 0.72, metalness: 0.35 }),
   marking: new THREE.MeshBasicMaterial({ color: '#d9d9cf' }),
 } as const

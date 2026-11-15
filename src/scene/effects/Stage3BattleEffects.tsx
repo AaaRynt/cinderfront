@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
-import { BoxGeometry, DynamicDrawUsage, InstancedMesh, MeshStandardMaterial, Object3D, Shape, ShapeGeometry } from 'three'
+import { BoxGeometry, DynamicDrawUsage, InstancedMesh, Object3D, Shape, ShapeGeometry } from 'three'
 
 import type { SimulationWorldState, Vector3 } from '@/simulation'
 
+import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
 import { AIR_GROUND_STRIKE_BY_ID, AMMUNITION_COOKOFF_SCHEDULE, deriveMolniyaState, transformLocalOffsetByPose } from '@/simulation'
 import { getMolniyaRuntimePresentation } from '@/simulation/aftermathSurvivors'
 
@@ -14,6 +15,7 @@ import { periodicAngle } from './aftermath/effectClocks'
 import { IndustrialSecondaryActivity } from './aftermath/IndustrialSecondaryActivity'
 import { ImpactEffect } from './BattleEffects.tsx'
 import { AMMUNITION_EFFECT_POSITIONS, AmmunitionCookoffEffect, BlastResponseField, BoundedSmokeColumn, GuidedBomb, PersistentBlastDamage, PersistentGroundFires, createBlastResponseLayout } from './stage3/index.ts'
+import { STAGE3_MATERIALS } from './stage3/sharedResources.ts'
 import { Stage4AFuelDisaster } from './stage4a/index.ts'
 
 const FUEL_RESPONSE_ORIGIN: Stage3Vec3 = [-545, getTerrainHeight(-545, 2_050), 2_050]
@@ -74,7 +76,7 @@ const RESPONSE_LAYOUT = createBlastResponseLayout({
 }).filter((descriptor) => FUEL_TANKS.every((tank) => Math.hypot(descriptor.position[0] - tank.center[0], descriptor.position[2] - tank.center[1]) > tank.radiusM + 18))
 
 const HARBOR_DEBRIS_GEOMETRY = new BoxGeometry(1, 1, 1)
-const HARBOR_DEBRIS_MATERIAL = new MeshStandardMaterial({ color: '#2a302e', metalness: 0.42, roughness: 0.76 })
+const HARBOR_DEBRIS_MATERIAL = new SurfaceMaterial('wreck', { color: '#2a302e', metalness: 0.42, roughness: 0.76 })
 const WAREHOUSE_ROOF_HEIGHT = () => WAREHOUSE_HIT[1]
 
 function tuple(value: Vector3): Stage3Vec3 {
@@ -191,9 +193,8 @@ function HarborDamage({ world }: { world: SimulationWorldState }) {
         <>
           <PersistentGroundFires descriptors={HEAVY_FIRE} eventTimeSeconds={72} origin={talwarDeckFire} timeSeconds={time} />
           <BoundedSmokeColumn ageSeconds={time - 72.25} heightM={135} origin={talwarSmoke} profile="local" puffCount={15} seed="talwar-first-hit-smoke" />
-          <mesh position={talwarDeckFire} rotation={[0.2, talwar.pose.rotation.y, -0.4]}>
+          <mesh material={STAGE3_MATERIALS.talwarDeckWreck} position={talwarDeckFire} rotation={[0.2, talwar.pose.rotation.y, -0.4]}>
             <boxGeometry args={[14, 1.1, 9]} />
-            <meshStandardMaterial color="#202321" metalness={0.45} roughness={0.86} />
           </mesh>
         </>
       ) : null}
@@ -201,9 +202,8 @@ function HarborDamage({ world }: { world: SimulationWorldState }) {
         <>
           <PersistentGroundFires descriptors={HEAVY_FIRE} eventTimeSeconds={115} origin={talwarHangarFire} timeSeconds={time} />
           <BoundedSmokeColumn ageSeconds={time - 115.2} heightM={150} origin={talwarHangarFire} profile="local" puffCount={16} seed="talwar-second-hit-smoke" />
-          <mesh position={talwarHangarFire} rotation={[-0.35, talwar.pose.rotation.y, 0.25]}>
+          <mesh material={STAGE3_MATERIALS.talwarHangarWreck} position={talwarHangarFire} rotation={[-0.35, talwar.pose.rotation.y, 0.25]}>
             <boxGeometry args={[18, 1.3, 12]} />
-            <meshStandardMaterial color="#191c1b" metalness={0.48} roughness={0.88} />
           </mesh>
         </>
       ) : null}
