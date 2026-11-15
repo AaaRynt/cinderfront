@@ -11,7 +11,8 @@ export interface ObservationCue {
 // Presentation cues use the observation clock. The authored events keep
 // their own times, including the scripted endpoint and the final transfers.
 export const OBSERVATION_CUES: readonly ObservationCue[] = [
-  { atSeconds: 0, preset: 'wasp', title: 'Offshore opening', subject: 'Wasp and the first F-35B launch' },
+  { atSeconds: 0, preset: 'wasp', title: 'Offshore opening', subject: 'Wasp underway with both aircraft on deck' },
+  { atSeconds: 3, preset: 'f35-01', title: 'First aircraft departs', subject: 'F-35B 01 prepares and lifts from the deck' },
   { atSeconds: 11, preset: 'f35-02', title: 'Second aircraft departs', subject: 'F-35B 02 lifting from the deck' },
   { atSeconds: 21.5, preset: 'radar-hill', title: 'Radar Hill engagement', subject: 'Air-defense sites and missile launch' },
   { atSeconds: 53, preset: 'inspection-bay', title: 'Inspection bay pass', subject: 'Six convoy trucks pass the roadside bay', highlight: true },

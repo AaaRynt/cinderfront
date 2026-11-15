@@ -33,7 +33,7 @@ const clock = simulationStore.getState
 
 describe('guided observation', () => {
   it('selects the destination at each boundary and holds the last shot indefinitely', () => {
-    expect(OBSERVATION_CUES.length).toBeLessThanOrEqual(10)
+    expect(OBSERVATION_CUES).toHaveLength(11)
     expect(OBSERVATION_CUES[0]?.atSeconds).toBe(0)
     expect(observationCueAt(0)).toBe(OBSERVATION_CUES[0])
     for (const [index, cue] of OBSERVATION_CUES.entries()) {

@@ -22,6 +22,8 @@ The scenario and map specifications should not be casually rewritten during impl
 
 ## Current Sequencing Decision
 
+**Stage 9D, Procedural Wasp and F-35B Geometry, is COMPLETE.** The refined carrier and shared aircraft model appear in the native opening, with F-35B 01 in view from T+3. Both departures pass mounted clearance, timing and rendering checks. [Stage 9D acceptance and evidence](STAGE9D_ACCEPTANCE.md)
+
 **Stage 9C, Vehicle, Building, and Facility Texture Upgrade, is COMPLETE.** Shared procedural finishes cover the mounted vehicle families, buildings and facilities. All 39 matched poses retain the reference draw, triangle and shadow counts. [Stage 9C acceptance and evidence](STAGE9C_ACCEPTANCE.md)
 
 **Stage 9B, Landing Craft and LAV Visual Finish, is COMPLETE.** The shared LCAC and LAV-25 models read more clearly through the original guided approach and unloading. Both landing groups pass mounted clearance checks, and all 19 matched poses meet the rendering ceilings. [Stage 9B acceptance and evidence](STAGE9B_ACCEPTANCE.md)
@@ -74,6 +76,7 @@ The intended sequence is:
 12. connect the existing scenes in Stage 9A through an optional guide and a compact Highlights control.
 13. refine the two shared landing vehicle models in Stage 9B and validate them through the existing guided unloading sequence.
 14. upgrade the textures and materials of the vehicles, buildings, and fixed facilities in Stage 9C and verify them in the existing views.
+15. refine the Wasp and F-35B geometry in Stage 9D and show the first departure in the existing guide.
 
 This sequencing does not authorize generalized vehicle AI, pathfinding, emergent combat simulation, or nondeterministic outcomes. Movement and reactions remain authored and derived from absolute simulation time.
 
@@ -686,7 +689,7 @@ Turn the complete functional battlefield into the final visual experience.
 
 ## Execution Rounds
 
-The Stage 6A contract was prepared on 2026-10-17 against completed Stage 5C commit `b49db45`: 421 recorded passing tests across 37 files, 51 events, 24 cameras and a finite T+180 endpoint. Those are inherited baseline results. Stage 6A/6B delivery and verification remain dated below. Current Stage 6C results are in `STAGE6C_ACCEPTANCE.md`; Stage 6C and parent Stage 6 are COMPLETE for the agreed scope. The Stage 6B/6C/7A/7B/7C prompts are preserved in `5f940b5` / `1bc6bdc` / `62edc66` / `9c0208b` / `e817b1c`; the Stage 8A–8D prompts are preserved in `81f5c10` / `f98e1fc` / `e439bdd` / `94df448`, the Stage 9A/9B prompts are preserved in `b7ad822` / `516d6e5`, and the current `prompt.md` targets Stage 9C.
+The Stage 6A contract was prepared on 2026-10-17 against completed Stage 5C commit `b49db45`: 421 recorded passing tests across 37 files, 51 events, 24 cameras and a finite T+180 endpoint. Those are inherited baseline results. Stage 6A/6B delivery and verification remain dated below. Current Stage 6C results are in `STAGE6C_ACCEPTANCE.md`; Stage 6C and parent Stage 6 are COMPLETE for the agreed scope. The Stage 6B/6C/7A/7B/7C prompts are preserved in `5f940b5` / `1bc6bdc` / `62edc66` / `9c0208b` / `e817b1c`; the Stage 8A–8D prompts are preserved in `81f5c10` / `f98e1fc` / `e439bdd` / `94df448`, the Stage 9A–9C prompts are preserved in `b7ad822` / `516d6e5` / `600df5f`, and the current `prompt.md` targets Stage 9D.
 
 ### Stage 6A — Ground Landscape, Vegetation, Rocks, and Sparse Trees
 
@@ -1245,7 +1248,13 @@ Native paired 1× clips cover Shore break, LAV east and LCAC 02 through the last
 
 The 39 matched poses and four native 1× comparisons cover the offshore, radar, convoy, industrial and landing scenes. Twenty-four mounted samples match the Stage 9B world, geometry, contacts and lights. The additional texture memory is about 2.75 MiB with mips. Warm fuel and unloading P95 frame intervals match the reference. Median readiness is 5.15 s from 4.79 s in three matched trials. Both pinned fixtures and all 814 tests pass. [Stage 9C acceptance and evidence](STAGE9C_ACCEPTANCE.md)
 
-Procedural geometry refinement and distance-aware explosion audio remain candidates for later stages.
+# Stage 9D — Procedural Wasp and F-35B Geometry
+
+**Complete, 2026-11-16.** Wasp has a sectioned hull, recessed stern, detailed deck edges and a braced starboard island. Both F-35Bs share the chined airframe, recessed intakes, fan well, nozzle and gear details. The guide cuts from Wasp to the existing F-35B 01 preset at T+3.
+
+The native 1× opening captures both departures. Fourteen matched poses use 17–57 fewer submitted draws with a maximum 2.42% triangle increase. Fifty-seven mounted samples match the reference anchors, world and later cues. Both fixture pins and all 819 tests pass. [Stage 9D acceptance and evidence](STAGE9D_ACCEPTANCE.md)
+
+Distance-aware explosion audio remains a candidate for a later stage.
 
 # Out of Current Core Plan
 

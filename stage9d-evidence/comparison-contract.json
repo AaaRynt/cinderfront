@@ -1,0 +1,38 @@
+{
+  "reference": "600df5f",
+  "frozenBeforeGeometryEdits": true,
+  "viewport": [1280, 720],
+  "shortViewport": [1024, 430],
+  "dpr": 1,
+  "budgetPerPose": {
+    "submittedDraws": 40,
+    "submittedTriangleIncreasePercent": 10,
+    "shadowDraws": 6,
+    "shadowTriangles": 6000,
+    "addedLights": 0
+  },
+  "poses": [
+    { "id": "wasp-opening", "t": 0, "preset": "wasp", "guided": true },
+    { "id": "bow-close", "t": 0, "preset": "wasp", "close": { "actor": "attacker_wasp_01", "eye": [-82, 40, -168], "aim": [0, 12, -34] } },
+    { "id": "island-close", "t": 0, "preset": "wasp", "close": { "actor": "attacker_wasp_01", "eye": [-40, 30, -51], "aim": [9, 25, -18] } },
+    { "id": "stern-close", "t": 0, "preset": "wasp", "close": { "actor": "attacker_wasp_01", "eye": [-52, 34, 166], "aim": [0, 11, 82] } },
+    { "id": "parked-deck-height", "t": 2.5, "preset": "f35-01", "close": { "actor": "attacker_f35_01", "eye": [-11, 0.65, -12.0], "aim": [0, -0.22, -0.45] } },
+    { "id": "first-ready", "t": 4, "preset": "f35-01" },
+    { "id": "first-fan", "t": 6.8, "preset": "f35-01", "close": { "actor": "attacker_f35_01", "eye": [-10.7, 5.0, 11.8], "aim": [0, -0.04, 0.2] } },
+    { "id": "first-lift", "t": 8.35, "preset": "f35-01" },
+    { "id": "second-lift", "t": 16.35, "preset": "f35-02", "guided": true },
+    { "id": "gear-fold", "t": 20.9, "preset": "f35-02", "close": { "actor": "attacker_f35_02", "eye": [-9.8, -1.4, -11], "aim": [0, -0.9, -0.3] } },
+    { "id": "forward-flight", "t": 19.9, "preset": "f35-01", "close": { "actor": "attacker_f35_01", "eye": [-13.4, 4.5, -14], "aim": [0, 0, -0.2] } }
+  ],
+  "shortPoses": [
+    { "id": "short-ready", "t": 4, "preset": "f35-01" },
+    { "id": "short-lift", "t": 8.35, "preset": "f35-01" },
+    { "id": "short-second", "t": 16.35, "preset": "f35-02", "guided": true }
+  ],
+  "clips": [{ "id": "opening", "start": 0, "end": 22.5, "presets": ["wasp", "f35-02", "radar-hill"], "presetsAfter": ["wasp", "f35-01", "f35-02", "radar-hill"] }],
+  "pacing": [
+    { "id": "first-flight-pacing", "start": 3, "end": 11, "presets": ["f35-01"], "manual": true },
+    { "id": "second-flight-pacing", "start": 11, "end": 22.5, "presets": ["f35-02", "radar-hill"] }
+  ],
+  "mountedSampleTimes": [0, 2.5, 3, 4.97, 5, 5.5, 6, 6.9, 7, 7.5, 8.35, 9.9, 10, 11, 12.5, 13, 13.5, 14, 14.9, 15, 16.35, 17.9, 18, 19.9, 20.9, 21.5, 22.5, 24, 32, 36, 42, 49, 78, 90, 105, 115, 139, 184, 250, 7200]
+}

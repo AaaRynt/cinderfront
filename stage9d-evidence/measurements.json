@@ -1,0 +1,2351 @@
+{
+  "referenceCommit": "600df5f",
+  "frozenContract": "stage9d-evidence/comparison-contract.json",
+  "applicationHashes": {
+    "before": "ed07e3a659a6816af6e81d48b3cdeb8baf0f4415005acfdb7004649c2378dbf0",
+    "after": "52d6b4d2d69e0bef82f6256d850e45cae2aceeaf3912cbed5775118135f2ac15"
+  },
+  "changedApplicationSources": ["src/scene/camera/observationCues.ts", "src/scene/vehicles/F35BModel.tsx", "src/scene/vehicles/WaspModel.tsx", "src/scene/vehicles/f35Geometry.ts", "src/scene/vehicles/openingModelGeometry.ts", "src/scene/vehicles/waspGeometry.ts"],
+  "captureStartup": {
+    "before": {
+      "meta": {
+        "viewport": [1280, 720],
+        "buffer": [1280, 720],
+        "dpr": 1,
+        "aa": true,
+        "shadows": [true, 1],
+        "tone": [4, 1.12],
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "visible": "visible",
+        "focus": true,
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+      },
+      "readyAt": 4007.2000000476837,
+      "jobs": 9,
+      "lifecycle": {
+        "disposed": false,
+        "scheduledFrames": 0,
+        "timers": 0,
+        "observers": 1,
+        "listeners": 0,
+        "attachments": 1,
+        "channels": 0,
+        "peakChannels": 1
+      },
+      "paused": true,
+      "t": 0,
+      "preset": "overview",
+      "guide": null
+    },
+    "after": {
+      "meta": {
+        "viewport": [1280, 720],
+        "buffer": [1280, 720],
+        "dpr": 1,
+        "aa": true,
+        "shadows": [true, 1],
+        "tone": [4, 1.12],
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "visible": "visible",
+        "focus": true,
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+      },
+      "readyAt": 4847.5,
+      "jobs": 9,
+      "lifecycle": {
+        "disposed": false,
+        "scheduledFrames": 0,
+        "timers": 0,
+        "observers": 1,
+        "listeners": 0,
+        "attachments": 1,
+        "channels": 0,
+        "peakChannels": 1
+      },
+      "paused": true,
+      "t": 0,
+      "preset": "overview",
+      "guide": null
+    }
+  },
+  "pairedStartup": {
+    "method": "Three fresh Chrome processes and browser profiles per side on already running development servers. Order alternated. Times measured from navigation.",
+    "trials": {
+      "before": [
+        {
+          "order": "reference first",
+          "firstUiMs": 2270.899999976158,
+          "firstDrawMs": 3193.600000023842,
+          "readyMs": 4085.899999976158,
+          "tasksBeforeReady": [
+            {
+              "start": 2194,
+              "duration": 63,
+              "name": "self"
+            },
+            {
+              "start": 2329.600000023842,
+              "duration": 558,
+              "name": "self"
+            },
+            {
+              "start": 2888.300000011921,
+              "duration": 310,
+              "name": "self"
+            },
+            {
+              "start": 3713.199999988079,
+              "duration": 55,
+              "name": "self"
+            },
+            {
+              "start": 3870.399999976158,
+              "duration": 54,
+              "name": "self"
+            },
+            {
+              "start": 3973.199999988079,
+              "duration": 55,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1124,
+            "textures": 9,
+            "programs": 411
+          },
+          "navigationMs": [59.10000002384186],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3200.100000023842,
+              "end": 3230.5
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3239.300000011921,
+              "end": 3329.300000011921
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3337.800000011921,
+              "end": 3432.300000011921
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 3445.699999988079,
+              "end": 3563.699999988079
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 3576.100000023842,
+              "end": 3680
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 3688.399999976158,
+              "end": 3799.800000011921
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 3807.399999976158,
+              "end": 3922.800000011921
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 3934.399999976158,
+              "end": 4049.800000011921
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 4057.199999988079,
+              "end": 4082.600000023842
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2331.300000011921, 3.599999964237213],
+            ["2d", 2627.899999976158, 0.10000002384185791],
+            ["2d", 2651, 0]
+          ]
+        },
+        {
+          "order": "candidate first",
+          "firstUiMs": 2310.800000011921,
+          "firstDrawMs": 3246.300000011921,
+          "readyMs": 4180.300000011921,
+          "tasksBeforeReady": [
+            {
+              "start": 2231.800000011921,
+              "duration": 65,
+              "name": "self"
+            },
+            {
+              "start": 2373.800000011921,
+              "duration": 563,
+              "name": "self"
+            },
+            {
+              "start": 2936.800000011921,
+              "duration": 315,
+              "name": "self"
+            },
+            {
+              "start": 3693.199999988079,
+              "duration": 51,
+              "name": "self"
+            },
+            {
+              "start": 3790.100000023842,
+              "duration": 53,
+              "name": "self"
+            },
+            {
+              "start": 4026.600000023842,
+              "duration": 56,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1124,
+            "textures": 9,
+            "programs": 411
+          },
+          "navigationMs": [72.80000001192093],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3253,
+              "end": 3291.300000011921
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3300,
+              "end": 3400.399999976158
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3408.899999976158,
+              "end": 3514.5
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 3522.800000011921,
+              "end": 3624.300000011921
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 3632,
+              "end": 3742.699999988079
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 3755,
+              "end": 3867.399999976158
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 3879.199999988079,
+              "end": 3984.899999976158
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 3997.199999988079,
+              "end": 4111.600000023842
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 4118.800000011921,
+              "end": 4177
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2375.5, 3.600000023841858],
+            ["2d", 2677.199999988079, 0],
+            ["2d", 2700.100000023842, 0]
+          ]
+        },
+        {
+          "order": "reference first",
+          "firstUiMs": 2247,
+          "firstDrawMs": 3170.7999999523163,
+          "readyMs": 4067.399999976158,
+          "tasksBeforeReady": [
+            {
+              "start": 2168.199999988079,
+              "duration": 64,
+              "name": "self"
+            },
+            {
+              "start": 2306.7999999523163,
+              "duration": 558,
+              "name": "self"
+            },
+            {
+              "start": 2865.699999988079,
+              "duration": 310,
+              "name": "self"
+            },
+            {
+              "start": 3604.899999976158,
+              "duration": 56,
+              "name": "self"
+            },
+            {
+              "start": 3695.399999976158,
+              "duration": 56,
+              "name": "self"
+            },
+            {
+              "start": 3817,
+              "duration": 60,
+              "name": "self"
+            },
+            {
+              "start": 3935.7999999523163,
+              "duration": 53,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1124,
+            "textures": 9,
+            "programs": 411
+          },
+          "navigationMs": [60.89999997615814],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3177.5,
+              "end": 3214.899999976158
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3223.599999964237,
+              "end": 3316.7999999523163
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3325.099999964237,
+              "end": 3414.099999964237
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 3427.699999988079,
+              "end": 3534.5
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 3542.2999999523163,
+              "end": 3658.7999999523163
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 3666.399999976158,
+              "end": 3784.199999988079
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 3791.2999999523163,
+              "end": 3902.599999964237
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 3909.899999976158,
+              "end": 4016.5
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 4028.899999976158,
+              "end": 4064.099999964237
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2308.399999976158, 3.699999988079071],
+            ["2d", 2605.199999988079, 0.09999996423721313],
+            ["2d", 2628, 0]
+          ]
+        }
+      ],
+      "after": [
+        {
+          "order": "reference first",
+          "firstUiMs": 2328.800000011921,
+          "firstDrawMs": 3264.800000011921,
+          "readyMs": 4184.600000023842,
+          "tasksBeforeReady": [
+            {
+              "start": 2247.399999976158,
+              "duration": 68,
+              "name": "self"
+            },
+            {
+              "start": 2387.800000011921,
+              "duration": 563,
+              "name": "self"
+            },
+            {
+              "start": 2950.800000011921,
+              "duration": 319,
+              "name": "self"
+            },
+            {
+              "start": 3548,
+              "duration": 51,
+              "name": "self"
+            },
+            {
+              "start": 3788.199999988079,
+              "duration": 53,
+              "name": "self"
+            },
+            {
+              "start": 4032.899999976158,
+              "duration": 57,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1135,
+            "textures": 9,
+            "programs": 411
+          },
+          "navigationMs": [60.80000001192093],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3271.699999988079,
+              "end": 3311.300000011921
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3320,
+              "end": 3406.399999976158
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3415.199999988079,
+              "end": 3511.699999988079
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 3520.399999976158,
+              "end": 3625.100000023842
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 3632.800000011921,
+              "end": 3736.5
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 3751.100000023842,
+              "end": 3878.300000011921
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 3886.600000023842,
+              "end": 3989.699999988079
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4002.100000023842,
+              "end": 4110.600000023842
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 4118.100000023842,
+              "end": 4181.399999976158
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2389.399999976158, 3.800000011920929],
+            ["2d", 2685.5, 0.10000002384185791],
+            ["2d", 2709, 0.10000002384185791]
+          ]
+        },
+        {
+          "order": "candidate first",
+          "firstUiMs": 2267.100000023842,
+          "firstDrawMs": 3250.400000035763,
+          "readyMs": 4221.600000023842,
+          "tasksBeforeReady": [
+            {
+              "start": 2185.300000011921,
+              "duration": 67,
+              "name": "self"
+            },
+            {
+              "start": 2326.600000023842,
+              "duration": 568,
+              "name": "self"
+            },
+            {
+              "start": 2896.5,
+              "duration": 359,
+              "name": "self"
+            },
+            {
+              "start": 3441.600000023842,
+              "duration": 56,
+              "name": "self"
+            },
+            {
+              "start": 3602.100000023842,
+              "duration": 52,
+              "name": "self"
+            },
+            {
+              "start": 3794,
+              "duration": 62,
+              "name": "self"
+            },
+            {
+              "start": 3968.5,
+              "duration": 61,
+              "name": "self"
+            },
+            {
+              "start": 4067.400000035763,
+              "duration": 55,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1135,
+            "textures": 9,
+            "programs": 411
+          },
+          "navigationMs": [55.700000047683716],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3257.300000011921,
+              "end": 3300.800000011921
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3310.2000000476837,
+              "end": 3405.5
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3414.800000011921,
+              "end": 3520.900000035763
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 3536,
+              "end": 3652.300000011921
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 3660.400000035763,
+              "end": 3760.800000011921
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 3768.300000011921,
+              "end": 3887.2000000476837
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 3899.100000023842,
+              "end": 4027.5
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4040.2000000476837,
+              "end": 4150.200000047684
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 4162.800000011921,
+              "end": 4218.200000047684
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2328.100000023842, 3.600000023841858],
+            ["2d", 2629.100000023842, 0.10000002384185791],
+            ["2d", 2652.400000035763, 0]
+          ]
+        },
+        {
+          "order": "reference first",
+          "firstUiMs": 2265.100000023842,
+          "firstDrawMs": 3229.2000000476837,
+          "readyMs": 4207.5,
+          "tasksBeforeReady": [
+            {
+              "start": 2184.400000035763,
+              "duration": 67,
+              "name": "self"
+            },
+            {
+              "start": 2324.7000000476837,
+              "duration": 561,
+              "name": "self"
+            },
+            {
+              "start": 2886.300000011921,
+              "duration": 348,
+              "name": "self"
+            },
+            {
+              "start": 3687.7000000476837,
+              "duration": 53,
+              "name": "self"
+            },
+            {
+              "start": 3778,
+              "duration": 72,
+              "name": "self"
+            },
+            {
+              "start": 3972.300000011921,
+              "duration": 60,
+              "name": "self"
+            },
+            {
+              "start": 4066.600000023842,
+              "duration": 56,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1135,
+            "textures": 9,
+            "programs": 411
+          },
+          "navigationMs": [59.40000003576279],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3236.100000023842,
+              "end": 3268.400000035763
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3277,
+              "end": 3368.900000035763
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3377.5,
+              "end": 3480.600000023842
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 3494.400000035763,
+              "end": 3606.300000011921
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 3618.600000023842,
+              "end": 3738.300000011921
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 3752.600000023842,
+              "end": 3891.5
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 3903.5,
+              "end": 4030.2000000476837
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4037.5,
+              "end": 4161.600000023842
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 4173.5,
+              "end": 4204.200000047684
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2326.400000035763, 3.599999964237213],
+            ["2d", 2627.600000023842, 0.10000002384185791],
+            ["2d", 2650.800000011921, 0]
+          ]
+        }
+      ]
+    },
+    "medians": {
+      "before": {
+        "firstUiMs": 2270.899999976158,
+        "firstDrawMs": 3193.600000023842,
+        "readyMs": 4085.899999976158,
+        "totalGraphicsJobMs": 813.8000000119209
+      },
+      "after": {
+        "firstUiMs": 2267.100000023842,
+        "firstDrawMs": 3250.400000035763,
+        "readyMs": 4207.5,
+        "totalGraphicsJobMs": 874.3000000119209
+      }
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "wasp-opening",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 0,
+        "preset": "wasp",
+        "cue": 0,
+        "position": [-4540, 130.00000000000003, -3020],
+        "target": [-4800, 18, -2700],
+        "quaternion": [-0.04424183734598555, 0.9340927095287734, 0.12461063382924935, 0.33164085962094386],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0,
+      "deltas": {
+        "submittedDraws": -57,
+        "submittedTriangleIncreasePercent": 2.422717758814996,
+        "shadowDraws": -11,
+        "shadowTriangles": 2037,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [151, 248440, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 317
+        },
+        "gpu": {
+          "geometries": 1125,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [94, 254459, 0, 0],
+        "shadow": [13, 2725, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2691,
+          "geometries": 1182,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 1136,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "bow-close",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 0,
+        "preset": "wasp",
+        "cue": null,
+        "position": [-4686.531597415838, 39.58260290409425, -2848.6951933204978],
+        "target": [-4769.626898194975, 12.062413243580089, -2715.271769029731],
+        "quaternion": [-0.023795571968343813, 0.9578590307130855, 0.08321959116711641, 0.2738874726636206],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -57,
+        "submittedTriangleIncreasePercent": 2.3620780321641277,
+        "shadowDraws": -11,
+        "shadowTriangles": 2037,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [159, 254818, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 317
+        },
+        "gpu": {
+          "geometries": 1125,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [102, 260837, 0, 0],
+        "shadow": [13, 2725, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2691,
+          "geometries": 1182,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 1136,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "island-close",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 0,
+        "preset": "wasp",
+        "cue": null,
+        "position": [-4772.36587886302, 29.813247676081186, -2758.7505668724725],
+        "target": [-4779.953449999004, 25.114348762291467, -2700.13871556871],
+        "quaternion": [-0.002551079797305135, 0.9971439013198261, 0.0395771851093593, 0.06427424423020604],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -37,
+        "submittedTriangleIncreasePercent": 1.8927544143274133,
+        "shadowDraws": -11,
+        "shadowTriangles": 2037,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [414, 285774, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 317
+        },
+        "gpu": {
+          "geometries": 1125,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [377, 291183, 0, 0],
+        "shadow": [13, 2725, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2691,
+          "geometries": 1182,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 1136,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "stern-close",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 0,
+        "preset": "wasp",
+        "cue": null,
+        "position": [-4971.835486204135, 33.66953511073388, -2672.4603310725697],
+        "target": [-4873.377333793551, 11.026400238032148, -2663.3894619283874],
+        "quaternion": [-0.07569497959033752, -0.7341546955278997, -0.08298925884780357, 0.669626713934747],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -57,
+        "submittedTriangleIncreasePercent": 0.8893282092425681,
+        "shadowDraws": -11,
+        "shadowTriangles": 2037,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [1657, 676803, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 317
+        },
+        "gpu": {
+          "geometries": 1125,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [1600, 682822, 0, 0],
+        "shadow": [13, 2725, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2691,
+          "geometries": 1182,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 1136,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "parked-deck-height",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 2.5,
+        "preset": "f35-01",
+        "cue": null,
+        "position": [-4719.459018037899, 15.341803839155714, -2758.1630595479387],
+        "target": [-4724.868119504691, 14.535897601196783, -2743.1546773413993],
+        "quaternion": [-0.0043426843154044095, 0.984766474310314, 0.024857567011023762, 0.17204137156411792],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -37,
+        "submittedTriangleIncreasePercent": 1.9465833623284912,
+        "shadowDraws": -11,
+        "shadowTriangles": 2037,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [321, 264412, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 317
+        },
+        "gpu": {
+          "geometries": 1125,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [284, 269559, 0, 0],
+        "shadow": [13, 2725, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2691,
+          "geometries": 1182,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 1136,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "first-ready",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 4,
+        "preset": "f35-01",
+        "cue": null,
+        "position": [-4779.53642857182, 43.70044822194592, -2750.4810093090864],
+        "target": [-4699.485194977327, 14.700448221945905, -2755.847572455086],
+        "quaternion": [-0.12602896099914132, -0.6728029690350955, -0.11786297693274314, 0.7194172534180626],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -32,
+        "submittedTriangleIncreasePercent": 0.8148214380331753,
+        "shadowDraws": -11,
+        "shadowTriangles": 2037,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [1218, 603936, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 317
+        },
+        "gpu": {
+          "geometries": 1125,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [1186, 608857, 0, 0],
+        "shadow": [13, 2725, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2691,
+          "geometries": 1182,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 1136,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "first-fan",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 6.8,
+        "preset": "f35-01",
+        "cue": null,
+        "position": [-4697.456294697627, 19.937253109748163, -2768.818050884004],
+        "target": [-4682.298550130267, 14.883999701733279, -2764.4409502882822],
+        "quaternion": [-0.09278307756488388, -0.7896186654812624, -0.12336708964537856, 0.5938638100049609],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -27,
+        "submittedTriangleIncreasePercent": 0.6232844813064187,
+        "shadowDraws": -11,
+        "shadowTriangles": 2037,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [2004, 706419, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2741,
+          "geometries": 1173,
+          "materials": 321
+        },
+        "gpu": {
+          "geometries": 1126,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [1977, 710822, 0, 0],
+        "shadow": [13, 2725, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2695,
+          "geometries": 1184,
+          "materials": 322
+        },
+        "gpu": {
+          "geometries": 1137,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "first-lift",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 8.35,
+        "preset": "f35-01",
+        "cue": null,
+        "position": [-4727.2443890449895, 61.98865477167317, -2805.8190593607187],
+        "target": [-4654.575070294917, 32.98865477167318, -2771.8165577997966],
+        "quaternion": [-0.09261778045199898, -0.8310878747007451, -0.14559164497359045, 0.5286945849764567],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -33,
+        "submittedTriangleIncreasePercent": 0.6755571031602958,
+        "shadowDraws": -11,
+        "shadowTriangles": 2037,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [2288, 723699, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2741,
+          "geometries": 1173,
+          "materials": 321
+        },
+        "gpu": {
+          "geometries": 1126,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [2255, 728588, 0, 0],
+        "shadow": [13, 2725, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2695,
+          "geometries": 1184,
+          "materials": 322
+        },
+        "gpu": {
+          "geometries": 1137,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "second-lift",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 16.35,
+        "preset": "f35-02",
+        "cue": 11,
+        "position": [-4706.137982271039, 61.62554262933406, -2825.482915444038],
+        "target": [-4644.582892958698, 32.625542629334056, -2774.0244760997507],
+        "quaternion": [0.07306821455076243, 0.8923304164556262, 0.15632023657970567, -0.4170988462297123],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -34,
+        "submittedTriangleIncreasePercent": 0.6459719555911736,
+        "shadowDraws": -6,
+        "shadowTriangles": 1431,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [1983, 643836, 0, 0],
+        "shadow": [14, 380, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2741,
+          "geometries": 1173,
+          "materials": 321
+        },
+        "gpu": {
+          "geometries": 1126,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [1949, 647995, 0, 0],
+        "shadow": [8, 1811, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2695,
+          "geometries": 1184,
+          "materials": 322
+        },
+        "gpu": {
+          "geometries": 1137,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "gear-fold",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 20.9,
+        "preset": "f35-02",
+        "cue": null,
+        "position": [-4513.918801898094, 87.76229773760022, -2322.269472505161],
+        "target": [-4525.764466869218, 87.07839383317985, -2330.6356243589953],
+        "quaternion": [-0.020919761545125985, 0.4598231117674898, 0.010836332216671959, 0.8876979460184911],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -17,
+        "submittedTriangleIncreasePercent": 1.2206994048878705,
+        "shadowDraws": -5,
+        "shadowTriangles": 606,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [63, 236258, 0, 0],
+        "shadow": [10, 308, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2741,
+          "geometries": 1173,
+          "materials": 321
+        },
+        "gpu": {
+          "geometries": 1126,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [46, 239142, 0, 0],
+        "shadow": [5, 914, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2695,
+          "geometries": 1184,
+          "materials": 322
+        },
+        "gpu": {
+          "geometries": 1137,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "forward-flight",
+      "viewport": [1280, 720],
+      "pose": {
+        "time": 19.9,
+        "preset": "f35-01",
+        "cue": null,
+        "position": [-2220.2601200369977, 296.47150702902104, -839.8807711217114],
+        "target": [-2239.6424317680103, 294.12681759958406, -836.8677288980879],
+        "quaternion": [-0.03867438482307697, 0.7581329138339907, 0.04515094854452847, 0.649384453744982],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -17,
+        "submittedTriangleIncreasePercent": 0.5850151156140182,
+        "shadowDraws": -5,
+        "shadowTriangles": 606,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [55, 244780, 0, 0],
+        "shadow": [10, 308, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2741,
+          "geometries": 1173,
+          "materials": 321
+        },
+        "gpu": {
+          "geometries": 1126,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [38, 246212, 0, 0],
+        "shadow": [5, 914, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2695,
+          "geometries": 1184,
+          "materials": 322
+        },
+        "gpu": {
+          "geometries": 1137,
+          "textures": 9,
+          "programs": 414
+        }
+      }
+    },
+    {
+      "id": "short-ready",
+      "viewport": [1024, 430],
+      "pose": {
+        "time": 4,
+        "preset": "f35-01",
+        "cue": null,
+        "position": [-4814.598494474825, 58.36905287310869, -2750.4810093090864],
+        "target": [-4699.485194977327, 14.700448221945905, -2755.847572455086],
+        "quaternion": [-0.130297736370685, -0.6791529793755459, -0.12436479555872935, 0.7115526179613355],
+        "projection": [1.4279894413111731, 0, 0, 0, 0, 3.400607413727073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 32.77353982070412
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -35,
+        "submittedTriangleIncreasePercent": 1.0264644260977285,
+        "shadowDraws": -11,
+        "shadowTriangles": 2037,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [173, 473957, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2737,
+          "geometries": 1171,
+          "materials": 317
+        },
+        "gpu": {
+          "geometries": 1125,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [138, 478822, 0, 0],
+        "shadow": [13, 2725, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2691,
+          "geometries": 1182,
+          "materials": 318
+        },
+        "gpu": {
+          "geometries": 1136,
+          "textures": 9,
+          "programs": 411
+        }
+      }
+    },
+    {
+      "id": "short-lift",
+      "viewport": [1024, 430],
+      "pose": {
+        "time": 8.35,
+        "preset": "f35-01",
+        "cue": null,
+        "position": [-4757.936862217187, 76.65725942283598, -2822.769591976558],
+        "target": [-4654.575070294917, 32.98865477167318, -2771.8165577997966],
+        "quaternion": [-0.09512840683326196, -0.8352736578475568, -0.15295322386616803, 0.5194938055725725],
+        "projection": [1.4279894413111731, 0, 0, 0, 0, 3.400607413727073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 32.77353982070412
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -34,
+        "submittedTriangleIncreasePercent": 0.9520444456590837,
+        "shadowDraws": -11,
+        "shadowTriangles": 2037,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [204, 512266, 0, 0],
+        "shadow": [24, 688, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2741,
+          "geometries": 1173,
+          "materials": 321
+        },
+        "gpu": {
+          "geometries": 1126,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [170, 517143, 0, 0],
+        "shadow": [13, 2725, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2695,
+          "geometries": 1184,
+          "materials": 322
+        },
+        "gpu": {
+          "geometries": 1137,
+          "textures": 9,
+          "programs": 411
+        }
+      }
+    },
+    {
+      "id": "short-second",
+      "viewport": [1024, 430],
+      "pose": {
+        "time": 16.35,
+        "preset": "f35-02",
+        "cue": 11,
+        "position": [-4731.4739927001665, 76.29414728049684, -2849.719974690609],
+        "target": [-4644.582892958698, 32.625542629334056, -2774.0244760997507],
+        "quaternion": [0.07460849382289172, 0.8952946722906501, 0.16394412196589697, -0.40743508352900626],
+        "projection": [1.4279894413111731, 0, 0, 0, 0, 3.400607413727073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 32.77353982070412
+      },
+      "maxMatrixDelta": 0.0,
+      "deltas": {
+        "submittedDraws": -39,
+        "submittedTriangleIncreasePercent": 0.7872958808492703,
+        "shadowDraws": -6,
+        "shadowTriangles": 1431,
+        "addedLights": 0
+      },
+      "before": {
+        "submitted": [205, 514038, 0, 0],
+        "shadow": [14, 380, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2741,
+          "geometries": 1173,
+          "materials": 321
+        },
+        "gpu": {
+          "geometries": 1126,
+          "textures": 9,
+          "programs": 411
+        }
+      },
+      "after": {
+        "submitted": [166, 518085, 0, 0],
+        "shadow": [8, 1811, 0, 0],
+        "scene": {
+          "lights": 8,
+          "meshes": 2695,
+          "geometries": 1184,
+          "materials": 322
+        },
+        "gpu": {
+          "geometries": 1137,
+          "textures": 9,
+          "programs": 411
+        }
+      }
+    }
+  ],
+  "separate1xPacing": {
+    "first-flight-pacing": {
+      "before": {
+        "frames": 483,
+        "medianMs": 16.7,
+        "meanMs": 16.67,
+        "p95Ms": 16.8,
+        "maxMs": 17.6,
+        "longTasksMs": [],
+        "endSeconds": 11.033333333333305
+      },
+      "after": {
+        "frames": 483,
+        "medianMs": 16.7,
+        "meanMs": 16.67,
+        "p95Ms": 16.8,
+        "maxMs": 17.1,
+        "longTasksMs": [],
+        "endSeconds": 11.033333333333305
+      }
+    },
+    "second-flight-pacing": {
+      "before": {
+        "frames": 690,
+        "medianMs": 16.7,
+        "meanMs": 16.67,
+        "p95Ms": 16.8,
+        "maxMs": 17.4,
+        "longTasksMs": [],
+        "endSeconds": 22.500000000000306
+      },
+      "after": {
+        "frames": 690,
+        "medianMs": 16.7,
+        "meanMs": 16.67,
+        "p95Ms": 16.8,
+        "maxMs": 17.5,
+        "longTasksMs": [],
+        "endSeconds": 22.500000000000306
+      }
+    }
+  },
+  "controls": {
+    "later": [
+      [11, "f35-02", 11],
+      [21.50000000000001, "radar-hill", 21.5],
+      [53.03333333333332, "inspection-bay", 53],
+      [64.03333333333332, "support-convoy", 64],
+      [90.03333333333332, "fuel-shock", 90],
+      [115.03333333333332, "ammunition", 115],
+      [152, "shore-break", 152],
+      [164, "lav-east", 164],
+      [173, "lcac-east", 173]
+    ],
+    "opening": {
+      "speeds": [
+        {
+          "speed": 0.5,
+          "request": [3.0166666666666657, "f35-01", 3]
+        },
+        {
+          "speed": 1,
+          "request": [3.0333333333333323, "f35-01", 3]
+        },
+        {
+          "speed": 2,
+          "request": [3.0000000000000004, "f35-01", 3]
+        }
+      ],
+      "seeks": [
+        {
+          "time": 3.6,
+          "preset": "f35-01",
+          "requests": 0
+        },
+        {
+          "time": 2.5,
+          "preset": "wasp",
+          "requests": 1
+        },
+        {
+          "time": 9.1,
+          "preset": "f35-01",
+          "requests": 1
+        },
+        {
+          "time": 21.7,
+          "preset": "radar-hill",
+          "requests": 1
+        },
+        {
+          "time": 4.2,
+          "preset": "f35-01",
+          "requests": 1
+        },
+        {
+          "time": 2.4,
+          "preset": "wasp",
+          "requests": 1
+        }
+      ],
+      "manual": [
+        {
+          "selection": [2.8, "f35-02", null],
+          "playedAcrossFirstCut": true,
+          "manualRestartPreset": "f35-02"
+        },
+        {
+          "orbitMoved": true,
+          "requestCount": 0,
+          "playedAcrossFirstCut": true
+        }
+      ],
+      "guidedRestart": [0, "wasp", 0]
+    },
+    "previews": [
+      [53, "inspection-bay", null],
+      [90, "fuel-shock", null],
+      [152, "shore-break", null],
+      [164, "lav-east", null]
+    ],
+    "logs": [
+      ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)"],
+      ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."]
+    ],
+    "laterMatchesBaseline": true,
+    "previewsMatchBaseline": true
+  },
+  "cueTrials": [
+    {
+      "lead": 2.5,
+      "viewport": [1280, 720],
+      "calls": [[2.500000000000001, "f35-01", 2.5]],
+      "rows": [
+        {
+          "requested": 2.9,
+          "time": 2.9333333333333327,
+          "preset": "f35-01",
+          "box": [601.4197995432835, 337.39542900934833, 806.2308346627323, 482.91731141403807],
+          "header": null,
+          "footer": null,
+          "target": [-4710.523961625627, 14.728616588170947, -2750.328189130936]
+        },
+        {
+          "requested": 5,
+          "time": 5.033333333333325,
+          "preset": "f35-01",
+          "box": [601.5152028752443, 337.56512359432327, 806.3204222630541, 482.72297685381244],
+          "header": null,
+          "footer": null,
+          "target": [-4689.449952569783, 14.737399883534863, -2760.865193658858]
+        },
+        {
+          "requested": 6.5,
+          "time": 6.53333333333332,
+          "preset": "f35-01",
+          "box": [601.5978838317504, 337.71157558448084, 806.3970400560032, 482.55520136833707],
+          "header": null,
+          "footer": null,
+          "target": [-4674.397088958465, 14.885631230373749, -2768.391625464517]
+        },
+        {
+          "requested": 7.5,
+          "time": 7.533333333333316,
+          "preset": "f35-01",
+          "box": [601.5778353565079, 337.67611564289587, 806.3785480648087, 482.59582924954714],
+          "header": null,
+          "footer": null,
+          "target": [-4663.932200020941, 18.128763235723866, -2772.446375487548]
+        },
+        {
+          "requested": 8.4,
+          "time": 8.433333333333314,
+          "preset": "f35-01",
+          "box": [601.5778353565072, 337.6761156429007, 806.3785480648079, 482.5958292495519],
+          "header": null,
+          "footer": null,
+          "target": [-4654.092972588403, 34.037336046411575, -2771.7145362429806]
+        }
+      ]
+    },
+    {
+      "lead": 3,
+      "viewport": [1280, 720],
+      "calls": [[3.0333333333333323, "f35-01", 3]],
+      "rows": [
+        {
+          "requested": 3.4,
+          "time": 3.433333333333331,
+          "preset": "f35-01",
+          "box": [601.4389069713009, 337.429476907602, 806.2488797225501, 482.8783255348812],
+          "header": null,
+          "footer": null,
+          "target": [-4705.5063404218545, 14.70692817114408, -2752.8369997328223]
+        },
+        {
+          "requested": 5,
+          "time": 5.033333333333325,
+          "preset": "f35-01",
+          "box": [601.5152028752443, 337.56512359432327, 806.3204222630541, 482.72297685381244],
+          "header": null,
+          "footer": null,
+          "target": [-4689.449952569783, 14.737399883534863, -2760.865193658858]
+        },
+        {
+          "requested": 6.5,
+          "time": 6.53333333333332,
+          "preset": "f35-01",
+          "box": [601.5978838317504, 337.71157558448084, 806.3970400560032, 482.55520136833707],
+          "header": null,
+          "footer": null,
+          "target": [-4674.397088958465, 14.885631230373749, -2768.391625464517]
+        },
+        {
+          "requested": 7.5,
+          "time": 7.533333333333316,
+          "preset": "f35-01",
+          "box": [601.5778353565079, 337.67611564289587, 806.3785480648087, 482.59582924954714],
+          "header": null,
+          "footer": null,
+          "target": [-4663.932200020941, 18.128763235723866, -2772.446375487548]
+        },
+        {
+          "requested": 8.4,
+          "time": 8.433333333333314,
+          "preset": "f35-01",
+          "box": [601.5778353565072, 337.6761156429007, 806.3785480648079, 482.5958292495519],
+          "header": null,
+          "footer": null,
+          "target": [-4654.092972588403, 34.037336046411575, -2771.7145362429806]
+        }
+      ]
+    },
+    {
+      "lead": 3.5,
+      "viewport": [1280, 720],
+      "calls": [[3.5333333333333306, "f35-01", 3.5]],
+      "rows": [
+        {
+          "requested": 3.9,
+          "time": 3.933333333333329,
+          "preset": "f35-01",
+          "box": [601.4605593543105, 337.46802241142444, 806.2692660037523, 482.83418622032787],
+          "header": null,
+          "footer": null,
+          "target": [-4700.488719218081, 14.700014028395715, -2755.345810334709]
+        },
+        {
+          "requested": 5,
+          "time": 5.033333333333325,
+          "preset": "f35-01",
+          "box": [601.5152028752443, 337.56512359432327, 806.3204222630541, 482.72297685381244],
+          "header": null,
+          "footer": null,
+          "target": [-4689.449952569783, 14.737399883534863, -2760.865193658858]
+        },
+        {
+          "requested": 6.5,
+          "time": 6.53333333333332,
+          "preset": "f35-01",
+          "box": [601.5978838317504, 337.71157558448084, 806.3970400560032, 482.55520136833707],
+          "header": null,
+          "footer": null,
+          "target": [-4674.397088958465, 14.885631230373749, -2768.391625464517]
+        },
+        {
+          "requested": 7.5,
+          "time": 7.533333333333316,
+          "preset": "f35-01",
+          "box": [601.577835356518, 337.67611564289314, 806.3785480648207, 482.5958292495409],
+          "header": null,
+          "footer": null,
+          "target": [-4663.932200020941, 18.128763235723866, -2772.446375487548]
+        },
+        {
+          "requested": 8.4,
+          "time": 8.433333333333314,
+          "preset": "f35-01",
+          "box": [601.5778353565072, 337.6761156429007, 806.3785480648079, 482.5958292495519],
+          "header": null,
+          "footer": null,
+          "target": [-4654.092972588403, 34.037336046411575, -2771.7145362429806]
+        }
+      ]
+    },
+    {
+      "lead": 2.5,
+      "viewport": [1024, 430],
+      "calls": [[2.500000000000001, "f35-01", 2.5]],
+      "rows": [
+        {
+          "requested": 2.9,
+          "time": 2.9333333333333327,
+          "preset": "f35-01",
+          "box": [491.9160849795606, 202.57714210689522, 599.8656046631418, 279.4686449091273],
+          "header": null,
+          "footer": null,
+          "target": [-4710.523961625627, 14.728616588170947, -2750.328189130936]
+        },
+        {
+          "requested": 5,
+          "time": 5.033333333333325,
+          "preset": "f35-01",
+          "box": [491.967404341913, 202.66849650876816, 599.9148164041461, 279.36831542922204],
+          "header": null,
+          "footer": null,
+          "target": [-4689.449952569783, 14.737399883534863, -2760.865193658858]
+        },
+        {
+          "requested": 6.5,
+          "time": 6.53333333333332,
+          "preset": "f35-01",
+          "box": [492.0118761041128, 202.74734895022246, 599.9569245051464, 279.28170659305516],
+          "header": null,
+          "footer": null,
+          "target": [-4674.397088958465, 14.885631230373749, -2768.391625464517]
+        },
+        {
+          "requested": 7.5,
+          "time": 7.533333333333316,
+          "preset": "f35-01",
+          "box": [492.00109292832525, 202.7282557683791, 599.9467597764547, 279.3026787058569],
+          "header": null,
+          "footer": null,
+          "target": [-4663.932200020941, 18.128763235723866, -2772.446375487548]
+        },
+        {
+          "requested": 8.4,
+          "time": 8.433333333333314,
+          "preset": "f35-01",
+          "box": [492.00109292832576, 202.72825576838343, 599.9467597764536, 279.30267870586107],
+          "header": null,
+          "footer": null,
+          "target": [-4654.092972588403, 34.037336046411575, -2771.7145362429806]
+        }
+      ]
+    },
+    {
+      "lead": 3,
+      "viewport": [1024, 430],
+      "calls": [[3.0333333333333323, "f35-01", 3]],
+      "rows": [
+        {
+          "requested": 3.4,
+          "time": 3.433333333333331,
+          "preset": "f35-01",
+          "box": [491.9263636463192, 202.59547059636847, 599.8755149800246, 279.4485166997324],
+          "header": null,
+          "footer": null,
+          "target": [-4705.5063404218545, 14.70692817114408, -2752.8369997328223]
+        },
+        {
+          "requested": 5,
+          "time": 5.033333333333325,
+          "preset": "f35-01",
+          "box": [491.967404341913, 202.66849650876816, 599.9148164041461, 279.36831542922204],
+          "header": null,
+          "footer": null,
+          "target": [-4689.449952569783, 14.737399883534863, -2760.865193658858]
+        },
+        {
+          "requested": 6.5,
+          "time": 6.53333333333332,
+          "preset": "f35-01",
+          "box": [492.0118761041128, 202.74734895022246, 599.9569245051464, 279.28170659305516],
+          "header": null,
+          "footer": null,
+          "target": [-4674.397088958465, 14.885631230373749, -2768.391625464517]
+        },
+        {
+          "requested": 7.5,
+          "time": 7.533333333333316,
+          "preset": "f35-01",
+          "box": [492.00109292832525, 202.7282557683791, 599.9467597764547, 279.3026787058569],
+          "header": null,
+          "footer": null,
+          "target": [-4663.932200020941, 18.128763235723866, -2772.446375487548]
+        },
+        {
+          "requested": 8.4,
+          "time": 8.433333333333314,
+          "preset": "f35-01",
+          "box": [492.00109292832576, 202.72825576838343, 599.9467597764536, 279.30267870586107],
+          "header": null,
+          "footer": null,
+          "target": [-4654.092972588403, 34.037336046411575, -2771.7145362429806]
+        }
+      ]
+    },
+    {
+      "lead": 3.5,
+      "viewport": [1024, 430],
+      "calls": [[3.5333333333333306, "f35-01", 3.5]],
+      "rows": [
+        {
+          "requested": 3.9,
+          "time": 3.933333333333329,
+          "preset": "f35-01",
+          "box": [491.9380111060838, 202.61622085698275, 599.8867123556521, 279.4257283403214],
+          "header": null,
+          "footer": null,
+          "target": [-4700.488719218081, 14.700014028395715, -2755.345810334709]
+        },
+        {
+          "requested": 5,
+          "time": 5.033333333333325,
+          "preset": "f35-01",
+          "box": [491.967404341913, 202.66849650876816, 599.9148164041461, 279.36831542922204],
+          "header": null,
+          "footer": null,
+          "target": [-4689.449952569783, 14.737399883534863, -2760.865193658858]
+        },
+        {
+          "requested": 6.5,
+          "time": 6.53333333333332,
+          "preset": "f35-01",
+          "box": [492.0118761041128, 202.74734895022246, 599.9569245051464, 279.28170659305516],
+          "header": null,
+          "footer": null,
+          "target": [-4674.397088958465, 14.885631230373749, -2768.391625464517]
+        },
+        {
+          "requested": 7.5,
+          "time": 7.533333333333316,
+          "preset": "f35-01",
+          "box": [492.00109292832525, 202.7282557683791, 599.9467597764547, 279.3026787058569],
+          "header": null,
+          "footer": null,
+          "target": [-4663.932200020941, 18.128763235723866, -2772.446375487548]
+        },
+        {
+          "requested": 8.4,
+          "time": 8.433333333333314,
+          "preset": "f35-01",
+          "box": [492.00109292832576, 202.72825576838343, 599.9467597764536, 279.30267870586107],
+          "header": null,
+          "footer": null,
+          "target": [-4654.092972588403, 34.037336046411575, -2771.7145362429806]
+        }
+      ]
+    }
+  ],
+  "candidateViewportCheck": [
+    {
+      "lead": 3,
+      "viewport": [1280, 720],
+      "calls": [[3.0333333333333323, "f35-01", 3]],
+      "rows": [
+        {
+          "requested": 3.4,
+          "time": 3.433333333333331,
+          "preset": "f35-01",
+          "box": [601.4389069713009, 337.429476907602, 806.2488797225501, 482.8783255348812],
+          "header": 70.5,
+          "footer": 606,
+          "target": [-4705.5063404218545, 14.70692817114408, -2752.8369997328223]
+        },
+        {
+          "requested": 5,
+          "time": 5.033333333333325,
+          "preset": "f35-01",
+          "box": [601.5152028752443, 337.56512359432327, 806.3204222630541, 482.72297685381244],
+          "header": 70.5,
+          "footer": 606,
+          "target": [-4689.449952569783, 14.737399883534863, -2760.865193658858]
+        },
+        {
+          "requested": 6.5,
+          "time": 6.53333333333332,
+          "preset": "f35-01",
+          "box": [601.5978838317504, 337.71157558448084, 806.3970400560032, 482.55520136833707],
+          "header": 70.5,
+          "footer": 606,
+          "target": [-4674.397088958465, 14.885631230373749, -2768.391625464517]
+        },
+        {
+          "requested": 7.5,
+          "time": 7.533333333333316,
+          "preset": "f35-01",
+          "box": [601.577835356518, 337.67611564289314, 806.3785480648207, 482.5958292495409],
+          "header": 70.5,
+          "footer": 606,
+          "target": [-4663.932200020941, 18.128763235723866, -2772.446375487548]
+        },
+        {
+          "requested": 8.4,
+          "time": 8.433333333333314,
+          "preset": "f35-01",
+          "box": [601.5778353565072, 337.6761156429007, 806.3785480648079, 482.5958292495519],
+          "header": 70.5,
+          "footer": 606,
+          "target": [-4654.092972588403, 34.037336046411575, -2771.7145362429806]
+        }
+      ]
+    },
+    {
+      "lead": 3,
+      "viewport": [1024, 430],
+      "calls": [[3.0333333333333323, "f35-01", 3]],
+      "rows": [
+        {
+          "requested": 3.4,
+          "time": 3.433333333333331,
+          "preset": "f35-01",
+          "box": [491.9263636463192, 202.59547059636847, 599.8755149800246, 279.4485166997324],
+          "header": 70.5,
+          "footer": 316,
+          "target": [-4705.5063404218545, 14.70692817114408, -2752.8369997328223]
+        },
+        {
+          "requested": 5,
+          "time": 5.033333333333325,
+          "preset": "f35-01",
+          "box": [491.967404341913, 202.66849650876816, 599.9148164041461, 279.36831542922204],
+          "header": 70.5,
+          "footer": 316,
+          "target": [-4689.449952569783, 14.737399883534863, -2760.865193658858]
+        },
+        {
+          "requested": 6.5,
+          "time": 6.53333333333332,
+          "preset": "f35-01",
+          "box": [492.0118761041128, 202.74734895022246, 599.9569245051464, 279.28170659305516],
+          "header": 70.5,
+          "footer": 316,
+          "target": [-4674.397088958465, 14.885631230373749, -2768.391625464517]
+        },
+        {
+          "requested": 7.5,
+          "time": 7.533333333333316,
+          "preset": "f35-01",
+          "box": [492.00109292832525, 202.7282557683791, 599.9467597764547, 279.3026787058569],
+          "header": 70.5,
+          "footer": 316,
+          "target": [-4663.932200020941, 18.128763235723866, -2772.446375487548]
+        },
+        {
+          "requested": 8.4,
+          "time": 8.433333333333314,
+          "preset": "f35-01",
+          "box": [492.00109292832576, 202.72825576838343, 599.9467597764536, 279.30267870586107],
+          "header": 70.5,
+          "footer": 316,
+          "target": [-4654.092972588403, 34.037336046411575, -2771.7145362429806]
+        }
+      ]
+    }
+  ],
+  "clearances": {
+    "aircraftMechanics": {
+      "radialClearance": 0.020854162239964835,
+      "floorClearance": 0.1200000101327896,
+      "doorClearance": 0.021999999158437644,
+      "lateralNozzleClearance": 0.009999990463256836,
+      "supportMargin": 0.03255772683357838,
+      "gearSeparation": 2.0577757278212863,
+      "gearSamples": 119
+    },
+    "shipOpening": {
+      "deckGap": 0.4923770773583396,
+      "shipGap": 3.7880153512507597,
+      "aircraftGap": 61.641973839986406,
+      "samples": 751
+    },
+    "patrol": {
+      "samples": 1441,
+      "completeRenderedEnvelopeVertices": 88,
+      "coastGap": 1695.6355106745598,
+      "mapGap": 698.3259345083316,
+      "vesselGap": 5733.317960997494,
+      "maxSpeedError": 8.308933985290423e-9,
+      "maxYawRate": 0.013199696584775818,
+      "speedMetersPerSecond": 11.219742096979383,
+      "periodSeconds": 476.00982847373035
+    }
+  },
+  "preservation": {
+    "worldAndMountSamples": 57,
+    "sampleTimes": [0, 2.5, 3, 4.97, 5, 5.5, 6, 6.9, 7, 7.5, 8.35, 9.9, 10, 11, 12.5, 13, 13.5, 14, 14.9, 15, 16.35, 17.9, 18, 19.9, 20.9, 21.5, 22.5, 24, 32, 33.2, 33.38, 36, 38.6, 38.78, 42, 42.18, 45.2, 45.38, 49, 68, 68.18, 74, 74.18, 78, 82, 82.18, 90, 105, 110.5, 110.68, 115, 139, 154.5, 154.68, 184, 250, 7200],
+    "openingScope": ["attacker_wasp_01", "attacker_f35_01", "attacker_f35_02"],
+    "exactMatchedFields": ["time", "wasp", "bodies", "support", "wake", "weapons", "worldDigest", "lightDigest", "unrelatedGeometryDigest", "unrelatedGeometryCount"],
+    "worldDigest": "9b088007ca89c98d31a60284cda6cee56aae1db6a7b7120224685dd0ad9378d6",
+    "unrelatedSceneDigest": "d1b00a4a203e9915f9a14b8c7a3104b42aa0ec07d151412e5825c8f3a6dc5e67",
+    "sampledWeaponReleases": 9,
+    "cameras": 27,
+    "cues": {
+      "earlier": 10,
+      "current": 11,
+      "unchangedLater": 9
+    },
+    "highlights": 4,
+    "events": 51,
+    "wheelSupport": {
+      "attacker_f35_01": {
+        "parkedMin": -0.363040416051966,
+        "parkedMax": -0.09747334485998493,
+        "firstPositiveAll": {
+          "seconds": 7.5,
+          "smallestGap": 2.8464214240157055
+        }
+      },
+      "attacker_f35_02": {
+        "parkedMin": -0.41813539408281564,
+        "parkedMax": -0.1660968664686191,
+        "firstPositiveAll": {
+          "seconds": 16.35,
+          "smallestGap": 17.47581622989127
+        }
+      }
+    },
+    "resources": {
+      "before": {
+        "models": [
+          {
+            "meshes": 33,
+            "geometries": 6,
+            "materials": 7,
+            "triangles": 628
+          },
+          {
+            "meshes": 33,
+            "geometries": 13,
+            "materials": 8,
+            "triangles": 888
+          },
+          {
+            "meshes": 33,
+            "geometries": 13,
+            "materials": 8,
+            "triangles": 888
+          }
+        ],
+        "repeated": [
+          {
+            "geometries": 1144,
+            "textures": 9,
+            "programs": 415
+          },
+          {
+            "geometries": 1144,
+            "textures": 9,
+            "programs": 415
+          },
+          {
+            "geometries": 1144,
+            "textures": 9,
+            "programs": 415
+          },
+          {
+            "geometries": 1144,
+            "textures": 9,
+            "programs": 415
+          },
+          {
+            "geometries": 1144,
+            "textures": 9,
+            "programs": 415
+          }
+        ],
+        "recovery": null
+      },
+      "after": {
+        "models": [
+          {
+            "meshes": 11,
+            "geometries": 11,
+            "materials": 8,
+            "triangles": 1990
+          },
+          {
+            "meshes": 21,
+            "geometries": 19,
+            "materials": 8,
+            "triangles": 2198
+          },
+          {
+            "meshes": 21,
+            "geometries": 19,
+            "materials": 8,
+            "triangles": 2198
+          }
+        ],
+        "repeated": [
+          {
+            "geometries": 1155,
+            "textures": 9,
+            "programs": 415
+          },
+          {
+            "geometries": 1155,
+            "textures": 9,
+            "programs": 415
+          },
+          {
+            "geometries": 1155,
+            "textures": 9,
+            "programs": 415
+          },
+          {
+            "geometries": 1155,
+            "textures": 9,
+            "programs": 415
+          },
+          {
+            "geometries": 1155,
+            "textures": 9,
+            "programs": 415
+          }
+        ],
+        "recovery": {
+          "lost": {
+            "timeSeconds": 8.616666666666665,
+            "isPlaying": false,
+            "speed": 1,
+            "preset": "f35-01",
+            "cue": 3,
+            "requestId": 94
+          },
+          "restored": {
+            "timeSeconds": 8.616666666666665,
+            "isPlaying": false,
+            "speed": 1,
+            "preset": "f35-01",
+            "cue": 3,
+            "requestId": 94
+          },
+          "jobs": 9
+        }
+      }
+    }
+  },
+  "fixtures": {
+    "src/simulation/fixtures/stage7cConstructionPreservation.json": {
+      "sha256": "8fd42db977266f73474c3b5170e7eac8a4d1343cf043de1e9702631d42aef7f8",
+      "byteCount": 53062,
+      "exactCommittedBlob": true,
+      "formatterExcluded": true
+    },
+    "src/simulation/fixtures/stage7cPresentationPreservation.json": {
+      "sha256": "b9b2edaa99a7a2ad8cea44e9e643be0e478c8edeb7d034cadc7aa2caed1e0df3",
+      "byteCount": 58811,
+      "exactCommittedBlob": true,
+      "formatterExcluded": true
+    }
+  },
+  "media": {
+    "tracked": false,
+    "opening": {
+      "stream": {
+        "codec_name": "h264",
+        "width": 2560,
+        "height": 762,
+        "avg_frame_rate": "30/1",
+        "duration": "22.500000",
+        "nb_frames": "675"
+      },
+      "nativeFrames": {
+        "before": 679,
+        "after": 679
+      },
+      "uniqueFrames": {
+        "before": 545,
+        "after": 526
+      },
+      "maxOffsetMs": 33.33,
+      "maxDeltaBetweenSidesMs": 33.33,
+      "maskTolerancePixels": {
+        "clock": 45,
+        "clockDuringDifferentViews": 100,
+        "preset": 45,
+        "event": 75
+      },
+      "referenceCuts": [
+        [11.033333333333305, "f35-02", 11],
+        [21.500000000000227, "radar-hill", 21.5]
+      ],
+      "candidateCuts": [
+        [3.0333333333333323, "f35-01", 3],
+        [11.033333333333305, "f35-02", 11],
+        [21.500000000000227, "radar-hill", 21.5]
+      ],
+      "wallSeconds": {
+        "before": 22.509,
+        "after": 22.51
+      }
+    },
+    "sha256": {
+      "stage9d-evidence/stills/wasp-opening.png": "ecc88d16cb6b4ac59d9fea64f85710f9f4065d72333168e116328ce15ead53f0",
+      "stage9d-evidence/stills/bow-close.png": "8d192d1d94c86c16295fd081af85822f756e49f563f8d70fc9a1df3a5e06ebce",
+      "stage9d-evidence/stills/island-close.png": "6ae5952b78d10906dd633093e0c1a3f32323e96a3dfbefce055bf3fc878f55fb",
+      "stage9d-evidence/stills/stern-close.png": "e7bbed6cf2a8a1cb4255290ff98563174eb4ab0ad75e82d1017db15332ca8283",
+      "stage9d-evidence/stills/parked-deck-height.png": "9947c2bcb77f40b7d82bcf8e04abda32fb10c7e2936ca055adf4bfcaa65f57f2",
+      "stage9d-evidence/stills/first-ready.png": "284c4093ffcf2e95975237c23245a4664e333b600382e3cb12186329d50b9a33",
+      "stage9d-evidence/stills/first-fan.png": "0f656977eba230a7c02e7bbab866df48fbe374b9ced59fac4bf319f6e418ec83",
+      "stage9d-evidence/stills/first-lift.png": "dbe8858a408141d2a549bbed895017513516e75a4ae5a59f4932f520395a52c6",
+      "stage9d-evidence/stills/second-lift.png": "db9931786673d43a0d8b2e5875f15e13d1ad5bf20bfe84e626124663c6ccc5f4",
+      "stage9d-evidence/stills/gear-fold.png": "6380e9d6a975cd0b1f9767997985bef8327717b8aca1bd86512c117147270956",
+      "stage9d-evidence/stills/forward-flight.png": "bd20581fb3e969087ffd23b876c5c327b9fcb99c0a01cb182752600795bf14ba",
+      "stage9d-evidence/stills/short-ready.png": "9683b076ce7383e86a16006f55d0e5d3e886d51acb360e8dc289af4e0355b59f",
+      "stage9d-evidence/stills/short-lift.png": "e7e54d189babcea7e9fb6ba6da751ab04196914d9f7cd5ed3f5892d2bfe083c0",
+      "stage9d-evidence/stills/short-second.png": "3b18fde81cd786d58c2923f10593e2e0890996a026ddbbb9b26301a54a9b233d",
+      "stage9d-evidence/stills/short-guided-lift.png": "91f3804998fdc3ef64a7fa6f543a8128cfdd1370e52e18e1e214440038f78e51",
+      "stage9d-evidence/guided-opening-paired.mp4": "8c0119ad1920643b96cef9493446d4d1c586b54c3fc98b9f2dc7b2f4293446be"
+    }
+  }
+}

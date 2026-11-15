@@ -397,3 +397,9 @@ Two paired 1× clips show the existing guided approach and unloading. Both group
 Added shared procedural finishes to the mounted aircraft, ships, landing craft, armor, support trucks, buildings and facilities. Meter-scaled panel seams, corrugation, traction and wear vary color, surface relief and roughness. Tank numbers are painted directly into the material and damaged variants use soot and exposed metal.
 
 All 39 matched views retain the reference draw and triangle totals, including shadows. Four paired 1× clips show the offshore opening, inspection pass, fuel cascade and unloading. Warm resource counts stabilize with two extra textures and about 2.75 MiB of estimated texture memory. Median viewer readiness increased from 4.79 to 5.15 s in three paired trials. Both fixture pins, both TypeScript checks, lint, 814 tests and whitespace checks passed. [Stage 9C acceptance and evidence](STAGE9C_ACCEPTANCE.md)
+
+## Stage 9D — Procedural Wasp and F-35B Geometry (2026-11-16)
+
+Refined Wasp's flared hull, recessed stern, bevels and starboard island. Both F-35Bs share the chined airframe, recessed intakes, fan bay, nozzle and detailed landing gear. Guided view now uses F-35B 01 at T+3 so the first launch can be seen from its existing preset.
+
+The paired 1× opening and 14 fixed poses show both departures. The mounted support, effect and weapon anchor comparisons pass. Submitted draws fell by 17–57, with a 2.42% maximum triangle increase and no added lights. Both TypeScript checks, lint, both fixture pins, 819 tests and whitespace checks passed. [Stage 9D acceptance and evidence](STAGE9D_ACCEPTANCE.md)

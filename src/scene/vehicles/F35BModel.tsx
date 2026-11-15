@@ -5,7 +5,8 @@ import * as THREE from 'three'
 
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
 
-import { clamp01, createPrismGeometryXZ, createSectionedBodyGeometry } from './modelGeometry'
+import { F35_GEOMETRY } from './f35Geometry'
+import { clamp01 } from './modelGeometry'
 
 export interface F35BModelProps extends Omit<ThreeElements['group'], 'children'> {
   /** 0 = shut, 1 = fully open. */
@@ -20,13 +21,10 @@ export interface F35BModelProps extends Omit<ThreeElements['group'], 'children'>
   fanRotationRadians?: number
 }
 
-const UNIT_BOX = new THREE.BoxGeometry(1, 1, 1)
-const UNIT_CYLINDER = new THREE.CylinderGeometry(1, 1, 1, 10)
-const FAN_DISC = new THREE.CylinderGeometry(0.82, 0.82, 0.1, 24)
-const NOZZLE = new THREE.CylinderGeometry(0.43, 0.6, 1.2, 12, 1, true)
+// The tire buffers are the original deck support surfaces.
 const WHEEL = new THREE.CylinderGeometry(0.22, 0.22, 0.12, 12)
 const MAIN_WHEEL = new THREE.CylinderGeometry(0.29, 0.29, 0.14, 12)
-const CANOPY = new THREE.SphereGeometry(1, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2)
+const EXHAUST = new THREE.CylinderGeometry(1, 1, 1, 10)
 
 const MATERIALS = {
   airframe: new SurfaceMaterial('airframe', {
@@ -36,7 +34,7 @@ const MATERIALS = {
     flatShading: true,
   }),
   airframeLight: new SurfaceMaterial('airframe', {
-    color: '#606b72',
+    color: '#59646b',
     roughness: 0.68,
     metalness: 0.34,
     flatShading: true,
@@ -52,72 +50,6 @@ const MATERIALS = {
   fan: new SurfaceMaterial('metal', { color: '#7b8589', roughness: 0.38, metalness: 0.82 }),
 }
 
-const FUSELAGE = createSectionedBodyGeometry(
-  [
-    { z: -7.8, halfWidth: 0.04, halfHeight: 0.04, centerY: 0.08 },
-    { z: -6.25, halfWidth: 0.56, halfHeight: 0.42, centerY: 0.08 },
-    { z: -4.2, halfWidth: 1.02, halfHeight: 0.66, centerY: 0.1 },
-    { z: -2.25, halfWidth: 1.45, halfHeight: 0.82, centerY: 0.06 },
-    { z: 0.25, halfWidth: 1.58, halfHeight: 0.86, centerY: 0.02 },
-    { z: 3.25, halfWidth: 1.22, halfHeight: 0.72, centerY: 0.04 },
-    { z: 5.8, halfWidth: 0.68, halfHeight: 0.54, centerY: 0.08 },
-    { z: 6.65, halfWidth: 0.52, halfHeight: 0.48, centerY: 0.05 },
-  ],
-  8,
-)
-
-const LEFT_WING = createPrismGeometryXZ(
-  [
-    [-1.12, -1.85],
-    [-5.35, 0.28],
-    [-5.35, 1.26],
-    [-1.52, 2.92],
-  ],
-  0.16,
-  0.08,
-)
-const RIGHT_WING = createPrismGeometryXZ(
-  [
-    [1.12, -1.85],
-    [1.52, 2.92],
-    [5.35, 1.26],
-    [5.35, 0.28],
-  ],
-  0.16,
-  0.08,
-)
-const LEFT_STABILIZER = createPrismGeometryXZ(
-  [
-    [-0.62, 3.35],
-    [-3.45, 4.55],
-    [-3.15, 5.75],
-    [-0.5, 5.2],
-  ],
-  0.12,
-  0.1,
-)
-const RIGHT_STABILIZER = createPrismGeometryXZ(
-  [
-    [0.62, 3.35],
-    [0.5, 5.2],
-    [3.15, 5.75],
-    [3.45, 4.55],
-  ],
-  0.12,
-  0.1,
-)
-const VERTICAL_FIN = createPrismGeometryXZ(
-  [
-    [0, 3.05],
-    [1.74, 3.72],
-    [1.47, 5.38],
-    [0, 5.75],
-  ],
-  0.14,
-)
-
-const FAN_BLADES = Array.from({ length: 10 }, (_, index) => (index / 10) * Math.PI * 2)
-
 interface GearAssemblyProps {
   deployment: number
 }
@@ -127,18 +59,18 @@ function LandingGear({ deployment }: GearAssemblyProps) {
   const fold = 1 - deployment
 
   return (
-    <group visible={visible}>
-      <group position={[0, -0.6, -4.65]} rotation={[fold * -1.2, 0, 0]}>
-        <mesh geometry={UNIT_CYLINDER} material={MATERIALS.gear} position={[0, -0.68, 0]} scale={[0.055, 1.36, 0.055]} />
-        <mesh geometry={WHEEL} material={MATERIALS.tire} position={[0, -1.38, 0]} rotation={[0, 0, Math.PI / 2]} />
-        <mesh geometry={UNIT_BOX} material={MATERIALS.airframeLight} position={[0, -0.28, -0.12]} rotation={[0.25, 0, 0]} scale={[0.36, 0.7, 0.06]} />
+    <group name="f35-landing-gear" visible={visible}>
+      <group name="f35-nose-gear-pivot" position={[0, -0.6, -4.65]} rotation={[fold * -1.2, 0, 0]}>
+        <mesh name="f35-nose-gear-hardware" geometry={F35_GEOMETRY.noseGear} material={MATERIALS.gear} />
+        <mesh name="f35-nose-wheel" geometry={WHEEL} material={MATERIALS.tire} position={[0, -1.38, 0]} rotation={[0, 0, Math.PI / 2]} />
+        <mesh name="f35-nose-gear-door" geometry={F35_GEOMETRY.noseDoor} material={MATERIALS.airframeLight} position={[0, -0.28, -0.12]} rotation={[0.25, 0, 0]} />
       </group>
 
       {([-1, 1] as const).map((side) => (
-        <group key={side} position={[side * 1.18, -0.38, 0.65]} rotation={[0, 0, side * fold * 1.05]}>
-          <mesh geometry={UNIT_CYLINDER} material={MATERIALS.gear} position={[side * 0.28, -0.68, 0]} rotation={[0, 0, side * -0.38]} scale={[0.065, 1.48, 0.065]} />
-          <mesh geometry={MAIN_WHEEL} material={MATERIALS.tire} position={[side * 0.55, -1.36, 0]} rotation={[0, 0, Math.PI / 2]} />
-          <mesh geometry={UNIT_BOX} material={MATERIALS.airframeLight} position={[side * 0.18, -0.25, 0.04]} rotation={[0, 0, side * -0.2]} scale={[0.46, 0.82, 0.06]} />
+        <group key={side} name={side < 0 ? 'f35-port-gear-pivot' : 'f35-starboard-gear-pivot'} position={[side * 1.18, -0.38, 0.65]} rotation={[0, 0, side * fold * 1.05]}>
+          <mesh name="f35-main-gear-hardware" geometry={side < 0 ? F35_GEOMETRY.portGear : F35_GEOMETRY.starboardGear} material={MATERIALS.gear} />
+          <mesh name="f35-main-wheel" geometry={MAIN_WHEEL} material={MATERIALS.tire} position={[side * 0.55, -1.36, 0]} rotation={[0, 0, Math.PI / 2]} />
+          <mesh name="f35-main-gear-door" geometry={F35_GEOMETRY.mainDoor} material={MATERIALS.airframeLight} position={[side * 0.18, -0.25, 0.04]} rotation={[0, 0, side * -0.2]} />
         </group>
       ))}
     </group>
@@ -156,19 +88,18 @@ export function F35BModel({ liftFanDoor = 0, nozzleDeflection = 0, gearDeploymen
     <group {...groupProps} dispose={null}>
       {STATIC_AIRFRAME}
 
-      {/* Visible lift fan and blades under a door hinged at its aft edge. */}
-      <mesh geometry={FAN_DISC} material={MATERIALS.dark} position={[0, 0.91, -0.28]} />
-      <group position={[0, 0.99, -0.28]} rotation={[0, fanRotationRadians, 0]}>
-        {STATIC_FAN_BLADES}
+      <group name="f35-lift-fan-rotor" position={[0, 0.99, -0.28]} rotation={[0, fanRotationRadians, 0]}>
+        <mesh name="f35-fan-blades" geometry={F35_GEOMETRY.rotor} material={MATERIALS.fan} />
       </group>
-      <group position={[0, 1.04, 0.62]} rotation={[fanDoor * 1.18, 0, 0]}>
-        <mesh geometry={UNIT_BOX} material={MATERIALS.airframeLight} position={[0, 0.05, -0.9]} scale={[1.72, 0.1, 1.82]} castShadow />
+      <group name="f35-lift-fan-door-pivot" position={[0, 1.04, 0.62]} rotation={[fanDoor * 1.18, 0, 0]}>
+        <mesh name="f35-lift-fan-door" geometry={F35_GEOMETRY.fanDoor} material={MATERIALS.airframeLight} castShadow />
+        <mesh name="f35-lift-fan-door-ribs" geometry={F35_GEOMETRY.fanDoorRibs} material={MATERIALS.gear} />
       </group>
 
-      {/* Single three-bearing-style exhaust pivots from aft (+Z) toward -Y. */}
-      <group position={[0, 0.04, 6.6]} rotation={[nozzle * 1.34, 0, 0]}>
-        <mesh geometry={NOZZLE} material={MATERIALS.dark} position={[0, 0, 0.6]} rotation={[Math.PI / 2, 0, 0]} castShadow />
-        <mesh geometry={UNIT_CYLINDER} position={[0, 0, 1.25 + power * 0.55]} rotation={[Math.PI / 2, 0, 0]} scale={[0.25 + power * 0.12, 0.2 + power * 1.6, 0.25 + power * 0.12]} visible={power > 0.02}>
+      <group name="f35-nozzle-pivot" position={[0, 0.04, 6.6]} rotation={[nozzle * 1.34, 0, 0]}>
+        <mesh name="f35-nozzle-petals" geometry={F35_GEOMETRY.nozzleOuter} material={MATERIALS.fan} castShadow />
+        <mesh name="f35-nozzle-throat" geometry={F35_GEOMETRY.nozzleInner} material={MATERIALS.dark} />
+        <mesh name="f35-engine-glow" geometry={EXHAUST} position={[0, 0, 1.25 + power * 0.55]} rotation={[Math.PI / 2, 0, 0]} scale={[0.25 + power * 0.12, 0.2 + power * 1.6, 0.25 + power * 0.12]} visible={power > 0.02}>
           <meshBasicMaterial color="#91d7ee" opacity={0.18 + power * 0.42} transparent />
         </mesh>
       </group>
@@ -180,34 +111,12 @@ export function F35BModel({ liftFanDoor = 0, nozzleDeflection = 0, gearDeploymen
 
 const STATIC_AIRFRAME = (
   <>
-    <mesh geometry={FUSELAGE} material={MATERIALS.airframe} castShadow receiveShadow />
-    <mesh geometry={LEFT_WING} material={MATERIALS.airframe} castShadow />
-    <mesh geometry={RIGHT_WING} material={MATERIALS.airframe} castShadow />
-    <mesh geometry={LEFT_STABILIZER} material={MATERIALS.airframeLight} castShadow />
-    <mesh geometry={RIGHT_STABILIZER} material={MATERIALS.airframeLight} castShadow />
-
-    {/* Twin tails share a tapered profile and cant outward from the centerline. */}
-    <group position={[1.36, 0.38, 0]} rotation={[0, 0, -0.22]}>
-      <mesh geometry={VERTICAL_FIN} material={MATERIALS.airframeLight} rotation={[0, 0, Math.PI / 2]} castShadow />
-    </group>
-    <group position={[-1.36, 0.38, 0]} rotation={[0, 0, 0.22]}>
-      <mesh geometry={VERTICAL_FIN} material={MATERIALS.airframeLight} rotation={[0, 0, Math.PI / 2]} castShadow />
-    </group>
-
-    {/* The opaque reflective canopy intentionally contains no cockpit or occupant. */}
-    <mesh geometry={CANOPY} material={MATERIALS.canopy} position={[0, 0.78, -3.75]} scale={[0.9, 0.86, 1.62]} castShadow />
-
-    {/* Deep contrasting side intakes preserve the broad-shouldered front silhouette. */}
-    {([-1, 1] as const).map((side) => (
-      <mesh key={side} geometry={UNIT_BOX} material={MATERIALS.dark} position={[side * 1.32, 0.04, -2.28]} rotation={[0, side * 0.18, side * 0.08]} scale={[0.28, 0.62, 1.45]} />
-    ))}
-  </>
-)
-const STATIC_FAN_BLADES = (
-  <>
-    {FAN_BLADES.map((angle) => (
-      <mesh key={angle} geometry={UNIT_BOX} material={MATERIALS.fan} position={[Math.cos(angle) * 0.36, 0, Math.sin(angle) * 0.36]} rotation={[0, -angle, 0]} scale={[0.58, 0.045, 0.12]} />
-    ))}
+    <mesh name="f35-airframe" geometry={F35_GEOMETRY.skin} material={MATERIALS.airframe} castShadow receiveShadow />
+    <mesh name="f35-tail-surfaces" geometry={F35_GEOMETRY.controlSurfaces} material={MATERIALS.airframeLight} castShadow />
+    <mesh name="f35-canopy" geometry={F35_GEOMETRY.canopy} material={MATERIALS.canopy} castShadow />
+    <mesh name="f35-intake-recesses" geometry={F35_GEOMETRY.intakeRecesses} material={MATERIALS.dark} />
+    <mesh name="f35-fan-rim" geometry={F35_GEOMETRY.fanRim} material={MATERIALS.airframe} />
+    <mesh name="f35-fan-bay" geometry={F35_GEOMETRY.fanBay} material={MATERIALS.dark} />
   </>
 )
 
