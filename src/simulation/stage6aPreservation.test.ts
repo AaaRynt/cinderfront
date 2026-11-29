@@ -15,6 +15,7 @@ import { sampleTerrainPolyline } from '../scene/world/stage2/terrainModel'
 import { VegetationSystem } from '../scene/world/stage2/VegetationSystem'
 import { stage6bAuditedSourceHash } from '../test/stage6bSourceAudit'
 import { stage6cHistoricalSource } from '../test/stage6cSourceAudit'
+import { reviewedTerrain, withTerrainChanges } from '../test/stage10aTerrainReview'
 import { deriveSimulationWorldState } from './derive'
 import baseline from './fixtures/stage5cPreservation.json'
 import { SIMULATION_EVENTS } from './timeline'
@@ -65,16 +66,16 @@ describe('Stage 6A exact complete Stage 5C preservation', () => {
         ),
       ),
     ]
-    expect(gs.map((g) => ({ attributes: Object.fromEntries(Object.entries(g.attributes).map(([key, a]) => [key, hash(Array.from(a.array))])), index: hash(g.index ? Array.from(g.index.array) : null) }))).toEqual(baseline.geometry)
+    expect(gs.map((g) => ({ attributes: Object.fromEntries(Object.entries(g.attributes).map(([key, a]) => [key, hash(Array.from(a.array))])), index: hash(g.index ? Array.from(g.index.array) : null) }))).toEqual(withTerrainChanges(baseline.geometry, reviewedTerrain.mainlandAndCoast))
     gs.forEach((g) => g.dispose())
     for (const [x, z, h] of baseline.support) expect(getLandingSupportHeight(x!, z!)).toBe(h)
-    expect(hash(createLandingRegionalLayout())).toBe(baseline.environment.cover)
+    expect(hash(createLandingRegionalLayout())).toBe(reviewedTerrain.layouts.cover)
     expect(createLandingRegionalLayout()).toHaveLength(3574)
     expect(hash(createLandingServiceLayout())).toBe(baseline.environment.equipment)
     expect(hash(createLandingSurfaceHistory())).toBe(baseline.environment.wear)
     expect(createLandingSurfaceHistory()).toHaveLength(404)
     expect(hash(createLandingFoamLayout())).toBe(baseline.environment.foam)
     expect(createLandingFoamLayout()).toHaveLength(37)
-    expect(hash(VegetationSystem().props.children.map((e: { props: VegetationPatchSpec }) => createVegetationLayout(e.props)))).toBe(baseline.environment.vegetation)
+    expect(hash(VegetationSystem().props.children.map((e: { props: VegetationPatchSpec }) => createVegetationLayout(e.props)))).toBe(reviewedTerrain.layouts.vegetation)
   })
 })

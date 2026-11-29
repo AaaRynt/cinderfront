@@ -3,8 +3,9 @@ import { BufferGeometry, Color, Float32BufferAttribute, Shape, ShapeUtils, Vecto
 import type { XZPoint } from '../worldData.ts'
 
 import { finishConstruction, type Construction } from '../../../initialization/cooperative'
+import { CREEK_COAST, CREEK_PATCH, inCreekPatch } from '../stage10a/coastalCreek.ts'
 import { MAINLAND_POLYGON_XZ } from '../worldData.ts'
-import { TERRAIN_GRID_X_VALUES, TERRAIN_GRID_Z_VALUES, getTerrainColor, getTerrainHeight, pointInPolygon } from './terrainModel.ts'
+import { TERRAIN_GRID_X_VALUES, TERRAIN_GRID_Z_VALUES, getTerrainColor, getTerrainHeight, pointInPolygon, terrainCreekRows } from './terrainModel.ts'
 
 type TerrainVertex = XZPoint
 type TerrainTriangle = readonly [a: number, b: number, c: number]
@@ -143,6 +144,7 @@ function* buildClippedGridWork(
       if (zIndex % 8 === 0) yield
       const cellZMin = zs[zIndex - 1]!
       const cellZMax = zs[zIndex]!
+      if (sharedAxes && inCreekPatch((cellXMin + cellXMax) / 2, (cellZMin + cellZMax) / 2)) continue
       const corners: XZPoint[] = [
         [cellXMin, cellZMin],
         [cellXMax, cellZMin],
@@ -176,6 +178,50 @@ function* buildClippedGridWork(
             if (a !== undefined && b !== undefined && c !== undefined && a !== b && b !== c && a !== c) {
               triangles.push([a, b, c])
             }
+          }
+        }
+      }
+    }
+  }
+
+  // Replace only the creek cells. Drape queries over the patch clip to the
+  // identical bank-aligned triangles that carry the visible mainland.
+  if (sharedAxes && xMax > CREEK_PATCH.west && xMin < CREEK_PATCH.east && zMax > CREEK_PATCH.south && zMin < CREEK_PATCH.north) {
+    const mainland = polygon === MAINLAND_POLYGON_XZ
+    const parts = mainland
+      ? []
+      : ShapeUtils.triangulateShape(
+          polygon.map(([x, z]) => new Vector2(x, z)),
+          [],
+        ).map((face) => face.map((i) => polygon[i]!))
+    const rows = terrainCreekRows()
+    for (let j = 1; j < rows.length; j++) {
+      const a = rows[j - 1]!,
+        b = rows[j]!,
+        za = a.section.z,
+        zb = b.section.z
+      if (zb < zMin || za > zMax) continue
+      yield
+      for (let i = 1; i < a.xs.length; i++) {
+        if (Math.max(a.xs[i]!, b.xs[i]!) < xMin || Math.min(a.xs[i - 1]!, b.xs[i - 1]!) > xMax) continue
+        const sw: XZPoint = [a.xs[i - 1]!, za],
+          se: XZPoint = [a.xs[i]!, za],
+          ne: XZPoint = [b.xs[i]!, zb],
+          nw: XZPoint = [b.xs[i - 1]!, zb]
+        for (const face of [
+          [sw, se, ne],
+          [sw, ne, nw],
+        ]) {
+          const clipped = mainland
+            ? [clipPolygonToDiagonal(face, CREEK_COAST[0], CREEK_COAST[1], true)]
+            : parts.map((part) => {
+                let piece = part
+                for (let k = 0; k < 3 && piece.length; k++) piece = clipPolygonToDiagonal(piece, face[k]!, face[(k + 1) % 3]!, true)
+                return piece
+              })
+          for (const piece of clipped) {
+            const ids = piece.map(vertexIndex)
+            for (let k = 2; k < ids.length; k++) triangles.push([ids[0]!, ids[k - 1]!, ids[k]!])
           }
         }
       }

@@ -1,0 +1,203 @@
+{
+  "reference": "9f62001",
+  "viewport": [1280, 720],
+  "dpr": 1,
+  "poses": [
+    {
+      "id": "radar",
+      "preset": "radar-hill",
+      "t": 25
+    },
+    {
+      "id": "foothills",
+      "preset": "radar-hill",
+      "t": 25,
+      "absolute": {
+        "eye": [4770, 415, 2080],
+        "aim": [3640, 158, 3740]
+      }
+    },
+    {
+      "id": "junction",
+      "preset": "support-convoy",
+      "t": 14,
+      "absolute": {
+        "eye": [5050, 59, 395],
+        "aim": [5015, 46, 462]
+      }
+    },
+    {
+      "id": "bay",
+      "preset": "inspection-bay",
+      "t": 58
+    },
+    {
+      "id": "approach",
+      "preset": "support-convoy",
+      "t": 111
+    },
+    {
+      "id": "bridge",
+      "preset": "corridor",
+      "t": 125.4,
+      "absolute": {
+        "eye": [3235, 82, -411],
+        "aim": [3118, 44, -284]
+      }
+    },
+    {
+      "id": "harbor",
+      "preset": "harbor",
+      "t": 52
+    },
+    {
+      "id": "apron",
+      "preset": "harbor",
+      "t": 52,
+      "absolute": {
+        "eye": [-2952, 55, 4340],
+        "aim": [-3060, 12, 4422]
+      }
+    },
+    {
+      "id": "catchment",
+      "preset": "beachhead",
+      "t": 154,
+      "absolute": {
+        "eye": [2785, 114, -3125],
+        "aim": [2840, 10, -2640]
+      }
+    },
+    {
+      "id": "upper",
+      "preset": "beachhead",
+      "t": 154,
+      "absolute": {
+        "eye": [2900, 26, -2570],
+        "aim": [2819, 6, -2480]
+      }
+    },
+    {
+      "id": "outlet",
+      "preset": "beachhead",
+      "t": 154,
+      "absolute": {
+        "eye": [2890, 11, -3015],
+        "aim": [2840, 2, -2918]
+      }
+    },
+    {
+      "id": "fuel-before",
+      "preset": "fuel-shock",
+      "t": 91.75
+    },
+    {
+      "id": "fuel-near",
+      "preset": "fuel-shock",
+      "t": 92.95
+    },
+    {
+      "id": "fuel-middle",
+      "preset": "fuel-shock",
+      "t": 93.13
+    },
+    {
+      "id": "fuel-far",
+      "preset": "fuel-shock",
+      "t": 93.45
+    },
+    {
+      "id": "fuel-settled",
+      "preset": "fuel-shock",
+      "t": 97
+    },
+    {
+      "id": "landing",
+      "preset": "lav-east",
+      "t": 166
+    },
+    {
+      "id": "endpoint",
+      "preset": "lcac-east",
+      "t": 180
+    },
+    {
+      "id": "aftermath",
+      "preset": "lcac-east",
+      "t": 7200
+    }
+  ],
+  "shortViewport": [1024, 430],
+  "shortPoses": [],
+  "clips": [
+    {
+      "id": "junction-pass",
+      "presets": ["corridor"],
+      "start": 10,
+      "end": 21,
+      "manual": true,
+      "absolute": {
+        "eye": [5050, 59, 395],
+        "aim": [5015, 46, 462]
+      }
+    },
+    {
+      "id": "bay-pass",
+      "presets": ["inspection-bay"],
+      "start": 54,
+      "end": 61,
+      "manual": true
+    },
+    {
+      "id": "bridge-strike",
+      "presets": ["corridor"],
+      "start": 122,
+      "end": 129,
+      "manual": true,
+      "absolute": {
+        "eye": [3235, 82, -411],
+        "aim": [3118, 44, -284]
+      }
+    },
+    {
+      "id": "fuel-front",
+      "presets": ["fuel-shock"],
+      "start": 91,
+      "end": 97,
+      "manual": true
+    }
+  ],
+  "pacing": [
+    {
+      "id": "pace-terrain",
+      "presets": ["radar-hill"],
+      "start": 23,
+      "end": 28,
+      "manual": true
+    },
+    {
+      "id": "pace-convoy",
+      "presets": ["support-convoy"],
+      "start": 54,
+      "end": 60,
+      "manual": true
+    },
+    {
+      "id": "pace-fuel",
+      "presets": ["fuel-shock"],
+      "start": 91,
+      "end": 97,
+      "manual": true
+    }
+  ],
+  "budgets": {
+    "extraDraws": 40,
+    "extraTrianglePercent": 10,
+    "extraShadowDraws": 8,
+    "extraShadowTriangles": 8000,
+    "extraLights": 0,
+    "extraP95Ms": 2,
+    "readinessMedianGrowthPercent": 25,
+    "resourceGrowthAfterWarmCycles": 0
+  }
+}

@@ -99,6 +99,11 @@
         <polyline id="contour_radar_200m" class="contour" points="3350,4250 3850,4475 4300,4200 4250,3650 3700,3450 3300,3750 3350,4250"/>
         <polyline id="ridge_line_radar_primary" class="ridge-spine" points="2700,4200 3250,4350 3820,4280 4300,4050 4700,3650"/>
       </g>
+      <g id="drainage_west_bluff_creek">
+        <title>West Bluff Creek, toe seep to coastal outlet</title>
+        <path d="M2845,-2424 C2840.00,-2432.67 2835.04,-2441.33 2830,-2450 C2818.37,-2470.00 2800.20,-2490.00 2795,-2510 C2791.53,-2523.33 2799.38,-2536.67 2804,-2550 C2814.38,-2580.00 2826.59,-2610.00 2840,-2640 C2851.92,-2666.67 2874.67,-2693.33 2880,-2720 C2884.67,-2743.33 2879.67,-2766.67 2870,-2790 C2860.33,-2813.33 2827.83,-2836.67 2822,-2860 C2817.83,-2876.67 2834.68,-2893.33 2840,-2910 C2847.34,-2933.00 2853.33,-2956.00 2860,-2979" fill="none" stroke="#829b80" stroke-width="22"/>
+        <path d="M2845,-2424 C2840.00,-2432.67 2835.04,-2441.33 2830,-2450 C2818.37,-2470.00 2800.20,-2490.00 2795,-2510 C2791.53,-2523.33 2799.38,-2536.67 2804,-2550 C2814.38,-2580.00 2826.59,-2610.00 2840,-2640 C2851.92,-2666.67 2874.67,-2693.33 2880,-2720 C2884.67,-2743.33 2879.67,-2766.67 2870,-2790 C2860.33,-2813.33 2827.83,-2836.67 2822,-2860 C2817.83,-2876.67 2834.68,-2893.33 2840,-2910 C2847.34,-2933.00 2853.33,-2956.00 2860,-2979" fill="none" stroke="#397787" stroke-width="8"/>
+      </g>
       <g id="surface_dry_wash">
         <polyline points="4550,1700 4200,1200 3800,700 3450,150 3100,-300 2800,-850 2500,-1450 2200,-2100 1850,-2750" fill="none" stroke="#9a7550" stroke-width="4" stroke-dasharray="9 7" opacity="0.8" class="technical"/>
         <polyline points="4500,1740 4150,1240 3750,740 3400,190 3050,-260 2745,-815 2445,-1415 2145,-2065 1795,-2715" fill="none" stroke="#b2926f" stroke-width="1" class="technical"/>
@@ -419,6 +424,7 @@
       <g transform="translate(1240 842)"><circle r="15" fill="#936c2c"/><text class="region-code" y="1">E</text></g>
       <text class="region-label" x="1262" y="848">Remote Beachhead</text>
       <text class="feature-label" x="1190" y="884">Broad strand · dunes · shallows</text>
+      <text class="micro-label" x="1074" y="857" text-anchor="end">West Bluff Creek</text>
       <text class="micro-label" x="1220" y="950">Beach exit apron</text>
 
       <g transform="translate(250 755)"><circle r="15" fill="#2c647f"/><text class="region-code" y="1">F</text></g>

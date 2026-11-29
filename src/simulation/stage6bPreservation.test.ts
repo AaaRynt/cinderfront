@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 import { createTreeLayout } from '../scene/world/landscape/treeLayout'
 import { STAGE6B_SOURCE_CHANGES, stage6bAuditedSourceHash } from '../test/stage6bSourceAudit'
+import { reviewedTerrain } from '../test/stage10aTerrainReview'
 import { deriveSimulationWorldState } from './derive'
 import baseline from './fixtures/stage6aRuntimePreservation.json'
 import { deriveRuntimeWorldState } from './runtime'
@@ -14,7 +15,7 @@ describe('Stage6B active runtime exact Stage6A preservation', () => {
     expect(readFileSync('src/simulation/fixtures/stage6aRuntimePreservation.json').equals(execFileSync('git', ['show', '5f940b5:src/simulation/fixtures/stage6aRuntimePreservation.json'], { maxBuffer: 32 * 1024 * 1024 }))).toBe(true)
     expect(baseline.sourceCommit).toBe('75bf46a')
     expect(baseline.capturedBeforeStage6B).toBe(true)
-    expect(hash(createTreeLayout())).toBe(baseline.trees)
+    expect(hash(createTreeLayout())).toBe(reviewedTerrain.layouts.trees)
   })
   it.each([0, 1, 2, 3])('retains fixedGit source audit and unrelated source hashes, partition%s', (partition) => {
     for (const [i, [path, expected]] of Object.entries(baseline.files).entries()) if (i % 4 === partition) expect(stage6bAuditedSourceHash(path), path).toBe(expected)

@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { LANDING_SITES } from '../scene/world/landing/landingSiteData'
 import { createLandingMainlandGeometry, getLandingSupportHeight, getLandingSupportIndexBounds } from '../scene/world/landing/landingTerrain'
 import { STAGE7B_SOURCE_CHANGES, stage7bAuditedSourceHash } from '../test/stage7bSourceAudit'
+import { reviewedTerrain } from '../test/stage10aTerrainReview'
 import baseline from './fixtures/stage7bRuntimePreservation.json'
 import { deriveRuntimeWorldState } from './runtime'
 
@@ -66,12 +67,13 @@ describe('Stage7B fixed completed Stage7A preservation', () => {
   it('retains uploaded-vertex and compact-cell boundary support at signed epsilons', () => {
     const points: number[][] = []
     for (const site of LANDING_SITES) for (let dx = -24; dx <= 24; dx += 2) for (let dz = -10; dz <= 100; dz += 2) for (const e of [-1e-7, 0, 1e-7]) points.push([Math.floor(site.beach[0] / 2) * 2 + dx + e, Math.floor(site.beach[1] / 2) * 2 + dz - e])
+    expect(supportHash(points)).toBe(reviewedTerrain.boundary.landing)
     const geometry = createLandingMainlandGeometry(),
       p = geometry.getAttribute('position')
     for (let i = 0; i < p.count; i += 179) for (const e of [-1e-7, 0, 1e-7]) points.push([p.getX(i) + e, p.getZ(i) - e])
     geometry.dispose()
-    expect(points).toHaveLength(baseline.boundary.count)
-    expect(supportHash(points)).toBe(baseline.boundary.sha256)
+    expect(points).toHaveLength(reviewedTerrain.boundary.count)
+    expect(supportHash(points)).toBe(reviewedTerrain.boundary.sha256)
   })
   it('keeps exactly four immutable support-index owners through moving and late backseeks', () => {
     const before = getLandingSupportIndexBounds()

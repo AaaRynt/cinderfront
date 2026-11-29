@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { createLandingRegionalLayout, createLandingServiceLayout, createLandingSurfaceHistory, createLandingFoamLayout } from '../scene/world/landing/landingReservations'
 import { createLandingMainlandGeometry, createLandingCoastGeometry, getLandingSupportHeight } from '../scene/world/landing/landingTerrain'
 import { stage6cHistoricalSource } from '../test/stage6cSourceAudit'
+import { reviewedTerrain, withTerrainChanges } from '../test/stage10aTerrainReview'
 import { deriveSimulationWorldState } from './derive'
 import baseline from './fixtures/stage5bPreservation.json'
 import { isStage5CAddedEvent, projectStage5bPayload } from './fixtures/stage5cPreservationProjection'
@@ -48,9 +49,9 @@ describe('Stage 5C immutable completed Stage 5B baseline', () => {
   })
   it('retains every uploaded terrain/coast attribute, contact sample and environmental layout', () => {
     const geometry = [createLandingMainlandGeometry(), createLandingCoastGeometry()].map((g) => ({ attributes: Object.fromEntries(Object.entries(g.attributes).map(([key, a]) => [key, hash(Array.from(a.array))])), index: hash(g.index ? Array.from(g.index.array) : null) }))
-    expect(geometry).toEqual(baseline.geometry)
+    expect(geometry).toEqual(withTerrainChanges(baseline.geometry, reviewedTerrain.mainlandAndCoast))
     for (const samples of baseline.support) for (const [x, z, height] of samples) expect(getLandingSupportHeight(x!, z!)).toBe(height)
-    expect(hash(createLandingRegionalLayout())).toBe(baseline.environment.cover)
+    expect(hash(createLandingRegionalLayout())).toBe(reviewedTerrain.layouts.cover)
     expect(hash(createLandingServiceLayout())).toBe(baseline.environment.equipment)
     expect(hash(createLandingSurfaceHistory())).toBe(baseline.environment.wear)
     const foam = createLandingFoamLayout()

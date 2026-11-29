@@ -6,10 +6,10 @@ import type { MotionClock } from '../stage8b/motionClock'
 import { createDetailPlantGeometry } from '../stage8a/detailGeometry'
 import { expandWindBounds, WIND_PROFILES, type WindKind } from '../stage8b/wind'
 import { applyFuelBlast, fuelResponseAt } from './fuelBlast'
-import { fitFuelPlant, FUEL_PLANTS, fullStrengthTipM } from './fuelPlantLayout'
+import { fitFuelPlant, FUEL_VERGE_PLANTS, fullStrengthTipM } from './fuelPlantLayout'
 
 function createPlantBatch(kind: WindKind, windClock: MotionClock, blastClock: MotionClock) {
-  const plants = FUEL_PLANTS.filter((plant) => plant.kind === kind)
+  const plants = FUEL_VERGE_PLANTS.filter((plant) => plant.kind === kind)
   const geometry = createDetailPlantGeometry(kind)
   const material = applyFuelBlast(new MeshStandardMaterial({ vertexColors: true, roughness: 0.94, flatShading: true, side: DoubleSide }), kind, windClock, blastClock)
   const depth = applyFuelBlast(new MeshDepthMaterial(), kind, windClock, blastClock)

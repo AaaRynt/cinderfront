@@ -20,6 +20,14 @@ import { isStage5CAddedEvent } from './fixtures/stage5cPreservationProjection'
 import { SIMULATION_EVENTS } from './timeline'
 
 const hash = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).digest('hex')
+// Horizontal placement, random consumption and all non-height fields remain
+// exact. Six industrial plants share a grid cell with the western hill toe.
+const refittedCover = baseline.cover.map((plant) => {
+  const [x, , z] = plant.position
+  const foothillEdge = plant.region === 'industrial' && x! > 2870 && x! < 2900 && z! > 2040 && z! < 2080
+  if (plant.region !== 'radar' && plant.region !== 'corridor' && !foothillEdge) return plant
+  return { ...plant, position: [x, getTerrainHeight(x!, z!), z] }
+})
 describe('Stage 5B immutable prior world and scoped environmental exceptions', () => {
   it('retains the pre-edit fixture bytes and all 42 prior event records', () => {
     // The previous literal checksum disagreed with the committed 2a3fffc file.
@@ -49,7 +57,7 @@ describe('Stage 5B immutable prior world and scoped environmental exceptions', (
   })
   it('retains every captured coastal sample and historical seeded layout exactly', () => {
     for (const [time, expected] of Object.entries(baseline.coastalHashes)) expect(hash(baseline.coastalPoints.map(([x, z]) => sampleCoastalMotion(x!, z!, Number(time))))).toBe(expected)
-    expect(createRegionalLayout()).toEqual(baseline.cover)
+    expect(createRegionalLayout()).toEqual(refittedCover)
     expect(JSON.parse(JSON.stringify(createServiceEquipmentLayout()))).toEqual(baseline.equipment)
     expect(createSurfaceHistory()).toEqual(baseline.wear)
     expect(createShoreFoamLayout()).toEqual(baseline.foam)
@@ -63,7 +71,7 @@ describe('Stage 5B immutable prior world and scoped environmental exceptions', (
     const removedCover = baseline.cover.filter((i) => !cover.some((v) => v.id === i.id)),
       removedWear = baseline.wear.filter((p) => !wear.some((v) => v.id === p.id)),
       removedFoam = baseline.foam.filter((f) => !foam.some((v) => v.phase === f.phase))
-    expect(cover).toEqual(baseline.cover.filter((i) => !removedCover.some((v) => v.id === i.id)))
+    expect(cover).toEqual(refittedCover.filter((i) => !removedCover.some((v) => v.id === i.id)))
     expect(removedCover).toEqual([])
     for (const i of removedCover) expect(overlapsLanding(i.position[0]!, i.position[2]!, i.footprintRadius)).toBe(true)
     expect(cover.every((i) => !overlapsLanding(i.position[0], i.position[2], i.footprintRadius))).toBe(true)

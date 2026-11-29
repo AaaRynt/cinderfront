@@ -7,6 +7,7 @@ import { assertPreparedTerrain, publishPreparedTerrain } from '../../../initiali
 import { BEACH_FEATURES, ROAD_DEFINITIONS } from '../stage2/stage2Data'
 import { createCoastSkirtGeometry, createContinuousMainlandGeometry, createContinuousMainlandGeometryWork, createTerrainRoadGeometry, createTerrainRoadGeometryWork, createTerrainSurfaceGeometry, createTerrainSurfaceGeometryWork } from '../stage2/terrainGeometry'
 import { getTerrainHeight, pointInPolygon, sampleTerrainPolyline } from '../stage2/terrainModel'
+import { CREEK_COAST } from '../stage10a/coastalCreek'
 import { MAINLAND_POLYGON_XZ } from '../worldData'
 import { LANDING_COAST_POINTS, LANDING_GRADE_GRID_METERS, LANDING_SEA_LEVEL, LANDING_SITES, inLandingGrade, type LandingSite } from './landingSiteData'
 import { indexSurface, indexSurfaceWork, sampleSurface, type SurfaceIndex } from './landingSupportIndex'
@@ -254,6 +255,7 @@ function* createLandingCoastWork(bottomY: number, graded: SurfaceIndex): Constru
         dx = b[0] - a[0],
         dz = b[1] - a[1],
         lengthSquared = dx * dx + dz * dz
+      const creekOutletEdge = b[0] === CREEK_COAST[0][0] && b[1] === CREEK_COAST[0][1] && a[0] === CREEK_COAST[1][0] && a[1] === CREEK_COAST[1][1]
       const fractions = new Map<number, number[] | undefined>([
         [0, undefined],
         [1, undefined],
@@ -263,7 +265,7 @@ function* createLandingCoastWork(bottomY: number, graded: SurfaceIndex): Constru
         if (k % 1024 === 0) yield
         const x = vertices.getX(k),
           z = vertices.getZ(k)
-        if (!inLandingGrade(x, z, 0.001)) continue
+        if (!creekOutletEdge && !inLandingGrade(x, z, 0.001)) continue
         const u = ((x - a[0]) * dx + (z - a[1]) * dz) / lengthSquared
         if (u <= 0 || u >= 1) continue
         if (Math.abs((x - a[0]) * dz - (z - a[1]) * dx) / Math.sqrt(lengthSquared) < 0.001) fractions.set(Math.round(u * 1e9) / 1e9, [x, vertices.getY(k), z])
@@ -284,7 +286,7 @@ function* createLandingCoastWork(bottomY: number, graded: SurfaceIndex): Constru
           pb = bottom(u),
           pc = top(v),
           pd = bottom(v)
-        const inside = inLandingGrade((pa.position![0]! + pc.position![0]!) / 2, (pa.position![2]! + pc.position![2]!) / 2)
+        const inside = creekOutletEdge || inLandingGrade((pa.position![0]! + pc.position![0]!) / 2, (pa.position![2]! + pc.position![2]!) / 2)
         if (inside)
           for (const [vertex, under, uValue] of [
             [pa, pb, u],

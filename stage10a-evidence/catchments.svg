@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="565" viewBox="0 0 1150 565" role="img"><title>Two alternative coastal catchments</title><desc>Pre-edit plan and measured ground profiles of the bluff toe and west landing pass.</desc><rect width="100%" height="100%" fill="#f6f3eb"/><g font-family="Arial, sans-serif" fill="#243d42">
+<text x="34.0" y="45.0" font-size="29" font-weight="700" text-anchor="start" fill="#243d42">Two candidate catchments on the south coast</text>
+<text x="34.0" y="74.0" font-size="15" font-weight="400" text-anchor="start" fill="#243d42">Stage 9D site selection · North is up · Map heights before incision</text>
+<rect x="35" y="109" width="558" height="373" fill="#b2d2d4" stroke="#a8bdb5"/>
+<defs><clipPath id="coastFrame"><rect x="35" y="109" width="558" height="373"/></clipPath></defs><g clip-path="url(#coastFrame)">
+<path d="M-1905.16,-1870.64 L1309.64,-1870.64 L1309.64,554.56 L1225.04,506.62 L1140.44,469.96 L1022.00,402.28 L886.64,357.16 L717.44,388.18 L548.24,413.56 L336.74,402.28 L181.64,385.36 L12.44,359.98 L-156.76,328.96 L-317.50,295.12 L-466.96,244.36 L-636.16,210.52 L-805.36,159.76 L-952.00,117.46 L-1087.36,46.96 L-1231.18,-6.62 L-1369.36,-65.84 L-1516.00,-153.26 L-1651.36,-263.24 L-1750.06,-353.48 L-1848.76,-460.64 L-1941.82,-579.08 L-2017.96,-686.24 L-2057.44,-807.50 L-2074.36,-940.04 L-2023.60,-1086.68 L-1989.76,-1193.84 L-1924.90,-1261.52 L-1848.76,-1306.64 L-1750.06,-1284.08 L-1665.46,-1289.72 L-1566.76,-1278.44 L-1476.52,-1368.68 L-1425.76,-1447.64 L-1456.78,-1566.08 L-1510.36,-1645.04 L-1609.06,-1619.66 L-1707.76,-1602.74 L-1806.46,-1574.54 L-1891.06,-1560.44 L-1967.20,-1602.74 L-2017.96,-1630.94 L-2006.68,-1707.08 L-1989.76,-1771.94 L-1955.92,-1808.60 Z" fill="#e5dfc9" stroke="#788c78" stroke-width="1.20" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<path d="M82.94,117.46 L294.44,131.56 L449.54,145.66 L463.64,218.98 L294.44,235.90 L82.94,187.96 Z" fill="#d1c29f" stroke="#bdad91" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<path d="M576.44,151.30 L787.94,142.84 L872.54,159.76 L858.44,233.08 L717.44,250.00 L576.44,235.90 Z" fill="#d1c29f" stroke="#bdad91" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<path d="M985.34,173.86 L1098.14,202.06 L1168.64,230.26 L1196.84,295.12 L1084.04,289.48 L985.34,258.46 Z" fill="#d1c29f" stroke="#bdad91" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<path d="M463.64,221.80 L576.44,230.26 L570.80,142.84 L463.64,137.20 Z" fill="#d1c29f" stroke="#bdad91" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<path d="M548.24,362.80 L534.14,300.76 L520.04,238.72 L520.04,182.32 L491.84,125.92" fill="none" stroke="#a4825a" stroke-width="6.00" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<path d="M548.24,362.80 L548.24,430.48 L534.14,588.40" fill="none" stroke="#a95538" stroke-width="9.00" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="0.55"/>
+<path d="M528.50,422.02 L573.62,422.02 L573.62,343.06 L528.50,343.06 Z" fill="#d8b295" stroke="#b76e4e" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="0.83"/>
+<path d="M136.52,199.24 L138.78,204.88 L142.16,213.34 L133.70,230.26 L123.83,247.18 L126.37,258.46 L136.52,283.84 L147.80,306.40 L144.98,326.14 L131.44,345.88 L136.52,359.98 L142.16,379.44" fill="none" stroke="#217d97" stroke-width="2.60" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<path d="M517.22,187.96 L525.68,238.72 L528.50,275.38 L539.78,303.58 L531.32,328.96 L545.42,371.26 L548.24,413.56" fill="none" stroke="#a56c42" stroke-width="2.60" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 3" opacity="1"/>
+<circle cx="137.93" cy="222.93" r="3.40" fill="#243d42" stroke="#fff" stroke-width="1"/>
+<circle cx="142.16" cy="379.44" r="3.40" fill="#243d42" stroke="#fff" stroke-width="1"/>
+<circle cx="517.22" cy="187.96" r="3.40" fill="#243d42" stroke="#fff" stroke-width="1"/>
+<circle cx="548.24" cy="413.56" r="3.40" fill="#243d42" stroke="#fff" stroke-width="1"/>
+</g>
+<text x="83.0" y="211.0" font-size="15" font-weight="700" text-anchor="start" fill="#236c67" paint-order="stroke" stroke="#f6f3eb" stroke-width="3" stroke-linejoin="round">Bluff toe</text>
+<text x="128.0" y="355.0" font-size="14" font-weight="700" text-anchor="start" fill="#236c67" paint-order="stroke" stroke="#f6f3eb" stroke-width="3" stroke-linejoin="round">Open coast</text>
+<text x="421.0" y="164.0" font-size="15" font-weight="700" text-anchor="start" fill="#a56c42" paint-order="stroke" stroke="#f6f3eb" stroke-width="3" stroke-linejoin="round">West pass</text>
+<text x="433.0" y="440.0" font-size="14" font-weight="700" text-anchor="start" fill="#a56c42" paint-order="stroke" stroke="#f6f3eb" stroke-width="3" stroke-linejoin="round">Landing grade</text>
+<text x="628.0" y="136.0" font-size="19" font-weight="700" text-anchor="start" fill="#243d42">Ground along each candidate</text>
+<text x="628.0" y="158.0" font-size="13" font-weight="400" text-anchor="start" fill="#243d42">Stage 9D terrain samples, downhill from the first station</text>
+<rect x="670" y="175" width="455" height="158" fill="#fcfaf4" stroke="#ccd0c5"/>
+<path d="M670.00,333.00 L1125.00,333.00" fill="none" stroke="#d9ddd3" stroke-width="0.80" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="662.0" y="337.5" font-size="12" font-weight="400" text-anchor="end" fill="#243d42">0</text>
+<path d="M670.00,293.50 L1125.00,293.50" fill="none" stroke="#d9ddd3" stroke-width="0.80" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="662.0" y="298.0" font-size="12" font-weight="400" text-anchor="end" fill="#243d42">15</text>
+<path d="M670.00,254.00 L1125.00,254.00" fill="none" stroke="#d9ddd3" stroke-width="0.80" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="662.0" y="258.5" font-size="12" font-weight="400" text-anchor="end" fill="#243d42">30</text>
+<path d="M670.00,214.50 L1125.00,214.50" fill="none" stroke="#d9ddd3" stroke-width="0.80" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="662.0" y="219.0" font-size="12" font-weight="400" text-anchor="end" fill="#243d42">45</text>
+<path d="M670.00,175.00 L1125.00,175.00" fill="none" stroke="#d9ddd3" stroke-width="0.80" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="662.0" y="179.5" font-size="12" font-weight="400" text-anchor="end" fill="#243d42">60</text>
+<path d="M670.00,333.00 L670.00,337.00" fill="none" stroke="#243d42" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="670.0" y="351.0" font-size="12" font-weight="400" text-anchor="middle" fill="#243d42">0</text>
+<path d="M777.06,333.00 L777.06,337.00" fill="none" stroke="#243d42" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="777.1" y="351.0" font-size="12" font-weight="400" text-anchor="middle" fill="#243d42">200</text>
+<path d="M884.12,333.00 L884.12,337.00" fill="none" stroke="#243d42" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="884.1" y="351.0" font-size="12" font-weight="400" text-anchor="middle" fill="#243d42">400</text>
+<path d="M991.18,333.00 L991.18,337.00" fill="none" stroke="#243d42" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="991.2" y="351.0" font-size="12" font-weight="400" text-anchor="middle" fill="#243d42">600</text>
+<path d="M1098.24,333.00 L1098.24,337.00" fill="none" stroke="#243d42" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="1098.2" y="351.0" font-size="12" font-weight="400" text-anchor="middle" fill="#243d42">800</text>
+<text x="897.5" y="370.0" font-size="13" font-weight="400" text-anchor="middle" fill="#243d42">Distance from first sampled station (m)</text>
+<path d="M670.00,187.23 L681.53,209.90 L698.83,276.35 L734.74,321.00 L771.92,318.89 L793.86,318.01 L845.75,317.44 L893.63,319.19 L931.48,319.02 L976.92,320.11 L1005.36,316.51 L1043.82,311.30" fill="none" stroke="#217d97" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<path d="M670.00,274.20 L767.68,294.29 L837.48,293.19 L895.13,317.57 L945.91,321.65 L1030.55,321.04 L1111.02,321.40" fill="none" stroke="#a56c42" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" opacity="1"/>
+<path d="M670.00,404.00 L699.00,404.00" fill="none" stroke="#217d97" stroke-width="2.70" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="707.0" y="409.0" font-size="14" font-weight="400" text-anchor="start" fill="#243d42">Bluff toe</text>
+<path d="M825.00,404.00 L854.00,404.00" fill="none" stroke="#a56c42" stroke-width="2.70" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" opacity="1"/>
+<text x="862.0" y="409.0" font-size="14" font-weight="400" text-anchor="start" fill="#243d42">West pass</text>
+<text x="630.0" y="447.0" font-size="14" font-weight="400" text-anchor="start" fill="#243d42">The chosen seep begins below the steep bluff.</text>
+<text x="630.0" y="470.0" font-size="14" font-weight="400" text-anchor="start" fill="#243d42">The other alignment follows the access into the landing grade.</text>
+<text x="35.0" y="521.0" font-size="13" font-weight="400" text-anchor="start" fill="#243d42">0</text>
+<path d="M48.00,516.00 L189.00,516.00" fill="none" stroke="#243d42" stroke-width="2.50" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" opacity="1"/>
+<text x="196.0" y="521.0" font-size="13" font-weight="400" text-anchor="start" fill="#243d42">500 m</text>
+</g></svg>

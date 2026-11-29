@@ -1,0 +1,46 @@
+{
+  "convoy": {
+    "frames": 750,
+    "fps": 30,
+    "duration": 25.0,
+    "nativeView": [1280, 720],
+    "fileSize": 3695839,
+    "sourceWindows": [
+      ["junction-pass", 10, 21],
+      ["bay-pass", 54, 61],
+      ["bridge-strike", 122, 129]
+    ],
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "maxPairedDifferenceSeconds": 0.03333
+  },
+  "fuel": {
+    "frames": 180,
+    "fps": 30,
+    "duration": 6.0,
+    "nativeView": [1280, 720],
+    "fileSize": 876040,
+    "sourceWindows": [["fuel-front", 91, 97]],
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "maxPairedDifferenceSeconds": 0
+  },
+  "creek": {
+    "frames": 150,
+    "fps": 30,
+    "duration": 5.0,
+    "nativeView": [1280, 720],
+    "fileSize": 2172712,
+    "sourceWindows": [["creek-flow", 153, 158]],
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "maxPairedDifferenceSeconds": 0
+  },
+  "fuel-verge": {
+    "frames": 180,
+    "fps": 30,
+    "duration": 6.0,
+    "nativeView": [1280, 720],
+    "fileSize": 832349,
+    "sourceWindows": [["fuel-verge", 91, 97]],
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "maxPairedDifferenceSeconds": 0
+  }
+}

@@ -2,6 +2,8 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
+import { withoutWestBluffCreek } from './stage10aTerrainReview'
+
 export const STAGE7C_SOURCE_CHANGES: Readonly<Record<string, string>> = {
   'src/main.tsx': 'mount the lightweight bootstrap shell before deferred scene/simulation imports; retain StrictMode and the existing root',
   'src/scene/world/stage2/terrainGeometry.ts': 'share identical ordered grid/vertex/orientation kernels between synchronous factories and bounded cooperative preparation; preserve all attributes and bounds',
@@ -49,6 +51,24 @@ const stage9cMaterialChanges: Readonly<Record<string, string>> = {
   'src/scene/world/stage4c/ServiceEquipment.tsx': 'finish the existing steel, timber, concrete, reel, hose and pipe batches',
   'src/scene/world/stage4c/weathering.ts': 'retire the two previous weathering shaders after migrating all surface assignments',
   'src/scene/world/stage8a/RoadsideDetail.tsx': 'finish the shelter, drums, tires and remnants without replacing the sign atlas or plant shaders',
+}
+// Height interpolation, ground finishes, and their historical assertions are
+// the only remaining Stage 9D sources superseded by the terrain review.
+// Further edits fall back to the live historical audit and require review.
+const stage10aReviewedSources: Readonly<Record<string, string>> = {
+  'src/scene/world/stage2/terrainModel.ts': '19bf7a5d91474a893b21efd21bfebb4e9fdbcac843e01ca66e6ff30e1bba0e8f',
+  'src/scene/world/landscape/landscapeMaterial.ts': 'eff28974eb4855c2ae124b5fbce34b5b22c217fed22b690bad26ffbb5cfc56b4',
+  'src/scene/world/landscape/roadShoulder.ts': 'ac8e1c89a85567f70c919150eac508756bb445f330ea20c86c3ae5592291e48a',
+  'src/scene/world/landing/landingTerrain.test.ts': 'c2cf2dc2e4e012b0bfe48b159beb810ad45f8b2471ea1064e4cbbec09408225d',
+  'src/scene/world/landscape/landscape.test.ts': '3f4abb22b52d63a0cab4ace103601823ac8fd3952e96666c330849a62e2a3864',
+  'src/scene/world/stage2/terrainModel.test.ts': '962a1bd60af5ab28bdbee9c9df854749aa395ce4db8a6413bceb951c98a0cce0',
+  'src/simulation/landingReferences.test.ts': '943c97b8b939ce38f0c0acd2f4ce4060a4fcee101642328624262ce39f193de4',
+  'src/simulation/stage5aPreservation.test.ts': '3f8624150a0f1f5099316dcf828c67f7f770eb4499798c84e213411cdcfb3fc8',
+  'src/simulation/stage5bPreservation.test.ts': '291832f4c52f2e74dbace4c6de8c3b2cfe3e5d7692388fff0763c92d927daf4d',
+  'src/simulation/stage5cPreservation.test.ts': '2886f955fa38a6ffdcd22ed10cbd9b56f535ef70368ddf4cd547f35a88b512e6',
+  'src/simulation/stage6aPreservation.test.ts': 'a9b211061cdf51c6f738e0a691ce14e49a329034a1a5edbd4536591bdf7fb5b5',
+  'src/simulation/stage6bPreservation.test.ts': '1a4b5403cd591fe4368ad4d2aa9070b7794e3cb39823caa4072c13b3e56f1b3e',
+  'src/simulation/stage7bPreservation.test.ts': '42950f48d20ffc245f69afab0f8323037025af87fe02134a501fe412c5379594',
 }
 const bytes = new Map<string, Buffer>()
 
@@ -118,6 +138,12 @@ export function stage7cHistoricalSource(path: string): Buffer {
   }
   if (viewerReference) return viewerReference
   if (Object.hasOwn(STAGE7C_SOURCE_CHANGES, path)) return sourceAt('9c0208b', path)
-  return readFileSync(path)
+  if (path === 'assets/map/map-spec.yaml' || path === 'assets/map/map-layout.svg') return Buffer.from(withoutWestBluffCreek(path, readFileSync(path, 'utf8')))
+  if (path === 'src/scene/world/stage2/ConvoyCorridor.tsx') return Buffer.from(readFileSync(path, 'utf8').replace('materials.dryWash', 'materials.gravel'))
+  if (path === 'src/scene/world/stage2/IndustrialDistrict.tsx') return Buffer.from(readFileSync(path, 'utf8').replace('materials.linedRunoff', 'materials.gravel'))
+  const live = readFileSync(path)
+  const reviewed = stage10aReviewedSources[path]
+  if (reviewed && createHash('sha256').update(live).digest('hex') === reviewed) return sourceAt('9f62001', path)
+  return live
 }
 export const stage7cAuditedSourceHash = (path: string) => createHash('sha256').update(stage7cHistoricalSource(path)).digest('hex')

@@ -5,11 +5,14 @@ import { BufferGeometry } from 'three'
 import { describe, expect, it, vi } from 'vitest'
 
 import { prepareLandingTerrain } from '../scene/world/landing/landingTerrain'
-import reference from '../simulation/fixtures/stage7cConstructionPreservation.json'
+import originalConstruction from '../simulation/fixtures/stage7cConstructionPreservation.json'
 import presentationReference from '../simulation/fixtures/stage7cPresentationPreservation.json'
 import sourceReference from '../simulation/fixtures/stage7cSourcePreservation.json'
 import { captureConstruction } from '../test/stage7cConstructionFingerprint'
 import { STAGE7C_SOURCE_CHANGES, stage7cAuditedSourceHash } from '../test/stage7cSourceAudit'
+import { reviewedTerrain, withTerrainChanges } from '../test/stage10aTerrainReview'
+
+const reference = withTerrainChanges(originalConstruction, reviewedTerrain.construction)
 
 describe('fixed Stage 7B construction bytes', () => {
   it('keeps all synchronous geometry, support candidate/constants and layout bytes exact', () => {

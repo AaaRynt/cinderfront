@@ -8,9 +8,9 @@ import { createDetailPlantGeometry } from '../stage8a/detailGeometry'
 import { localMotionTime } from '../stage8b/motionClock'
 import { applyLocalWind, WIND_DIRECTION, WIND_PROFILES, windTipWeight } from '../stage8b/wind'
 import { applyFuelBlast, FUEL_BLAST_ATTACK_SECONDS, FUEL_BLAST_SETTLE_SECONDS, fuelBlastAge, fuelBlastEnvelope, fuelResponseAt } from './fuelBlast'
-import { fitFuelPlant, FUEL_PLANTS, fullStrengthTipM } from './fuelPlantLayout'
+import { fitFuelPlant, FUEL_PLANTS, FUEL_VERGE_PLANTS, fullStrengthTipM } from './fuelPlantLayout'
 
-const responseFor = (plant: (typeof FUEL_PLANTS)[number]) => fuelResponseAt(plant.x, plant.z, fullStrengthTipM(plant))
+const responseFor = (plant: (typeof FUEL_VERGE_PLANTS)[number]) => fuelResponseAt(plant.x, plant.z, fullStrengthTipM(plant))
 
 describe('fuel front vegetation', () => {
   it('reaches both pockets in order on the live cascade front', () => {
@@ -63,7 +63,7 @@ describe('fuel front vegetation', () => {
 
   it('keeps the fitted roots and the complete bent geometry inside the gravel strip', () => {
     const point = new Vector3()
-    for (const plant of FUEL_PLANTS) {
+    for (const plant of FUEL_VERGE_PLANTS) {
       const { directionZ, peakM } = responseFor(plant)
       const geometry = createDetailPlantGeometry(plant.kind)
       geometry.computeBoundingBox()

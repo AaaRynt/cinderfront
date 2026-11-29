@@ -3,6 +3,7 @@ import { Matrix4, Quaternion, Vector3, type BufferGeometry } from 'three'
 import type { WindKind } from '../stage8b/wind'
 
 import { fitLandscapeBase } from '../landscape/groundFit'
+import { createDeterministicRandom } from '../stage2/environment/seededLayout'
 import { INDUSTRIAL_FEATURES } from '../stage2/stage2Data'
 import { TERRAIN_SURFACE_SPECS } from '../stage2/terrainPresentationSpecs'
 
@@ -34,6 +35,23 @@ export const FUEL_PLANTS = [
   { id: 'far-scrub-east', kind: 'scrub', x: -189.5, z: 1805, scale: 1.75, yaw: -1.2 },
 ] as const satisfies readonly FuelPlant[]
 
+// The south-facing shelter strip between the berm toes is only 16 m
+// wide. Leave open gaps at the pipe lateral, the access and the original trees.
+function vergePatch(label: string, x: number, span: number, count: number, treeScale?: number): FuelPlant[] {
+  const random = createDeterministicRandom('fuel-shelter:' + label)
+  const plants: FuelPlant[] = []
+  if (treeScale) plants.push({ id: label + '-tree', kind: 'wind', x, z: 1806.6, scale: treeScale, yaw: random() * Math.PI })
+  for (let i = 0; i < count; i++) {
+    const u = (random() - 0.5) * 2,
+      px = x + u * span,
+      z = 1805.7 + 1.36 * Math.sin(u * 3.8) + 2.25 * (random() - 0.5)
+    if (plants.some((p) => Math.hypot(px - p.x, z - p.z) < (p.kind === 'wind' ? 2.8 : 1.34))) continue
+    const kind = random() < 0.73 ? 'grass' : 'scrub'
+    plants.push({ id: label + '-' + i, kind, x: px, z, scale: (kind === 'grass' ? 1.26 : 1.65) + random() * 0.92, yaw: random() * Math.PI * 2 })
+  }
+  return plants
+}
+export const FUEL_VERGE_PLANTS: readonly FuelPlant[] = [...FUEL_PLANTS, ...vergePatch('near-tufts', -520, 15, 16), ...vergePatch('near-lee', -446, 11, 13), ...vergePatch('middle-shelter', -368, 29, 30, 7.2), ...vergePatch('far-lee', -152, 22, 21, 6.6), ...vergePatch('outer-toe', -93, 14, 16)]
 const GRAVEL_OFFSET_M = TERRAIN_SURFACE_SPECS.find(({ points }) => points === INDUSTRIAL_FEATURES.fuelCompound)!.offset
 const UP = new Vector3(0, 1, 0)
 const PEAK_HEIGHT_FRACTION = { grass: 0.79, scrub: 0.63, upright: 0.49, wind: 0.49 }

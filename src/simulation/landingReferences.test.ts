@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { LANDING_SITES, landingGradePolygon } from '../scene/world/landing/landingSiteData'
+import { withoutWestBluffCreek } from '../test/stage10aTerrainReview'
 import old from './fixtures/stage5bReferencePreservation.json'
 import { restoreStage5bNarrative, restoreStage5bScenario } from './fixtures/stage5cReferenceProjection'
 import { LCAC_ROUTE_KNOTS } from './landingCraftPaths'
@@ -12,8 +13,8 @@ import { STAGE5B_EVENTS } from './timeline'
 const read = (path: string) => readFileSync(path, 'utf8')
 const hash = (v: string) => createHash('sha256').update(v).digest('hex')
 const scenario = read('assets/scenario/scenario-spec.yaml'),
-  map = read('assets/map/map-spec.yaml'),
-  svg = read('assets/map/map-layout.svg')
+  map = withoutWestBluffCreek('assets/map/map-spec.yaml', read('assets/map/map-spec.yaml')),
+  svg = withoutWestBluffCreek('assets/map/map-layout.svg', read('assets/map/map-layout.svg'))
 const routeBlock = (side: string) => scenario.match(new RegExp("    - id: 'path_lcac_beach_approach_" + side + "'[\\s\\S]+?(?=\\n    - id:)"))![0]
 
 describe('approved Stage 5B authority changes only', () => {

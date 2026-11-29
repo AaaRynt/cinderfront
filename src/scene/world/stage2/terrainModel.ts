@@ -2,6 +2,7 @@ import { Color, MathUtils } from 'three'
 
 import type { WorldPosition, XZPoint } from '../worldData.ts'
 
+import { createCreekRows, creekBankX, creekSection, CREEK_HEAD_Z, inCreekPatch, sampleCreekRows } from '../stage10a/coastalCreek.ts'
 import { AAA_SITE, COMMUNICATIONS_MAST_SITE, MAINLAND_POLYGON_XZ, RADAR_PAD_POLYGONS, RADAR_SEARCH_SITE, RADAR_SUPPORT_BUILDINGS, RADAR_SUPPORT_POLYGONS, RADAR_TRACKING_SITE, SAM_PAD_POSITIONS } from '../worldData.ts'
 import { BEACH_FEATURES, CORRIDOR_FEATURES, FUEL_BUND_CELLS, HARBOR_FEATURES, INDUSTRIAL_FEATURES, RADAR_TERRAIN_POLYGONS, ROAD_DEFINITIONS, TERRAIN_STAGE2_POLYGONS } from './stage2Data.ts'
 
@@ -132,6 +133,77 @@ function blendHeightControl(current: number, x: number, z: number, centerX: numb
   return MathUtils.lerp(current, target, influence)
 }
 
+// The band boundaries are contours. Distance to the next contour provides
+// the cross-slope grade; the oblique spurs and swales run across these rings.
+const HILL_BANDS = [
+  [RADAR_TERRAIN_POLYGONS.ridge, 80],
+  [RADAR_TERRAIN_POLYGONS.lower, 96],
+  [RADAR_TERRAIN_POLYGONS.middle, 125],
+  [RADAR_TERRAIN_POLYGONS.upper, 175],
+  [RADAR_TERRAIN_POLYGONS.summit, 205],
+] as const
+const RELIEF_ROADS = ROAD_DEFINITIONS.filter((road) => ['road_radar_ring', 'road_ridge_access', 'road_eastern_trunk', 'road_rescue_branch'].includes(road.id))
+const SOUTH_SPUR: readonly XZPoint[] = [
+  [3820, 4280],
+  [3935, 3830],
+  [3760, 3420],
+  [3570, 3050],
+  [3370, 2730],
+  [3300, 2320],
+]
+const EAST_SPUR: readonly XZPoint[] = [
+  [4310, 4090],
+  [4510, 3800],
+  [4610, 3460],
+  [4880, 3150],
+  [5010, 2890],
+]
+const SOUTH_HOLLOW: readonly XZPoint[] = [
+  [4030, 3880],
+  [4080, 3550],
+  [4160, 3190],
+  [4090, 2800],
+  [3860, 2380],
+  [3780, 2050],
+]
+function ungradedRelief(old: number, x: number, z: number, fine: number) {
+  if (x < 1475 || x > 5940 || z < -660 || z > 5000) return old
+  const onHill = pointInPolygon(x, z, RADAR_TERRAIN_POLYGONS.ridge)
+  // Keep whole support cells at their old grade along the swept approaches,
+  // at the yard, and on the storage plateau west of the foothills.
+  const plainWeight = smoothstep(2950, 3440, x) * (1 - smoothstep(4940, 5420, x)) * smoothstep(-660, -180, z) * (1 - smoothstep(2200, 3000, z))
+  const ridgeDistance = distanceToPolygonEdge(x, z, RADAR_TERRAIN_POLYGONS.ridge)
+  const hillFoot = 1 - smoothstep(0, 360, ridgeDistance)
+  if (!onHill && !plainWeight && !hillFoot) return old
+  let roadDistance = Infinity
+  for (const road of RELIEF_ROADS) roadDistance = Math.min(roadDistance, distanceToPolyline(x, z, road.points))
+  const compound = INDUSTRIAL_FEATURES.ammunitionCompound
+  const compoundMargin = pointInPolygon(x, z, compound) ? 0 : distanceToPolygonEdge(x, z, compound)
+  const serviceMargin = Math.hypot(x - 4050, z - 3690)
+  const gradeMask = smoothstep(103, 268, roadDistance) * smoothstep(100, 330, compoundMargin) * smoothstep(112, 225, serviceMargin)
+  if (!gradeMask) return old
+  const spur = Math.exp(-((distanceToPolyline(x, z, SOUTH_SPUR) / 190) ** 2)) + 0.83 * Math.exp(-((distanceToPolyline(x, z, EAST_SPUR) / 230) ** 2))
+  const hollow = Math.exp(-((distanceToPolyline(x, z, SOUTH_HOLLOW) / 230) ** 2))
+  if (onHill) {
+    const index = HILL_BANDS.findLastIndex(([ring]) => pointInPolygon(x, z, ring))
+    const [ring, low] = HILL_BANDS[index]!,
+      outer = distanceToPolygonEdge(x, z, ring)
+    const next = HILL_BANDS[index + 1]
+    const inner = next ? distanceToPolygonEdge(x, z, next[0]) : Math.hypot(x - 3700, z - 4180)
+    const u = outer / Math.max(1, outer + inner)
+    const aspect = hashNoise(x * 0.19, z * 0.19) * 0.13 + spur * 0.44 - hollow * 0.41
+    const t = MathUtils.clamp(u + Math.sin(Math.PI * u) * aspect, 0, 1)
+    const target = MathUtils.clamp(MathUtils.lerp(low, next?.[1] ?? 220, t) + fine * Math.sin(Math.PI * u), low, next?.[1] ?? 220)
+    return MathUtils.lerp(old, target, gradeMask)
+  }
+  const foothill = 1 - smoothstep(0, 850, ridgeDistance)
+  const washMargin = smoothstep(150, 350, distanceToPolyline(x, z, CORRIDOR_FEATURES.dryWash))
+  const swaleX = 4040 + 245 * Math.sin(z * 0.0017 + 0.8)
+  const plain = MathUtils.clamp(43 + 11 * hashNoise(x * 0.15, z * 0.18) + 12 * spur - 13 * Math.exp(-(((x - swaleX) / 310) ** 2)) + fine, 28, 82)
+  const target = MathUtils.lerp(plain, 80, foothill)
+  return MathUtils.lerp(old, MathUtils.lerp(target, 80, hillFoot), Math.max(plainWeight, hillFoot) * gradeMask * washMargin)
+}
+
 /**
  * Deterministic continuous mainland height in authoritative world meters.
  * Broad landforms feather into one another outside their exact XZ boundaries.
@@ -161,6 +233,7 @@ function getAnalyticTerrainHeight(x: number, z: number) {
   const ridgeInterior = polygonInfluence(x, z, RADAR_TERRAIN_POLYGONS.ridge, 260)
   const ridgeFacet = Math.sin(x * 0.0061 - z * 0.0047 + 1.2) * 1.5 + Math.sin(x * 0.012 + z * 0.0081) * 0.75
   height += ridgeInterior * ridgeFacet
+  height = ungradedRelief(height, x, z, microRelief)
 
   height = blendHeightControl(height, x, z, 2450, 3650, 108)
   height = blendHeightControl(height, x, z, 3300, 4480, 184)
@@ -326,16 +399,31 @@ function interpolateTerrainGrid(x: number, z: number, cornerHeight: (cornerX: nu
   return height00 * (1 - zMix) + height11 * xMix + height01 * (zMix - xMix)
 }
 
+let creekRows: ReturnType<typeof createCreekRows> | undefined
+export function terrainCreekRows() {
+  return (creekRows ??= createCreekRows(
+    TERRAIN_GRID_X_VALUES,
+    TERRAIN_GRID_Z_VALUES,
+    (x, z) => interpolateTerrainGrid(x, z, getCachedAnalyticTerrainHeight),
+    (x, z) => interpolateTerrainGrid(x, z, getPresentedGridHeight),
+  ))
+}
+
 /** Map-spec elevation sampled on the exact mesh grid, before presentation remapping. */
 export function getMapTerrainHeight(x: number, z: number) {
+  if (inCreekPatch(x, z)) return sampleCreekRows(terrainCreekRows(), x, z, 'mapHeights')
   return interpolateTerrainGrid(x, z, getCachedAnalyticTerrainHeight)
 }
 
 /** Height of the actual rendered Stage 2 terrain, not a finer hidden sampler. */
 export function getTerrainHeight(x: number, z: number) {
+  if (inCreekPatch(x, z)) return sampleCreekRows(terrainCreekRows(), x, z, 'presentedHeights')
   return interpolateTerrainGrid(x, z, getPresentedGridHeight)
 }
 
+const CREEK_SILT = new Color('#514d3a'),
+  CREEK_BAR = new Color('#a49a7a'),
+  CREEK_MARGIN = new Color('#676b43')
 export function getTerrainColor(x: number, z: number, height: number, target = new Color()) {
   target.copy(TERRAIN_COLORS.drySoil)
   const harbor = polygonInfluence(x, z, TERRAIN_STAGE2_POLYGONS.harborLowland, 320)
@@ -350,6 +438,15 @@ export function getTerrainColor(x: number, z: number, height: number, target = n
   target.lerp(TERRAIN_COLORS.ridge, ridge * 0.72)
   target.lerp(TERRAIN_COLORS.rock, ridge * Math.max(0, hashNoise(x * 0.31, z * 0.31)) * 0.24)
   target.lerp(TERRAIN_COLORS.wash, wash * 0.5)
+  if (inCreekPatch(x, z) && z < CREEK_HEAD_Z + 14) {
+    const section = creekSection(z),
+      side = x < section.x ? -1 : 1
+    const r = (x - section.x) / (creekBankX(section, side) - section.x)
+    const head = 1 - smoothstep(CREEK_HEAD_Z, CREEK_HEAD_Z + 14, z)
+    target.lerp(CREEK_MARGIN, head * (1 - smoothstep(2, 6, r)) * 0.81)
+    target.lerp(CREEK_BAR, head * (1 - smoothstep(1.4, 3.2, r)) * (0.45 + 0.5 * Math.max(0, section.bend * side)))
+    target.lerp(CREEK_SILT, head * (1 - smoothstep(0.9, 1.65, r)) * 0.94)
+  }
   return target
 }
 

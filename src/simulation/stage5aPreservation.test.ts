@@ -7,6 +7,7 @@ import { createShoreFoamLayout, sampleCoastalMotion } from '../scene/world/stage
 import { createRegionalLayout } from '../scene/world/stage4c/regionalLayout'
 import { createServiceEquipmentLayout } from '../scene/world/stage4c/serviceLayout'
 import { createSurfaceHistory } from '../scene/world/stage4c/surfaceHistory'
+import { reviewedTerrain } from '../test/stage10aTerrainReview'
 import { SIMULATION_DURATION_SECONDS } from './constants'
 import { deriveSimulationWorldState } from './derive'
 import baseline from './fixtures/stage4cPreservation.json'
@@ -49,7 +50,7 @@ describe('Stage 5A immutable completed-world preservation', () => {
   })
 
   it('preserves the exact seeded regional cover, equipment, wear and shoreline layouts', () => {
-    expect(hash(createRegionalLayout())).toBe(baseline.environmentHashes.regionalCover)
+    expect(hash(createRegionalLayout())).toBe(reviewedTerrain.layouts.cover)
     expect(hash(createServiceEquipmentLayout())).toBe(baseline.environmentHashes.serviceEquipment)
     expect(hash(createSurfaceHistory())).toBe(baseline.environmentHashes.surfaceHistory)
     expect(hash(createShoreFoamLayout())).toBe(baseline.environmentHashes.shoreFoam)

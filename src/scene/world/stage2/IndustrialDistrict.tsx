@@ -506,7 +506,7 @@ export function IndustrialDistrict({ materials }: { materials: Stage2Materials }
 
       <DistrictLightPoleBatch id="storage-industrial-lights" instances={STORAGE_LIGHTS} responseGroup={STORAGE_FIXTURES} />
 
-      <TerrainRoad material={materials.gravel} name="industrial-drainage-channel" points={INDUSTRIAL_FEATURES.drainage} widthM={14} yOffset={-0.1} />
+      <TerrainRoad material={materials.linedRunoff} name="industrial-drainage-channel" points={INDUSTRIAL_FEATURES.drainage} widthM={14} yOffset={-0.1} />
     </group>
   )
 }

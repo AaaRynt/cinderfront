@@ -1,0 +1,62 @@
+{
+  "reference": "9f62001",
+  "viewport": [1280, 720],
+  "dpr": 1,
+  "poses": [
+    {
+      "id": "gauge",
+      "preset": "beachhead",
+      "t": 154,
+      "absolute": {
+        "eye": [2838, 11.4, -2587],
+        "aim": [2808, 4.0, -2548]
+      }
+    },
+    {
+      "id": "courtyard",
+      "preset": "harbor",
+      "t": 52,
+      "absolute": {
+        "eye": [-3047, 20.0, 4371],
+        "aim": [-3068, 14.1, 4434]
+      }
+    },
+    {
+      "id": "verge",
+      "preset": "fuel-shock",
+      "t": 93.15,
+      "absolute": {
+        "eye": [-557, 41.5, 1764],
+        "aim": [-360, 35.7, 1810]
+      }
+    }
+  ],
+  "shortViewport": [1024, 430],
+  "shortPoses": [],
+  "clips": [
+    {
+      "id": "creek-flow",
+      "presets": ["beachhead"],
+      "start": 153,
+      "end": 158,
+      "manual": true,
+      "absolute": {
+        "eye": [2838, 11.4, -2587],
+        "aim": [2808, 4.0, -2548]
+      }
+    },
+    {
+      "id": "fuel-verge",
+      "presets": ["fuel-shock"],
+      "start": 91,
+      "end": 97,
+      "manual": true,
+      "absolute": {
+        "eye": [-557, 41.5, 1764],
+        "aim": [-360, 35.7, 1810]
+      }
+    }
+  ],
+  "pacing": [],
+  "purpose": "Supplemental inspection from manual orbit on the archived Stage 9D and Stage 10A viewers."
+}

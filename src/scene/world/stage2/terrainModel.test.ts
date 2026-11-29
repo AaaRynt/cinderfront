@@ -2,6 +2,7 @@ import type { BufferGeometry } from 'three'
 
 import { describe, expect, it } from 'vitest'
 
+import { creekSection, inCreekPatch } from '../stage10a/coastalCreek.ts'
 import { AAA_SITE, COMMUNICATIONS_MAST_SITE, MAINLAND_POLYGON_XZ, RADAR_SEARCH_SITE, RADAR_TRACKING_SITE, SAM_PAD_POSITIONS } from '../worldData.ts'
 import { BEACH_FEATURES, CORRIDOR_FEATURES, FUEL_BUND_CELLS, FUEL_DISTRICT_DAMAGE_THRESHOLDS_SECONDS, FUEL_DISTRICT_DAMAGE_TIMES, FUEL_PIPE_DEFINITIONS, FUEL_TANKS, HARBOR_FEATURES, INDUSTRIAL_FEATURES, ROAD_DEFINITIONS, getFuelDistrictDamagePhase } from './stage2Data.ts'
 import { createCoastSkirtGeometry, createContinuousMainlandGeometry, createTerrainRoadGeometry, createTerrainSurfaceGeometry } from './terrainGeometry.ts'
@@ -197,7 +198,14 @@ describe('Stage 2 continuous terrain', () => {
     })
     expect(geometry.index?.count).toBeGreaterThan(MAINLAND_POLYGON_XZ.length * 3)
     expect(geometry.index!.count / 3).toBeLessThan(175_000)
-    expect(geometry.boundingBox?.min.y).toBeGreaterThanOrEqual(2)
+    expect(geometry.boundingBox?.min.y).toBeGreaterThanOrEqual(-0.65)
+    for (let i = 0; i < positions.count; i++) {
+      if (positions.getY(i) >= 2) continue
+      const x = positions.getX(i),
+        z = positions.getZ(i),
+        section = creekSection(z)
+      expect(inCreekPatch(x, z) && Math.abs(x - section.x) < section.width * 10).toBe(true)
+    }
     expect(geometry.boundingBox?.max.y).toBeLessThanOrEqual(221)
 
     const normals = geometry.getAttribute('normal')

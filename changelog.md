@@ -403,3 +403,9 @@ All 39 matched views retain the reference draw and triangle totals, including sh
 Refined Wasp's flared hull, recessed stern, bevels and starboard island. Both F-35Bs share the chined airframe, recessed intakes, fan bay, nozzle and detailed landing gear. Guided view now uses F-35B 01 at T+3 so the first launch can be seen from its existing preset.
 
 The paired 1× opening and 14 fixed poses show both departures. The mounted support, effect and weapon anchor comparisons pass. Submitted draws fell by 17–57, with a 2.42% maximum triangle increase and no added lights. Both TypeScript checks, lint, both fixture pins, 819 tests and whitespace checks passed. [Stage 9D acceptance and evidence](STAGE9D_ACCEPTANCE.md)
+
+## Stage 10A — Terrain, Drainage, and Environment Detail (2026-11-28)
+
+Shaped the Radar Hill spurs and foothills, cut West Bluff Creek into the mainland, and fitted its banks, inspection deck and sea outlet. The convoy now passes a maintained junction, a disused inspection bay and a scoured dry wash. A gate office, mess hall and repair bays share the harbor maintenance apron. Five new verge patches extend the T+92 vegetation response.
+
+Twenty-two matched views and four native 1× clips document the changes. All 288 sampled wheel contacts matched Stage 9D. Median readiness rose from 4.48 to 4.79 s, and warm frame P95 stayed at or below 17.3 ms across terrain, convoy and fuel views. Both fixture pins, 825 tests, both no-emit TypeScript checks, lint and whitespace checks passed. [Stage 10A acceptance and evidence](STAGE10A_ACCEPTANCE.md)

@@ -144,7 +144,8 @@ describe('approved local landing surface and exact exterior', () => {
     for (const face of oldFaces) {
       const vertices = face.map((v) => v.position!)
       const intersects = LANDING_SITES.some(({ bounds: [a, b, c, d] }) => Math.max(...vertices.map((p) => p[0]!)) >= a && Math.min(...vertices.map((p) => p[0]!)) <= b && Math.max(...vertices.map((p) => p[2]!)) >= c && Math.min(...vertices.map((p) => p[2]!)) <= d)
-      if (!intersects) {
+      const outletEdge = vertices.every((p) => (p[0] === 2400 && p[2] === -2910) || (p[0] === 3000 && p[2] === -3000))
+      if (!intersects && !outletEdge) {
         outside++
         expect(actualFaces.has(JSON.stringify(face))).toBe(true)
       }

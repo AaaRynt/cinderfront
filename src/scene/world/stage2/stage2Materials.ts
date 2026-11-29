@@ -4,6 +4,8 @@ import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
 
 import { applyLandscapeSurface } from '../landscape/landscapeMaterial'
 import { applyRoadShoulder } from '../landscape/roadShoulder'
+import { drainageFinish } from '../stage10a/drainageFinishes'
+import { apronWear } from '../stage10a/siteWear'
 import { FUEL_TANKS } from './stage2Data'
 
 export type TankWallId = (typeof FUEL_TANKS)[number]['id'] | 'fuel-firewater-tank'
@@ -23,16 +25,18 @@ export function createStage2Materials() {
   const structure = { metalness: 0.18, roughness: 0.74 } as const
 
   return {
-    terrain: applyLandscapeSurface(new MeshStandardMaterial({ flatShading: false, metalness: 0, roughness: 0.96, side: DoubleSide, vertexColors: true }), 0.24),
+    terrain: applyLandscapeSurface(new MeshStandardMaterial({ flatShading: false, metalness: 0, roughness: 0.96, side: DoubleSide, vertexColors: true }), 0.32, true),
+    dryWash: drainageFinish(true),
+    linedRunoff: drainageFinish(false),
     coastRock: applyLandscapeSurface(new MeshStandardMaterial({ color: '#595244', flatShading: true, ...matte }), 0.2),
     ocean: new MeshStandardMaterial({ color: '#244e5c', metalness: 0.08, roughness: 0.32, side: DoubleSide }),
     harborWater: new MeshStandardMaterial({ color: '#315c63', metalness: 0.04, opacity: 0.9, roughness: 0.42, transparent: true }),
     shallowWater: new MeshStandardMaterial({ color: '#477b7d', metalness: 0.02, opacity: 0.72, roughness: 0.52, transparent: true }),
     intertidalWater: new MeshStandardMaterial({ color: '#6e8176', metalness: 0.01, opacity: 0.55, roughness: 0.68, transparent: true }),
     sand: applyLandscapeSurface(new MeshStandardMaterial({ color: '#917e55', ...matte }), 0.2),
-    asphalt: applyRoadShoulder(applyLandscapeSurface(new MeshStandardMaterial({ color: '#494c45', metalness: 0.02, roughness: 0.92 }), 0.16)),
+    asphalt: applyRoadShoulder(applyLandscapeSurface(new MeshStandardMaterial({ color: '#494c45', metalness: 0.02, roughness: 0.92 }), 0.24), true),
     gravel: applyRoadShoulder(applyLandscapeSurface(new MeshStandardMaterial({ color: '#746e60', ...matte }), 0.2)),
-    hardstand: new SurfaceMaterial('concrete', { color: '#656860', metalness: 0.01, roughness: 0.9 }, { strength: 0.55 }),
+    hardstand: apronWear(new SurfaceMaterial('concrete', { color: '#656860', metalness: 0.01, roughness: 0.9 }, { strength: 0.55 })),
     concrete: new SurfaceMaterial('concrete', { color: '#757970', metalness: 0.01, roughness: 0.86 }, { meters: [20, 16], strength: 0.74 }),
     weatheredConcrete: new SurfaceMaterial('concrete', { color: '#686a61', metalness: 0, roughness: 0.96 }, { waterline: 0.7, meters: [20, 16], strength: 0.8 }),
     steel: new SurfaceMaterial('metal', { color: '#4e5757', ...structure }),

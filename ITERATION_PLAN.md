@@ -22,6 +22,8 @@ The scenario and map specifications should not be casually rewritten during impl
 
 ## Current Sequencing Decision
 
+**Stage 10A, Terrain, Drainage, and Environment Detail, is COMPLETE.** Radar Hill and its foothills have connected relief, West Bluff Creek reaches the coast, and the convoy, harbor apron and fuel verges have distinct ground treatments. The paired viewer recordings cover all three route sites, the crossing and the T+92 response. [Stage 10A acceptance and evidence](STAGE10A_ACCEPTANCE.md)
+
 **Stage 9D, Procedural Wasp and F-35B Geometry, is COMPLETE.** The refined carrier and shared aircraft model appear in the native opening, with F-35B 01 in view from T+3. Both departures pass mounted clearance, timing and rendering checks. [Stage 9D acceptance and evidence](STAGE9D_ACCEPTANCE.md)
 
 **Stage 9C, Vehicle, Building, and Facility Texture Upgrade, is COMPLETE.** Shared procedural finishes cover the mounted vehicle families, buildings and facilities. All 39 matched poses retain the reference draw, triangle and shadow counts. [Stage 9C acceptance and evidence](STAGE9C_ACCEPTANCE.md)
@@ -77,6 +79,7 @@ The intended sequence is:
 13. refine the two shared landing vehicle models in Stage 9B and validate them through the existing guided unloading sequence.
 14. upgrade the textures and materials of the vehicles, buildings, and fixed facilities in Stage 9C and verify them in the existing views.
 15. refine the Wasp and F-35B geometry in Stage 9D and show the first departure in the existing guide.
+16. shape the landforms and drainage and upgrade the environment along the main viewer routes in Stage 10A.
 
 This sequencing does not authorize generalized vehicle AI, pathfinding, emergent combat simulation, or nondeterministic outcomes. Movement and reactions remain authored and derived from absolute simulation time.
 
@@ -689,7 +692,7 @@ Turn the complete functional battlefield into the final visual experience.
 
 ## Execution Rounds
 
-The Stage 6A contract was prepared on 2026-10-17 against completed Stage 5C commit `b49db45`: 421 recorded passing tests across 37 files, 51 events, 24 cameras and a finite T+180 endpoint. Those are inherited baseline results. Stage 6A/6B delivery and verification remain dated below. Current Stage 6C results are in `STAGE6C_ACCEPTANCE.md`; Stage 6C and parent Stage 6 are COMPLETE for the agreed scope. The Stage 6B/6C/7A/7B/7C prompts are preserved in `5f940b5` / `1bc6bdc` / `62edc66` / `9c0208b` / `e817b1c`; the Stage 8A–8D prompts are preserved in `81f5c10` / `f98e1fc` / `e439bdd` / `94df448`, the Stage 9A–9C prompts are preserved in `b7ad822` / `516d6e5` / `600df5f`, and the current `prompt.md` targets Stage 9D.
+The Stage 6A contract was prepared on 2026-10-17 against completed Stage 5C commit `b49db45`: 421 recorded passing tests across 37 files, 51 events, 24 cameras and a finite T+180 endpoint. Those are inherited baseline results. Stage 6A/6B delivery and verification remain dated below. Current Stage 6C results are in `STAGE6C_ACCEPTANCE.md`; Stage 6C and parent Stage 6 are COMPLETE for the agreed scope. The Stage 6B/6C/7A/7B/7C prompts are preserved in `5f940b5` / `1bc6bdc` / `62edc66` / `9c0208b` / `e817b1c`. The Stage 8A–8D prompts are preserved in `81f5c10` / `f98e1fc` / `e439bdd` / `94df448` and the Stage 9A–9D prompts in `b7ad822` / `516d6e5` / `600df5f` / `9f62001`.
 
 ### Stage 6A — Ground Landscape, Vegetation, Rocks, and Sparse Trees
 
@@ -1254,15 +1257,19 @@ The 39 matched poses and four native 1× comparisons cover the offshore, radar, 
 
 The native 1× opening captures both departures. Fourteen matched poses use 17–57 fewer submitted draws with a maximum 2.42% triangle increase. Fifty-seven mounted samples match the reference anchors, world and later cues. Both fixture pins and all 819 tests pass. [Stage 9D acceptance and evidence](STAGE9D_ACCEPTANCE.md)
 
-Distance-aware explosion audio remains a candidate for a later stage.
+# Stage 10A — Terrain, Drainage, and Environment Detail
 
-# Out of Current Core Plan
+**Original scope against Stage 9D (`9f62001`).** The implementation prompt defines the acceptance criteria. The Stage 2 height sampler already supplies small local relief, but broad blends close to the nominal elevations flatten the interiors of several bands. Give the Radar Hill slopes and adjoining ground connected ridges, saddles and valleys. Carry the change into the mounted viewer through terrain materials, gravel, plant cover and scenery that reflect drainage, exposure and land use.
 
-Audio is intentionally excluded from the current visual implementation roadmap.
+Choose one short coastal stream after checking candidate catchments, downhill profiles and clearance at existing crossings and installations. Document its mapped footprint and geometry, bed, banks and outlet. Preserve the existing dry wash and convoy bridge strike. Evaluate the industrial channel separately for stormwater drainage and localized surface staining.
 
-Audio may be added after the visual scenario, runtime, effects, and performance are stable.
+Connect several convoy roadside sites with meaningful shoulder changes, weathered objects and source-specific pollution cues. Build or adapt a coherent base support cluster with everyday facilities. Extend Stage 8C blast deformation to near, middle and far patches around the T+92 fuel cascade. All activity is conveyed by built and natural surroundings, machinery, vehicles and effects under the project's human-visibility constraint.
 
-Do not introduce audio opportunistically during these stages unless the project plan is explicitly revised.
+Accept the stage with matched live views, creek and slope sections, native convoy and fuel playback, and measured resource and performance checks. Verify contact support and existing routes, scripted events, camera behavior and the Stage 7C fixture pins. Record any unresolved stream siting or measured limitation in `STAGE10A_ACCEPTANCE.md`.
+
+**Complete, 2026-11-28.** West Bluff Creek descends 4.20 m over 611.5 m to the mapped shoreline. The three convoy sites, harbor gate office, mess and repair bays appear in the normal viewer. Five additional fuel-verge patches share the Stage 8C response.
+
+Twenty-two matched poses and four native 1× comparisons accompany the catchment, elevation and contact measurements. All 288 mounted wheel samples matched Stage 9D. Warm frame P95 was at most 17.3 ms in the three measured views, and all 825 tests passed. [Stage 10A acceptance and evidence](STAGE10A_ACCEPTANCE.md)
 
 # Stage Execution Rules
 

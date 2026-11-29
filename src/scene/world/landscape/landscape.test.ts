@@ -130,7 +130,8 @@ describe('Stage 6A static landscape', () => {
     for (const spec of LEGACY_ROCK_SPECS) {
       const before = original.rocks.find((r) => r.id === spec.id)!
       const old = createLegacyRockLayout(spec)
-      expect(old.responseInstances).toEqual(before.responseInstances)
+      const expected = spec.id.startsWith('radar-rocks-') ? before.responseInstances.map((r) => ({ ...r, position: [r.position[0], spec.position[1], r.position[2]] })) : before.responseInstances
+      expect(old.responseInstances).toEqual(expected)
       expect(old.matrices.map((m) => m.elements)).toEqual(before.matrices)
       count += old.matrices.length
     }

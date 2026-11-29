@@ -1914,6 +1914,18 @@ infrastructure:
         - { id: gate_radar_access, type: controlled_road_gate, region_id: region_c_radar_hill, connected_road_id: road_ridge_access, point_xz: [2764, 3677], clear_width_m: 12, diagram_visibility: yaml_only }
         - { id: penetration_radar_power, type: hardened_utility_fence_penetration, region_id: region_c_radar_hill, connected_feature_id: powerline_radar_feeder, point_xz: [3228, 3085], clear_width_m: 8, diagram_visibility: yaml_only }
   drainage:
+    - id: drainage_west_bluff_creek
+      name: West Bluff Creek
+      type: spring_fed_low_flow_coastal_stream
+      region_id: region_e_remote_beachhead
+      diagram_visibility: subtle
+      clip_to_landmass_id: terrain_mainland
+      receiving_water_id: terrain_open_water_base
+      # X, Z, water elevation and wetted half-width in metres, from seep to sea.
+      stations_xz_water_halfwidth_m: [[2845, -2424, 4.08, 2.1], [2830, -2450, 3.78, 2.7], [2795, -2510, 3.39, 3.4], [2804, -2550, 3.12, 3.65], [2840, -2640, 2.55, 4.1], [2880, -2720, 2.04, 3.6], [2870, -2790, 1.59, 4.55], [2822, -2860, 1.08, 4.2], [2840, -2910, 0.69, 4.65], [2860, -2979, -0.12, 5.5]]
+      channel_geometry: Cubic bends in plan, straight elevation interpolation between stations. Inside bars and outside banks vary with curvature.
+      bank_footprint: Each bank blends into the bluff toe within 9.5 local half-widths of the thread. The incised bed at the outlet is a local exception to the 2 m mainland minimum.
+      crossing: A narrow inspection deck at Z -2562 spans the banks above the low-flow surface.
     - id: drainage_industrial_south_channel
       type: lined_stormwater_channel
       region_id: region_b_storage_district
