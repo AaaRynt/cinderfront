@@ -64,7 +64,7 @@ describe('Stage 6C spectator interface', () => {
     fireEvent.click(screen.getByText('Operational details'))
     expect(details.open).toBe(false)
   })
-  it('retains all 24 existing cameras and groups the three environment detail views', () => {
+  it('retains the original cameras and groups the five environment detail views', () => {
     renderWithStatus()
     const cameras = within(screen.getByRole('navigation', { name: 'Camera presets' }))
     const environment = cameras.getByRole('group', { name: 'Environment details' })
@@ -110,6 +110,8 @@ describe('Stage 6C spectator interface', () => {
       ['inspection-bay', 'Inspection bay'],
       ['shore-break', 'Shore break'],
       ['fuel-shock', 'Fuel shock (T+92)'],
+      ['service-courtyard', 'Service courtyard'],
+      ['west-bluff-creek', 'West Bluff Creek'],
     ])
     fireEvent.change(cameras.getByRole('combobox'), { target: { value: 'su30' } })
     expect(cameras.getByRole('combobox')).toHaveValue('su30')

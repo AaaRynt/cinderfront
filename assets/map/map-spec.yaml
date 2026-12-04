@@ -1304,6 +1304,21 @@ facilities:
       surface: reinforced_concrete
       diagram_visibility: prominent
       polygon_xz: [[-4300, 4470], [-3000, 4540], [-2870, 4230], [-4170, 4110]]
+    - id: harbor_maintenance_accommodation
+      type: accommodation_and_washroom_block
+      region_id: region_a_harbor_district
+      connected_feature_ids: [harbor_maintenance_apron, harbor_maintenance_utilities]
+      diagram_visibility: subtle
+      polygon_xz: [[-3080.6, 4459.3], [-3055.4, 4459.3], [-3055.4, 4472.9], [-3080.6, 4472.9]]
+      building_center_xz: [-3068, 4467]
+      building_size_m: [24, 10]
+    - id: harbor_maintenance_utilities
+      type: local_water_power_and_waste_service_pad
+      region_id: region_a_harbor_district
+      connected_feature_ids: [harbor_maintenance_apron, harbor_maintenance_accommodation]
+      diagram_visibility: subtle
+      polygon_xz: [[-3054, 4456.5], [-3044, 4456.5], [-3044, 4467.5], [-3054, 4467.5]]
+      drainage: Local apron inlet beside the tank pad.
     - id: harbor_south_service_apron
       type: port_service_hardstand
       region_id: region_a_harbor_district

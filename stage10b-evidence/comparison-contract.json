@@ -1,0 +1,309 @@
+{
+  "reference": "bf72c8dbaaec8d552b7445457165f63eae67f344",
+  "viewport": [1280, 720],
+  "dpr": 1,
+  "poses": [
+    {
+      "id": "harbor",
+      "preset": "harbor",
+      "t": 52
+    },
+    {
+      "id": "apron",
+      "preset": "harbor",
+      "t": 52,
+      "absolute": {
+        "eye": [-2952, 55, 4340],
+        "aim": [-3060, 12, 4422]
+      }
+    },
+    {
+      "id": "courtyard",
+      "preset": "harbor",
+      "t": 52,
+      "absolute": {
+        "eye": [-3050, 27, 4363],
+        "aim": [-3068, 14.8, 4441]
+      }
+    },
+    {
+      "id": "service-low",
+      "preset": "harbor",
+      "t": 52,
+      "absolute": {
+        "eye": [-3092, 17, 4380],
+        "aim": [-3080, 15.9, 4436]
+      }
+    },
+    {
+      "id": "radar",
+      "preset": "radar-hill",
+      "t": 25
+    },
+    {
+      "id": "foothills",
+      "preset": "radar-hill",
+      "t": 25,
+      "absolute": {
+        "eye": [4770, 415, 2080],
+        "aim": [3640, 158, 3740]
+      }
+    },
+    {
+      "id": "junction",
+      "preset": "support-convoy",
+      "t": 14,
+      "absolute": {
+        "eye": [5050, 59, 395],
+        "aim": [5015, 46, 462]
+      }
+    },
+    {
+      "id": "hill-low",
+      "preset": "radar-hill",
+      "t": 25,
+      "absolute": {
+        "eye": [4065, 146, 2070],
+        "aim": [4020, 162, 2450]
+      }
+    },
+    {
+      "id": "bay",
+      "preset": "inspection-bay",
+      "t": 58
+    },
+    {
+      "id": "approach",
+      "preset": "support-convoy",
+      "t": 111
+    },
+    {
+      "id": "bridge",
+      "preset": "corridor",
+      "t": 125.4,
+      "absolute": {
+        "eye": [3235, 82, -411],
+        "aim": [3118, 44, -284]
+      }
+    },
+    {
+      "id": "upper",
+      "preset": "beachhead",
+      "t": 154,
+      "absolute": {
+        "eye": [2900, 26, -2570],
+        "aim": [2819, 6, -2480]
+      }
+    },
+    {
+      "id": "channel",
+      "preset": "industrial",
+      "t": 106,
+      "absolute": {
+        "eye": [835, 72, 1380],
+        "aim": [781, 46, 1487]
+      }
+    },
+    {
+      "id": "gauge",
+      "preset": "beachhead",
+      "t": 154,
+      "absolute": {
+        "eye": [2838, 12.6, -2587],
+        "aim": [2808, 4.0, -2548]
+      }
+    },
+    {
+      "id": "outlet",
+      "preset": "beachhead",
+      "t": 154,
+      "absolute": {
+        "eye": [2890, 11, -3015],
+        "aim": [2840, 2, -2918]
+      }
+    },
+    {
+      "id": "fuel-before",
+      "preset": "fuel-shock",
+      "t": 91.75
+    },
+    {
+      "id": "fuel-near",
+      "preset": "fuel-shock",
+      "t": 92.95
+    },
+    {
+      "id": "fuel-middle",
+      "preset": "fuel-shock",
+      "t": 93.13
+    },
+    {
+      "id": "fuel-far",
+      "preset": "fuel-shock",
+      "t": 93.45
+    },
+    {
+      "id": "fuel-settled",
+      "preset": "fuel-shock",
+      "t": 97
+    },
+    {
+      "id": "verge",
+      "preset": "fuel-shock",
+      "t": 93.15,
+      "absolute": {
+        "eye": [-557, 41.5, 1764],
+        "aim": [-360, 35.7, 1810]
+      }
+    },
+    {
+      "id": "landing",
+      "preset": "lav-east",
+      "t": 166
+    },
+    {
+      "id": "endpoint",
+      "preset": "lcac-east",
+      "t": 180
+    },
+    {
+      "id": "aftermath",
+      "preset": "lcac-east",
+      "t": 7200
+    }
+  ],
+  "clips": [
+    {
+      "id": "junction-pass",
+      "presets": ["corridor"],
+      "start": 10,
+      "end": 21,
+      "manual": true,
+      "absolute": {
+        "eye": [5050, 59, 395],
+        "aim": [5015, 46, 462]
+      }
+    },
+    {
+      "id": "bay-pass",
+      "presets": ["inspection-bay"],
+      "start": 54,
+      "end": 61,
+      "manual": true
+    },
+    {
+      "id": "bridge-strike",
+      "presets": ["corridor"],
+      "start": 122,
+      "end": 129,
+      "manual": true,
+      "absolute": {
+        "eye": [3235, 82, -411],
+        "aim": [3118, 44, -284]
+      }
+    },
+    {
+      "id": "creek-flow",
+      "presets": ["beachhead"],
+      "start": 153,
+      "end": 158,
+      "manual": true,
+      "absolute": {
+        "eye": [2838, 12.6, -2587],
+        "aim": [2808, 4.0, -2548]
+      }
+    },
+    {
+      "id": "fuel-verge",
+      "presets": ["fuel-shock"],
+      "start": 91,
+      "end": 97,
+      "manual": true,
+      "absolute": {
+        "eye": [-557, 41.5, 1764],
+        "aim": [-360, 35.7, 1810]
+      }
+    },
+    {
+      "id": "guide-landing",
+      "presets": ["shore-break", "lav-east"],
+      "start": 160,
+      "end": 169
+    }
+  ],
+  "pacing": [
+    {
+      "id": "pace-courtyard",
+      "manual": true,
+      "presets": ["harbor"],
+      "start": 50,
+      "end": 54,
+      "absolute": {
+        "eye": [-3050, 27, 4363],
+        "aim": [-3068, 14.8, 4441]
+      }
+    },
+    {
+      "id": "pace-radar",
+      "manual": true,
+      "presets": ["radar-hill"],
+      "start": 23,
+      "end": 27
+    },
+    {
+      "id": "pace-approach",
+      "manual": true,
+      "presets": ["support-convoy"],
+      "start": 107,
+      "end": 111
+    },
+    {
+      "id": "pace-gauge",
+      "manual": true,
+      "presets": ["beachhead"],
+      "start": 152,
+      "end": 156,
+      "absolute": {
+        "eye": [2838, 12.6, -2587],
+        "aim": [2808, 4.0, -2548]
+      }
+    },
+    {
+      "id": "pace-fuel-near",
+      "manual": true,
+      "presets": ["fuel-shock"],
+      "start": 90,
+      "end": 94
+    },
+    {
+      "id": "pace-landing",
+      "manual": true,
+      "presets": ["lav-east"],
+      "start": 164,
+      "end": 168
+    }
+  ],
+  "budgets": {
+    "extraDraws": 24,
+    "extraTrianglesPercent": 8,
+    "extraShadowDraws": 8,
+    "extraShadowTriangles": 9500,
+    "extraLights": 0,
+    "extraWarmP95Ms": 2,
+    "readyMedianPercentGrowth": 20,
+    "maxFirstTraversalPercentGrowth": 20,
+    "extraLinkedPrograms": 50,
+    "extraTextureCount": 0,
+    "extraTextureMippedMiB": 2.8,
+    "warmOwnerGrowth": 0
+  },
+  "referenceWarmP95Ms": {
+    "pace-courtyard": 17.7,
+    "pace-radar": 17.7,
+    "pace-approach": 17.6,
+    "pace-gauge": 17.7,
+    "pace-fuel-near": 17.6,
+    "pace-landing": 17.6
+  },
+  "budgetBasis": "Stage 10A measured 16.8–17.3 ms P95 and 4.79 s median readiness. The fresh Stage 10A pace windows below cover six views on the current installed dependency set. The budget allows a small set of shared static submissions and bounded near-field foliage and shadow detail."
+}

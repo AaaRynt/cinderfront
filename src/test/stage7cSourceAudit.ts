@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
-import { withoutWestBluffCreek } from './stage10aTerrainReview'
+import { beforeTerrainAndServiceAdditions } from './stage10aTerrainReview'
+import { STAGE10B_REVIEWED_SOURCES } from './stage10bReviewedSources'
 
 export const STAGE7C_SOURCE_CHANGES: Readonly<Record<string, string>> = {
   'src/main.tsx': 'mount the lightweight bootstrap shell before deferred scene/simulation imports; retain StrictMode and the existing root',
@@ -54,7 +55,8 @@ const stage9cMaterialChanges: Readonly<Record<string, string>> = {
 }
 // Height interpolation, ground finishes, and their historical assertions are
 // the only remaining Stage 9D sources superseded by the terrain review.
-// Further edits fall back to the live historical audit and require review.
+// The digests pin the Stage 10A sources committed in bf72c8d. Further edits
+// fall back to the live historical audit unless independently reviewed.
 const stage10aReviewedSources: Readonly<Record<string, string>> = {
   'src/scene/world/stage2/terrainModel.ts': '19bf7a5d91474a893b21efd21bfebb4e9fdbcac843e01ca66e6ff30e1bba0e8f',
   'src/scene/world/landscape/landscapeMaterial.ts': 'eff28974eb4855c2ae124b5fbce34b5b22c217fed22b690bad26ffbb5cfc56b4',
@@ -62,13 +64,13 @@ const stage10aReviewedSources: Readonly<Record<string, string>> = {
   'src/scene/world/landing/landingTerrain.test.ts': 'c2cf2dc2e4e012b0bfe48b159beb810ad45f8b2471ea1064e4cbbec09408225d',
   'src/scene/world/landscape/landscape.test.ts': '3f4abb22b52d63a0cab4ace103601823ac8fd3952e96666c330849a62e2a3864',
   'src/scene/world/stage2/terrainModel.test.ts': '962a1bd60af5ab28bdbee9c9df854749aa395ce4db8a6413bceb951c98a0cce0',
-  'src/simulation/landingReferences.test.ts': '943c97b8b939ce38f0c0acd2f4ce4060a4fcee101642328624262ce39f193de4',
-  'src/simulation/stage5aPreservation.test.ts': '3f8624150a0f1f5099316dcf828c67f7f770eb4499798c84e213411cdcfb3fc8',
+  'src/simulation/landingReferences.test.ts': '726bbd29254b6acf21e387375a226c8c71105ca3e0df5173f7dcb4b576defb7f',
+  'src/simulation/stage5aPreservation.test.ts': '71883ce4a1281f71ffa6151a5a419807a4a6507a2660bd3fa2681f2d7c8b88fd',
   'src/simulation/stage5bPreservation.test.ts': '291832f4c52f2e74dbace4c6de8c3b2cfe3e5d7692388fff0763c92d927daf4d',
-  'src/simulation/stage5cPreservation.test.ts': '2886f955fa38a6ffdcd22ed10cbd9b56f535ef70368ddf4cd547f35a88b512e6',
-  'src/simulation/stage6aPreservation.test.ts': 'a9b211061cdf51c6f738e0a691ce14e49a329034a1a5edbd4536591bdf7fb5b5',
-  'src/simulation/stage6bPreservation.test.ts': '1a4b5403cd591fe4368ad4d2aa9070b7794e3cb39823caa4072c13b3e56f1b3e',
-  'src/simulation/stage7bPreservation.test.ts': '42950f48d20ffc245f69afab0f8323037025af87fe02134a501fe412c5379594',
+  'src/simulation/stage5cPreservation.test.ts': '04c5674d15ac0bd17b57717ae81b5af1474a3b1b88cb2625948ce810c7578699',
+  'src/simulation/stage6aPreservation.test.ts': '45ad3743810710b27e1ec0ba2126cc5cabfd915861df79a53db8feff1f47367a',
+  'src/simulation/stage6bPreservation.test.ts': '05d88a98ea576a589bed2895768154b3ce44c5afa69a76cb63e71759de11e19d',
+  'src/simulation/stage7bPreservation.test.ts': 'e1d0edf2583aa8baae3c95079af3524fa8af569c994f67269c7da4ef918e4f1f',
 }
 const bytes = new Map<string, Buffer>()
 
@@ -79,6 +81,13 @@ function sourceAt(revision: string, path: string): Buffer {
     source = execFileSync('git', ['show', key], { maxBuffer: 32 * 1024 * 1024 })
     bytes.set(key, source)
   }
+  return source
+}
+
+function beforeStage10bSource(path: string): Buffer {
+  const source = readFileSync(path)
+  const approved = STAGE10B_REVIEWED_SOURCES[path]
+  if (approved && createHash('sha256').update(source).digest('hex') === approved) return sourceAt('bf72c8d', path)
   return source
 }
 
@@ -116,7 +125,8 @@ export function stage7cHistoricalSource(path: string): Buffer {
   }
   if (path === 'src/App.test.tsx') {
     return Buffer.from(
-      readFileSync(path, 'utf8')
+      beforeStage10bSource(path)
+        .toString('utf8')
         .replace("screen.getByText('Cinderfront')", "screen.getByText('Cinderfront / Stage 6C')")
         .replace('retains all 24 existing cameras and groups the three environment detail views', 'retains all 22 existing cameras and adds two LAV group presets')
         .replace("    const environment = cameras.getByRole('group', { name: 'Environment details' })\n", '')
@@ -138,10 +148,10 @@ export function stage7cHistoricalSource(path: string): Buffer {
   }
   if (viewerReference) return viewerReference
   if (Object.hasOwn(STAGE7C_SOURCE_CHANGES, path)) return sourceAt('9c0208b', path)
-  if (path === 'assets/map/map-spec.yaml' || path === 'assets/map/map-layout.svg') return Buffer.from(withoutWestBluffCreek(path, readFileSync(path, 'utf8')))
+  if (path === 'assets/map/map-spec.yaml' || path === 'assets/map/map-layout.svg') return Buffer.from(beforeTerrainAndServiceAdditions(path, readFileSync(path, 'utf8')))
   if (path === 'src/scene/world/stage2/ConvoyCorridor.tsx') return Buffer.from(readFileSync(path, 'utf8').replace('materials.dryWash', 'materials.gravel'))
   if (path === 'src/scene/world/stage2/IndustrialDistrict.tsx') return Buffer.from(readFileSync(path, 'utf8').replace('materials.linedRunoff', 'materials.gravel'))
-  const live = readFileSync(path)
+  const live = beforeStage10bSource(path)
   const reviewed = stage10aReviewedSources[path]
   if (reviewed && createHash('sha256').update(live).digest('hex') === reviewed) return sourceAt('9f62001', path)
   return live

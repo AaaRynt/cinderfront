@@ -22,6 +22,8 @@ The scenario and map specifications should not be casually rewritten during impl
 
 ## Current Sequencing Decision
 
+**Stage 10B, Procedural Materials, Vegetation, and Base Detail, is COMPLETE.** Shared finishes distinguish the convoy roads, Radar Hill and creek banks. The harbor courtyard adds quarters, a washroom and utilities. Service courtyard and West Bluff Creek are available in Environment details. [Stage 10B acceptance and evidence](STAGE10B_ACCEPTANCE.md)
+
 **Stage 10A, Terrain, Drainage, and Environment Detail, is COMPLETE.** Radar Hill and its foothills have connected relief, West Bluff Creek reaches the coast, and the convoy, harbor apron and fuel verges have distinct ground treatments. The paired viewer recordings cover all three route sites, the crossing and the T+92 response. [Stage 10A acceptance and evidence](STAGE10A_ACCEPTANCE.md)
 
 **Stage 9D, Procedural Wasp and F-35B Geometry, is COMPLETE.** The refined carrier and shared aircraft model appear in the native opening, with F-35B 01 in view from T+3. Both departures pass mounted clearance, timing and rendering checks. [Stage 9D acceptance and evidence](STAGE9D_ACCEPTANCE.md)
@@ -80,6 +82,7 @@ The intended sequence is:
 14. upgrade the textures and materials of the vehicles, buildings, and fixed facilities in Stage 9C and verify them in the existing views.
 15. refine the Wasp and F-35B geometry in Stage 9D and show the first departure in the existing guide.
 16. shape the landforms and drainage and upgrade the environment along the main viewer routes in Stage 10A.
+17. refine the procedural materials, vegetation, service facilities and roadside detail in Stage 10B, with accessible environment views and matched live acceptance.
 
 This sequencing does not authorize generalized vehicle AI, pathfinding, emergent combat simulation, or nondeterministic outcomes. Movement and reactions remain authored and derived from absolute simulation time.
 
@@ -1259,7 +1262,7 @@ The native 1× opening captures both departures. Fourteen matched poses use 17�
 
 # Stage 10A — Terrain, Drainage, and Environment Detail
 
-**Original scope against Stage 9D (`9f62001`).** The implementation prompt defines the acceptance criteria. The Stage 2 height sampler already supplies small local relief, but broad blends close to the nominal elevations flatten the interiors of several bands. Give the Radar Hill slopes and adjoining ground connected ridges, saddles and valleys. Carry the change into the mounted viewer through terrain materials, gravel, plant cover and scenery that reflect drainage, exposure and land use.
+**Original scope against Stage 9D (`9f62001`).** The implementation prompt is preserved in `bf72c8d`. The Stage 2 height sampler already supplies small local relief, but broad blends close to the nominal elevations flatten the interiors of several bands. Give the Radar Hill slopes and adjoining ground connected ridges, saddles and valleys. Carry the change into the mounted viewer through terrain materials, gravel, plant cover and scenery that reflect drainage, exposure and land use.
 
 Choose one short coastal stream after checking candidate catchments, downhill profiles and clearance at existing crossings and installations. Document its mapped footprint and geometry, bed, banks and outlet. Preserve the existing dry wash and convoy bridge strike. Evaluate the industrial channel separately for stormwater drainage and localized surface staining.
 
@@ -1270,6 +1273,22 @@ Accept the stage with matched live views, creek and slope sections, native convo
 **Complete, 2026-11-28.** West Bluff Creek descends 4.20 m over 611.5 m to the mapped shoreline. The three convoy sites, harbor gate office, mess and repair bays appear in the normal viewer. Five additional fuel-verge patches share the Stage 8C response.
 
 Twenty-two matched poses and four native 1× comparisons accompany the catchment, elevation and contact measurements. All 288 mounted wheel samples matched Stage 9D. Warm frame P95 was at most 17.3 ms in the three measured views, and all 825 tests passed. [Stage 10A acceptance and evidence](STAGE10A_ACCEPTANCE.md)
+
+# Stage 10B — Procedural Materials, Vegetation, and Base Detail
+
+**Original scope, 2026-11-29, against `bf72c8d`.** The reference commit subject is `Stage 10E`; the accepted environment delivery in its documentation is Stage 10A. The next prompt follows the documented stage sequence. The current English `prompt.md` defines implementation and acceptance. The recorded Stage 10A results remain inherited measurements.
+
+Extend the shared text-editable surface recipes across the mounted harbor, corridor, Radar Hill and creek scenes. Distinguish asphalt, gravel, concrete, soil, outcrop, wet deposits and structural materials through scale, relief and roughness. Give wear a physical source and resolve obvious repetition, projection seams and fine-detail shimmer in the normal views.
+
+Refine shared dryland and creek tree forms, grasses, scrub and reeds, and connect habitat cover with appropriate open areas and grounded detail. Carry ambient wind into the refined cover and retain the established T+92 fuel shock arrival and recovery. Review visible and shadow motion, root fit and full bounds wherever shared geometry changes.
+
+Develop the gate office, mess and repair bays as a connected service courtyard. Fit a compact accommodation and washroom block and utility area into suitable service space, with any local map additions recorded. Refine roadside drum, tire, sign and service-equipment geometry and source-specific pollution at the existing convoy sites. All activity follows the project's human-visibility constraint.
+
+Add Service courtyard and West Bluff Creek through the existing Environment details selector. Preserve the original 27 preset identities and framing, 11 guide cues and four Highlights. The two intended additions bring the preset total to 29. Accept the stage with matched stills and native 1× playback, shared surface and vegetation coverage, contact and preservation checks, and measured readiness, rendering and stable resources. Record verified results and limitations in `STAGE10B_ACCEPTANCE.md`, curated evidence in `stage10b-evidence/`, and optional raw work in `stage10b-review.local/`.
+
+**Complete, 2026-12-04.** The normal viewer includes refined surface finishes, wind-driven habitat cover, grounded service facilities and two new environment cameras. Both mapped additions fit within the maintenance apron. The convoy, creek, fuel and guided unloading comparisons run at native 1×.
+
+All 288 convoy and 512 LAV wheel samples match the reference. Median readiness measured 4.75 s and warm frame P95 stayed at or below 17.7 ms across six views. 831 tests passed with the reference manifests. Native graphics recovery passed. [Stage 10B acceptance and evidence](STAGE10B_ACCEPTANCE.md)
 
 # Stage Execution Rules
 

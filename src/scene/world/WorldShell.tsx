@@ -5,7 +5,6 @@ import { useEffect, useMemo } from 'react'
 import { retainSurfaceTextures } from '@/scene/materials/surfaceTextures'
 
 import { createLegacyRockResources, LegacyRockResourcesContext } from './landscape/legacyRockResources'
-import { SparseTrees } from './landscape/SparseTrees'
 import { BeachheadEnvironment } from './stage2/BeachheadEnvironment.tsx'
 import { ConvoyCorridor } from './stage2/ConvoyCorridor.tsx'
 import { HarborDistrict } from './stage2/HarborDistrict.tsx'
@@ -18,7 +17,6 @@ import { RegionalCover } from './stage4c/RegionalCover.tsx'
 import { ServiceEquipment } from './stage4c/ServiceEquipment.tsx'
 import { SurfaceHistory } from './stage4c/SurfaceHistory.tsx'
 import { LocalEnvironmentMotion } from './stage8b/LocalEnvironmentMotion'
-import { ServiceEnvironment } from './stage10a/ServiceEnvironment'
 
 export type WorldShellProps = Pick<ThreeElements['group'], 'visible'>
 
@@ -47,11 +45,9 @@ export function WorldShell({ visible = true }: WorldShellProps) {
         <ConvoyCorridor materials={materials} />
         <BeachheadEnvironment materials={materials} />
         <RegionalCover />
-        <SparseTrees />
         <ServiceEquipment />
         <SurfaceHistory />
-        <LocalEnvironmentMotion />
-        <ServiceEnvironment materials={materials} />
+        <LocalEnvironmentMotion materials={materials} />
       </group>
     </LegacyRockResourcesContext.Provider>
   )

@@ -28,6 +28,10 @@ export const SURFACE_RECIPES = {
   fabric: { meters: [3.2, 2.8], panels: [2, 1], ribs: 0, streaks: 0.16, wear: 0, relief: 0.33, contrast: 0.34 },
   wood: { meters: [2.2, 1.9], panels: [5, 1], ribs: 0, streaks: 0.3, wear: 0, relief: 0.36, contrast: 0.52 },
   glass: { meters: [2.6, 2], panels: [0, 0], ribs: 0, streaks: 0.08, wear: 0, relief: 0.025, contrast: 0.27 },
+  asphalt: { meters: [1.35, 1.35], panels: [0, 0], ribs: 0, streaks: 0, wear: 0, relief: 0.32, contrast: 0.55 },
+  ballast: { meters: [1.8, 1.8], panels: [0, 0], ribs: 0, streaks: 0, wear: 0, relief: 0.72, contrast: 0.79 },
+  soil: { meters: [3.2, 3.2], panels: [0, 0], ribs: 0, streaks: 0, wear: 0, relief: 0.29, contrast: 0.66 },
+  slab: { meters: [2.6, 2.6], panels: [0, 0], ribs: 0, streaks: 0.08, wear: 0, relief: 0.43, contrast: 0.52 },
 } as const satisfies Record<string, SurfaceRecipe>
 
 export type SurfaceFamily = keyof typeof SURFACE_RECIPES
@@ -79,7 +83,10 @@ function bakeSurface(layer: number, family: SurfaceFamily, albedo: Uint8Array, p
   const height = new Float32Array(SIZE * SIZE)
   const seed = 537 + layer * 97
   const fineJoints = family === 'airframe' || family === 'concrete'
-  const porous = family === 'concrete' || family === 'wreck'
+  const porous = family === 'concrete' || family === 'wreck' || family === 'slab'
+  const sortedAggregate = family === 'asphalt' || family === 'ballast'
+  const granular = sortedAggregate || family === 'soil' || family === 'slab'
+  const exposedSheet = family === 'roof' || family === 'cladding'
   for (let y = 0; y < SIZE; y++) {
     for (let x = 0; x < SIZE; x++) {
       const u = (x + 0.5) / SIZE
@@ -91,16 +98,23 @@ function bakeSurface(layer: number, family: SurfaceFamily, albedo: Uint8Array, p
       const stagger = ((Math.floor(v * recipe.panels[1]) % 2) * 0.5) / Math.max(recipe.panels[0], 1)
       const joint = Math.max(groove(u + stagger, recipe.panels[0], fineJoints ? 0.036 : 0.065), groove(v, recipe.panels[1], fineJoints ? 0.031 : 0.047))
       const rib = groove(family === 'rubber' ? u + Math.abs(v - 0.5) * 0.23 : u, recipe.ribs, 0.31)
-      const stain = recipe.streaks * envelope(0.4, 0.87, wash) * (0.52 + 0.48 * coarse)
-      const chip = recipe.wear * envelope(0.72, 0.95, flecks + joint * 0.24 + coarse * 0.1)
+      const fastener = exposedSheet ? groove(u, 8, 0.13) * groove(v, 6, 0.08) : 0
+      const runoff = exposedSheet ? envelope(0.62, 0.94, wash + joint * 0.11) * (0.14 + 0.86 * groove(u, 8, 0.21)) : 0
+      const stain = recipe.streaks * (envelope(0.4, 0.87, wash) * (0.52 + 0.48 * coarse) + 0.32 * runoff)
+      const chip = recipe.wear * envelope(0.72, 0.95, flecks + joint * 0.24 + coarse * 0.1 + 0.65 * fastener)
+      const aggregate = sortedAggregate ? envelope(0.56, 0.81, flecks * 0.86 + grain * 0.42 + 0.09) : 0
+      const grains = aggregate * (family === 'ballast' ? 0.24 : 0.13)
       const pit = porous ? envelope(0.68, 0.89, flecks) * 0.16 : 0
-      const shade = 0.895 + recipe.contrast * (coarse - 0.5) * 0.5 + (flecks - 0.5) * 0.065 + grain * 0.055 - (fineJoints ? 0.072 : 0.12) * joint - rib * 0.088 - stain * 0.23 - pit * 0.35
+      // Wide variation belongs to the world-space finish. Tiled ground
+      // carries only aggregate and fine relief.
+      const broadTint = granular ? 0 : recipe.contrast * (coarse - 0.5) * 0.5
+      const shade = 0.895 + broadTint + (flecks - 0.5) * 0.065 + grain * 0.055 - (fineJoints ? 0.072 : 0.12) * joint - rib * 0.088 - stain * 0.23 - pit * 0.35 + grains
       const i = y * SIZE + x
       const offset = layer * STRIDE + i * 4
       // Albedo RGB is sRGB. Its alpha contains grime; the other tile is linear data.
       albedo.set([byte(shade + stain * 0.1), byte(shade), byte(shade - stain * 0.14), byte(stain + pit)], offset)
-      height[i] = (0.13 * grain + 0.06 * coarse + 0.2 * flecks - 0.72 * joint - 0.82 * rib - 0.6 * chip - pit) * recipe.relief
-      properties[offset + 2] = byte(0.48 + (coarse - 0.5) * 0.3 + stain * 0.62 + pit * 0.3 - 0.38 * chip)
+      height[i] = (0.13 * grain + 0.06 * coarse + 0.2 * flecks - 0.72 * joint - 0.82 * rib - 0.6 * chip - pit + aggregate * 0.51) * recipe.relief
+      properties[offset + 2] = byte(0.48 + (granular ? flecks - 0.5 : coarse - 0.5) * 0.3 + stain * 0.62 + pit * 0.3 - 0.38 * chip + aggregate * 0.11)
       properties[offset + 3] = byte(chip)
     }
   }

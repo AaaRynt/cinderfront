@@ -107,18 +107,27 @@ describe('fuel front vegetation', () => {
     const ambient = applyLocalWind(new MeshStandardMaterial(), 'upright', wind)
     type Compile = MeshStandardMaterial['onBeforeCompile']
     function sample(material: MeshStandardMaterial | MeshDepthMaterial) {
-      const shader = { uniforms: {}, vertexShader: '#include <common>\n#include <begin_vertex>', fragmentShader: '' } as Parameters<Compile>[0]
+      const shader = { uniforms: {}, vertexShader: '#include <common>\n#include <beginnormal_vertex>\n#include <begin_vertex>', fragmentShader: '' } as Parameters<Compile>[0]
       material.onBeforeCompile(shader, {} as Parameters<Compile>[1])
       material.dispose()
       return shader
     }
     const shader = sample(visible)
-    expect(sample(depth)).toEqual(shader)
+    const depthShader = sample(depth)
+    expect(depthShader.uniforms).toEqual(shader.uniforms)
+    for (const sample of [shader, depthShader]) {
+      expect(sample.vertexShader).toContain('fuelResponse.xy * (fuelResponse.w * fuelBlastEnvelope(uFuelBlastAge - fuelResponse.z))')
+      expect(sample.vertexShader).toContain('transformed += windInverse * vec3(drift.x,0.,drift.y) * weight * weight;')
+    }
     expect(shader.uniforms.uLocalMotionTime).toBe(wind)
     expect(shader.uniforms.uFuelBlastAge).toBe(blast)
     expect(shader.vertexShader).toContain('fuelBlastEnvelope(uFuelBlastAge - fuelResponse.z))')
     expect(shader.vertexShader).toContain('* weight * weight')
     expect(sample(ambient).uniforms.uFuelBlastAge).toBeUndefined()
-    expect(ambient.customProgramCacheKey()).toBe('8b-local-wind-v1')
+    expect(ambient.customProgramCacheKey()).toMatch(/\/rooted-wind$/)
+    const grass = applyFuelBlast(new MeshStandardMaterial(), 'grass', wind, blast)
+    expect(grass.customProgramCacheKey()).toBe(visible.customProgramCacheKey())
+    expect(sample(grass).uniforms.uFuelAttack!.value).toBe(0.105)
+    expect(shader.uniforms.uFuelAttack!.value).toBe(FUEL_BLAST_ATTACK_SECONDS)
   })
 })

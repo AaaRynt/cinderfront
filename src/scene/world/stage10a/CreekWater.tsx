@@ -52,16 +52,18 @@ export function CreekWater() {
         float along=vChannel.y, edge=smoothstep(.36,1.,abs(vChannel.x));
         float resolved=1.-smoothstep(.16,1.6,fwidth(along));
         float ripple=sin(along*2.7 + 3.*vChannel.x + sin(along*.36) - uCreekTime*1.57079633);
-        float glint=smoothstep(.55,1.,ripple)*(.5+.5*sin(along*.23+vChannel.x*6.));
-        diffuseColor.rgb*=1.+resolved*(glint*.15-.035);
+        float tidal = smoothstep(445.,609.,along);
+        float wind = sin(along*.31 + vChannel.x*4. + uCreekTime*.785398);
+        float glint=smoothstep(.48,1.,ripple)*(.55+.44*sin(along*.23+vChannel.x*6.))*mix(1.,.53,tidal);
+        diffuseColor.rgb*=1.+resolved*(glint*.18-.036+.025*wind);
         float channelGrain=.5+.5*sin(along*5.1+7.*sin(vChannel.x*19.+along*.8));
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.132,.135,.087)*(.82+.30*channelGrain*resolved),edge*.83);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.022,.061,.080),smoothstep(505.,598.,along)*.72);`,
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.022,.061,.080),tidal*.77);`,
         )
         .replace(
           '#include <normal_fragment_maps>',
           `#include <normal_fragment_maps>
-        normal=normalize(normal+mat3(viewMatrix)*vec3(.023*ripple,0.,.029*cos(along*2.7-uCreekTime*1.57079633))*resolved);`,
+        normal=normalize(normal+mat3(viewMatrix)*vec3(.023*ripple+.007*wind,0.,.030*cos(along*2.7-uCreekTime*1.57079633))*resolved);`,
         )
     }
     material.customProgramCacheKey = () => 'west-bluff-creek'

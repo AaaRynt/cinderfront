@@ -4,6 +4,8 @@ import { BoxGeometry, CylinderGeometry, MeshStandardMaterial } from 'three'
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
 import { AAA_SITE, RADAR_SEARCH_SITE, RADAR_TRACKING_SITE } from '@/scene/world'
 
+import { pavingFinish } from '../world/stage10a/siteWear'
+
 interface PrimarySearchRadarProps {
   destroyed: boolean
   rotation: number
@@ -25,7 +27,7 @@ const UNIT_CYLINDER = new CylinderGeometry(1, 1, 1, 12)
 const TRACKING_DISH_RIBS = [-0.8, -0.4, 0, 0.4, 0.8] as const
 
 const MATERIALS = {
-  concrete: new SurfaceMaterial('concrete', { color: '#66665d', roughness: 0.95, metalness: 0.02 }),
+  concrete: pavingFinish(new SurfaceMaterial('slab', { color: '#76766b', roughness: 0.95, metalness: 0.02 }, { mapping: 'ground', strength: 0.66 })),
   equipment: new SurfaceMaterial('paint', { color: '#586257', roughness: 0.74, metalness: 0.34 }),
   equipmentDark: new SurfaceMaterial('paint', { color: '#26312d', roughness: 0.82, metalness: 0.25 }),
   radarFace: new SurfaceMaterial('paint', { color: '#76867d', roughness: 0.58, metalness: 0.48 }, { meters: [7.8, 5.4], strength: 0.79 }),

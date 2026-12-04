@@ -1,4 +1,6 @@
-import { MathUtils, Vector3, type InstancedMesh, type MeshDepthMaterial, type MeshStandardMaterial } from 'three'
+import { MathUtils, MeshDepthMaterial, Vector3, type InstancedMesh, type MeshStandardMaterial } from 'three'
+
+import { addShaderCode, extendMaterialShader } from '@/scene/materials/shaderExtensions'
 
 import { FLUTTER_PERIOD_SECONDS, GUST_PERIOD_SECONDS, localMotionTime, type MotionClock } from './motionClock'
 
@@ -18,17 +20,27 @@ export function isWindKind(kind: string): kind is WindKind {
   return Object.hasOwn(WIND_PROFILES, kind)
 }
 
-export function windTipWeight(kind: WindKind, localY: number) {
-  const { anchor, tip } = WIND_PROFILES[kind]
+const PLANT_WIND = {
+  ...WIND_PROFILES,
+  reed: { anchor: 0.1, tip: 1.22, bend: 0.53 },
+  riparian: { anchor: 0.28, tip: 1.23, bend: 0.84 },
+  sheltered: { anchor: 0.29, tip: 1.11, bend: 0.54 },
+  dryland: { anchor: 0.26, tip: 1.08, bend: 0.28 },
+} as const
+
+export type PlantWindKind = keyof typeof PLANT_WIND
+
+export function windTipWeight(kind: PlantWindKind, localY: number) {
+  const { anchor, tip } = PLANT_WIND[kind]
   return MathUtils.clamp((localY - anchor) / (tip - anchor), 0, 1) ** 2
 }
 
-export function windBendAt(kind: WindKind, runtime: number, x: number, z: number, localY: number) {
+export function windBendAt(kind: PlantWindKind, runtime: number, x: number, z: number, localY: number) {
   const time = localMotionTime(runtime)
   const station = x * WIND_DIRECTION[0] + z * WIND_DIRECTION[1]
   const pulse = 0.5 + 0.5 * Math.sin((TAU * time) / GUST_PERIOD_SECONDS - GUST_SPATIAL_RATE * station)
   const flutter = 0.9 + 0.1 * Math.sin((TAU * time) / FLUTTER_PERIOD_SECONDS + station * 0.93 + localY * 4.2)
-  return WIND_PROFILES[kind].bend * windTipWeight(kind, localY) * (0.16 + 0.84 * pulse ** 2) * flutter
+  return PLANT_WIND[kind].bend * windTipWeight(kind, localY) * (0.16 + 0.84 * pulse ** 2) * flutter
 }
 
 export const WIND_GLSL = `
@@ -44,18 +56,21 @@ export const WIND_GLSL = `
   }
 `
 
-// A world-horizontal offset after Stage 8A's yaw, scale and ground shear.
-// Both visible and depth passes apply the same offset to the same vertices.
+// A world-horizontal offset after yaw, scale and ground shear. The visible
+// pass also applies the inverse-transpose of this bend to the object normal.
 const BEND_GLSL = `
   mat4 windWorld = modelMatrix;
   #ifdef USE_INSTANCING
-    windWorld = modelMatrix * instanceMatrix;
+    windWorld *= instanceMatrix;
   #endif
   vec2 windOrigin = windWorld[3].xz;
   float windStation = dot(windOrigin, localWindDirection);
-  float weight = clamp((position.y - uWindProfile.x) / (uWindProfile.y - uWindProfile.x), 0.0, 1.0);
-  float flutter = 0.9 + 0.1 * sin(localWindTau * uLocalMotionTime / ${FLUTTER_PERIOD_SECONDS.toFixed(1)} + windStation * 0.93 + position.y * 4.2);
-  vec2 drift = localWindDirection * (uWindProfile.z * weight * weight * localWindGust(windOrigin) * flutter);
+  float invSpan = 1.0 / (uWindProfile.y - uWindProfile.x);
+  float rawWeight = (position.y - uWindProfile.x) * invSpan;
+  float weight = clamp(rawWeight, 0.0, 1.0);
+  float flutterPhase = localWindTau * uLocalMotionTime / ${FLUTTER_PERIOD_SECONDS.toFixed(1)} + windStation * 0.93 + position.y * 4.2;
+  vec2 windForce = localWindDirection * (uWindProfile.z * localWindGust(windOrigin));
+  vec2 drift = windForce * (0.9 + 0.1 * sin(flutterPhase));
 `
 
 interface WindDisplacement {
@@ -65,25 +80,54 @@ interface WindDisplacement {
   readonly worldXZ: string
 }
 
-export function applyLocalWind<T extends MeshStandardMaterial | MeshDepthMaterial>(material: T, kind: WindKind, clock: MotionClock, displacement?: WindDisplacement) {
-  const { anchor, tip, bend } = WIND_PROFILES[kind]
+export function applyLocalWind<T extends MeshStandardMaterial | MeshDepthMaterial>(material: T, kind: PlantWindKind, clock: MotionClock, displacement?: WindDisplacement): T {
+  const { anchor, tip, bend } = PLANT_WIND[kind]
   const profile = { value: new Vector3(anchor, tip, bend) }
-  const declarations = displacement ? `\n${displacement.declarations}` : ''
-  const extraDrift = displacement ? `  drift += (${displacement.worldXZ}) * weight * weight;\n` : ''
-  material.onBeforeCompile = (shader) => {
+  const declarations = displacement
+    ? `
+${displacement.declarations}`
+    : ''
+  const extraDrift = displacement
+    ? `drift += ${displacement.worldXZ};
+`
+    : ''
+  const depth = material instanceof MeshDepthMaterial
+  const positionCode = 'transformed += windInverse * vec3(drift.x,0.,drift.y) * weight * weight;'
+  const pulse = BEND_GLSL + extraDrift + 'mat3 windInverse = inverse(mat3(windWorld));'
+  return extendMaterialShader<T>(material, displacement?.programKey ?? 'rooted-wind', (shader) => {
     shader.uniforms.uLocalMotionTime = clock
     shader.uniforms.uWindProfile = profile
     Object.assign(shader.uniforms, displacement?.uniforms)
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\n${WIND_GLSL}\nuniform vec3 uWindProfile;${declarations}`).replace('#include <begin_vertex>', `#include <begin_vertex>\n${BEND_GLSL}${extraDrift}  transformed += inverse(mat3(windWorld)) * vec3(drift.x, 0.0, drift.y);\n`)
-  }
-  material.customProgramCacheKey = () => displacement?.programKey ?? '8b-local-wind-v1'
-  return material
+    shader.vertexShader = addShaderCode(
+      shader.vertexShader,
+      'common',
+      `${WIND_GLSL}
+uniform vec3 uWindProfile;${declarations}`,
+    )
+    if (!depth)
+      shader.vertexShader = addShaderCode(
+        shader.vertexShader,
+        'beginnormal_vertex',
+        pulse +
+          `
+      float weightSlope = rawWeight > 0. && rawWeight < 1. ? 2. * weight * invSpan : 0.;
+      vec2 slope = drift * weightSlope + windForce * (.42 * cos(flutterPhase) * weight * weight);
+      vec3 localShear = windInverse * vec3(slope.x,0.,slope.y);
+      objectNormal.y -= dot(objectNormal, localShear) / max(.25,1.+localShear.y);
+    `,
+      )
+    shader.vertexShader = addShaderCode(shader.vertexShader, 'begin_vertex', (depth ? pulse : '') + positionCode)
+  })
 }
 
-export function expandWindBounds(mesh: InstancedMesh, kind: WindKind) {
-  const bend = WIND_PROFILES[kind].bend
+export function expandWindBounds(mesh: InstancedMesh, kind: PlantWindKind) {
+  const bend = PLANT_WIND[kind].bend
   const delta = new Vector3(WIND_DIRECTION[0] * bend, 0, WIND_DIRECTION[1] * bend)
   const box = mesh.boundingBox!
   box.union(box.clone().translate(delta))
   mesh.boundingSphere!.radius += bend
+}
+
+export function maxWindDisplacement(kind: PlantWindKind) {
+  return PLANT_WIND[kind].bend
 }

@@ -1,0 +1,51 @@
+{
+  "viewport": [1280, 720],
+  "dpr": 1,
+  "poses": [
+    {
+      "id": "service-access",
+      "preset": "harbor",
+      "t": 52,
+      "absolute": {
+        "eye": [-3054, 29, 4349],
+        "aim": [-3071, 14, 4435]
+      }
+    },
+    {
+      "id": "service-utilities",
+      "preset": "harbor",
+      "t": 52,
+      "absolute": {
+        "eye": [-3021, 19, 4457],
+        "aim": [-3060, 11.4, 4465]
+      }
+    },
+    {
+      "id": "lined-outfall",
+      "preset": "industrial",
+      "t": 106,
+      "absolute": {
+        "eye": [553, 48, 1068],
+        "aim": [470, 36.0, 1086]
+      }
+    },
+    {
+      "id": "rack-intact",
+      "preset": "fuel-storage",
+      "t": 85,
+      "absolute": {
+        "eye": [554, 57, 2080],
+        "aim": [401, 42, 2025]
+      }
+    },
+    {
+      "id": "rack-damaged",
+      "preset": "fuel-storage",
+      "t": 104,
+      "absolute": {
+        "eye": [554, 57, 2080],
+        "aim": [401, 42, 2025]
+      }
+    }
+  ]
+}

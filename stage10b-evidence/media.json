@@ -1,0 +1,42 @@
+{
+  "convoy": {
+    "frames": 750,
+    "fps": 30,
+    "duration": 25.0,
+    "sourceWindows": [
+      ["junction-pass", 10, 21],
+      ["bay-pass", 54, 61],
+      ["bridge-strike", 122, 129]
+    ],
+    "maxPairedDifferenceSeconds": 0.03333,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 3712164
+  },
+  "creek": {
+    "frames": 150,
+    "fps": 30,
+    "duration": 5.0,
+    "sourceWindows": [["creek-flow", 153, 158]],
+    "maxPairedDifferenceSeconds": 0,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 2889935
+  },
+  "fuel": {
+    "frames": 180,
+    "fps": 30,
+    "duration": 6.0,
+    "sourceWindows": [["fuel-verge", 91, 97]],
+    "maxPairedDifferenceSeconds": 0,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 918085
+  },
+  "guide": {
+    "frames": 270,
+    "fps": 30,
+    "duration": 9.0,
+    "sourceWindows": [["guide-landing", 160, 169]],
+    "maxPairedDifferenceSeconds": 0.03333,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 2718564
+  }
+}

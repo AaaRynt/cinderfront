@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { Color, DoubleSide, InstancedMesh, MeshDepthMaterial, MeshStandardMaterial, StaticDrawUsage, type BufferGeometry } from 'three'
+import { Color, DoubleSide, InstancedMesh, MeshDepthMaterial, MeshStandardMaterial, StaticDrawUsage, type BufferGeometry, type Texture } from 'three'
 
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
 
@@ -11,14 +11,12 @@ import { createRescueApproachLayout, createRescueShoulder } from '../stage8d/res
 import { createDetailGeometries, createSignFace } from './detailGeometry'
 import { createDetailGround } from './detailGround'
 import { createDetailLayout, fitDetailPlacement, type DetailKind, type DetailPlacement, type DetailSite } from './detailLayout'
-import { createSignAtlas } from './signAtlas'
 
 const CASTERS = new Set<DetailKind>(['shelter', 'upright', 'wind', 'wash-sign', 'route-sign', 'remnant'])
 const SITES: readonly DetailSite[] = ['corridor', 'beach']
 
-function createResources(clock: MotionClock) {
+function createResources(clock: MotionClock, texture: Texture) {
   const geometries = createDetailGeometries()
-  const texture = createSignAtlas()
   const solid = new MeshStandardMaterial({ roughness: 0.94, vertexColors: true, flatShading: true, side: DoubleSide })
   const plants = new Map((Object.keys(WIND_PROFILES) as WindKind[]).map((kind) => [kind, applyLocalWind(solid.clone(), kind, clock)]))
   const treeDepth = {
@@ -28,9 +26,9 @@ function createResources(clock: MotionClock) {
   const signs = new MeshStandardMaterial({ roughness: 0.9, map: texture })
   const ground = applyLandscapeSurface(new MeshStandardMaterial({ roughness: 0.98, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }), 0.55)
   const finishes: Partial<Record<DetailKind, MeshStandardMaterial>> = {
-    shelter: new SurfaceMaterial('cladding', { roughness: 0.87, vertexColors: true, flatShading: true, side: DoubleSide }, { meters: [3.6, 4.8], strength: 0.72 }),
-    drum: new SurfaceMaterial('metal', { roughness: 0.83, vertexColors: true, flatShading: true, side: DoubleSide }),
-    tire: new SurfaceMaterial('rubber', { roughness: 0.97, vertexColors: true, flatShading: true, side: DoubleSide }),
+    shelter: new SurfaceMaterial('cladding', { roughness: 0.87, vertexColors: true, flatShading: true, side: DoubleSide }, { meters: [3.6, 4.8], strength: 0.84, exposure: 1 }),
+    drum: new SurfaceMaterial('metal', { roughness: 0.83, vertexColors: true, side: DoubleSide }, { mapping: 'cylinder', exposure: 1 }),
+    tire: new SurfaceMaterial('rubber', { roughness: 0.97, vertexColors: true, side: DoubleSide }, { mapping: 'cylinder' }),
     remnant: new SurfaceMaterial('concrete', { roughness: 0.94, vertexColors: true, flatShading: true, side: DoubleSide }),
   }
   function createBatches(site: DetailSite, prefix: string, layout: readonly DetailPlacement[], plate?: BufferGeometry) {
@@ -94,13 +92,12 @@ function createResources(clock: MotionClock) {
       solid.dispose()
       signs.dispose()
       ground.dispose()
-      texture.dispose()
     },
   }
 }
 
-export function RoadsideDetail({ clock }: { clock: MotionClock }) {
-  const resources = useMemo(() => createResources(clock), [clock])
+export function RoadsideDetail({ clock, signTexture }: { clock: MotionClock; signTexture: Texture }) {
+  const resources = useMemo(() => createResources(clock, signTexture), [clock, signTexture])
   useEffect(() => () => resources.dispose(), [resources])
   return (
     <group name="stage8a-roadside-detail" dispose={null}>

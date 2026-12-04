@@ -1,4 +1,5 @@
 import review from './stage10aReviewedTerrain.json'
+import { withoutHarborServiceAdditions } from './stage10bMapReview'
 
 export { review as reviewedTerrain }
 
@@ -18,7 +19,8 @@ export function withTerrainChanges<T>(reference: T, changes: Record<string, stri
   return result
 }
 
-export function withoutWestBluffCreek(path: string, text: string) {
+export function beforeTerrainAndServiceAdditions(path: string, source: string) {
+  const text = withoutHarborServiceAdditions(path, source)
   if (path === 'assets/map/map-spec.yaml') return text.replace(/    - id: drainage_west_bluff_creek\n[\s\S]*?(?=    - id: drainage_industrial_south_channel\n)/, '')
   if (path === 'assets/map/map-layout.svg') return text.replace(/      <g id="drainage_west_bluff_creek">[\s\S]*?<\/g>\n/, '').replace(/      <text [^\n>]*>West Bluff Creek<\/text>\n/, '')
   return text

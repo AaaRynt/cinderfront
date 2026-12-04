@@ -46,7 +46,8 @@ describe('render-only surface finish preserves support geometry', () => {
   it('reuses finite material resources and preserves terrain-normal shader inputs', () => {
     const resources = createStage2Materials(),
       material = resources.asphalt
-    expect(material.customProgramCacheKey()).toContain('6c-dusty-edge')
+    expect(material.customProgramCacheKey()).toContain('/sealed-road-wear')
+    expect(resources.gravel.customProgramCacheKey()).toContain('/graded-shoulder')
     expect(material.transparent).toBe(false)
     expect(material.displacementMap).toBeNull()
     expect(resources.terrain.flatShading).toBe(false)

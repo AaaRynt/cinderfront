@@ -1,5 +1,7 @@
 import { BufferGeometry, Color, Float32BufferAttribute, MeshStandardMaterial } from 'three'
 
+import { addShaderCode, extendMaterialShader } from '@/scene/materials/shaderExtensions'
+
 import type { XZPoint } from '../worldData'
 
 import { distanceToPolyline } from '../stage2/terrainModel'
@@ -14,30 +16,42 @@ export function addRoadShoulder(geometry: BufferGeometry, points: readonly XZPoi
   return geometry
 }
 export function applyRoadShoulder(material: MeshStandardMaterial, asphalt = false) {
-  const compile = material.onBeforeCompile.bind(material),
-    key = material.customProgramCacheKey.bind(material)
-  material.onBeforeCompile = (shader, renderer) => {
-    compile(shader, renderer)
-    shader.uniforms.uRoadSoil = { value: new Color('#786e57') }
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float roadShoulder; varying float vRoadShoulder;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRoadShoulder=roadShoulder;')
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRoadSoil; varying float vRoadShoulder;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,uRoadSoil,.64*smoothstep(.72,1.0,vRoadShoulder));')
-    if (asphalt)
-      shader.fragmentShader = shader.fragmentShader.replace(
-        '#include <roughnessmap_fragment>',
-        `#include <roughnessmap_fragment>
+  return extendMaterialShader(material, asphalt ? 'sealed-road-wear' : 'graded-shoulder', (shader) => {
+    shader.uniforms.uRoadSoil = { value: new Color('#8f7958') }
+    shader.vertexShader = addShaderCode(shader.vertexShader, 'common', 'attribute float roadShoulder; varying float vRoadShoulder;')
+    shader.vertexShader = addShaderCode(shader.vertexShader, 'begin_vertex', 'vRoadShoulder=roadShoulder;')
+    shader.fragmentShader = addShaderCode(shader.fragmentShader, 'common', 'uniform vec3 uRoadSoil; varying float vRoadShoulder;')
+    shader.fragmentShader = addShaderCode(
+      shader.fragmentShader,
+      'color_fragment',
+      `
       float shoulder=vRoadShoulder;
-      if(groundXZ.x>3100. && groundXZ.x<5050. && groundXZ.y<510. && groundXZ.y> -360.) {
-        float centerZ=groundXZ.x<4050.?-300.+(groundXZ.x-3100.)*.4210526:100.+(groundXZ.x-4050.)*.35;
-        float verge=abs(groundXZ.y-centerZ)*.939;
-        if(verge<5.65) shoulder=verge/5.5;
+      ${
+        asphalt
+          ? `
+        if(groundXZ.x>3100. && groundXZ.x<5050. && groundXZ.y<510. && groundXZ.y> -360.) {
+          float centerZ=groundXZ.x<4050.?-300.+(groundXZ.x-3100.)*.4210526:100.+(groundXZ.x-4050.)*.35;
+          float verge=abs(groundXZ.y-centerZ)*.939;
+          if(verge<5.65) shoulder=verge/5.5;
+        }
+        float wheelWear=(1.-smoothstep(.065,.20,abs(shoulder-.38)))*(.66+broad*.34);
+        vec2 repairs=groundXZ*vec2(.062,.099);
+        vec2 panel=floor(repairs);
+        float replacement=step(.82,landscapeHash(panel+vec2(74.,22.)));
+        vec2 localRepair=abs(fract(repairs)-vec2(.49,.51));
+        float roadPatch = replacement*(1.-smoothstep(.37,.45,max(localRepair.x,localRepair.y)+(pockets-.5)*.08));
+        float shrinkage = abs(landscapeNoise(groundXZ*.37)-.51);
+        float hairline = (1.-smoothstep(.008,.015+footprint*.009,shrinkage))*(1.-smoothstep(.13,.52,footprint))*smoothstep(.58,.84,pockets);
+        diffuseColor.rgb *= (1.-wheelWear*.14)*(1.-roadPatch*.27)*(1.-hairline*.23);
+        diffuseColor.rgb += vec3(.019,.017,.012)*wheelWear;
+      `
+          : ''
       }
-      float traffic=1.-smoothstep(.07,.28,abs(shoulder-.37));
-      float repair=(1.-smoothstep(.74,1.,max(abs(groundXZ.x-5039.)/8.,abs(groundXZ.y-446.)/5.)+.1*pockets));
-      diffuseColor.rgb*=1.-traffic*.135-repair*.32;
-      diffuseColor.rgb=mix(diffuseColor.rgb,uRoadSoil*(.78+.4*pockets),.42*smoothstep(.72,1.,shoulder));
-      roughnessFactor=mix(.91,.74,traffic*.77+repair*.23);`,
-      )
-  }
-  material.customProgramCacheKey = () => key() + (asphalt ? '-6c-dusty-edge-10a-asphalt' : '-6c-dusty-edge')
-  return material
+      float dust = smoothstep(.71,1.0,shoulder+(pockets-.5)*.14);
+      vec3 shoulderSoil=uRoadSoil*(.68+pockets*.37+mineral*.18);
+      diffuseColor.rgb=mix(diffuseColor.rgb,shoulderSoil,dust*${asphalt ? '.67' : '.82'});
+    `,
+    )
+    if (asphalt) shader.fragmentShader = addShaderCode(shader.fragmentShader, 'roughnessmap_fragment', 'roughnessFactor=mix(roughnessFactor,.64,.44*wheelWear+.28*roadPatch);')
+  })
 }

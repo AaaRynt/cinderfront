@@ -9,7 +9,7 @@ import { createDeterministicRandom } from '../stage2/environment/seededLayout'
 import { pointInPolygon } from '../stage2/terrainModel'
 import { REGIONAL_BOUNDS } from '../stage4c/regionalLayout'
 import { intersectsReservation } from '../stage4c/spatialReservations'
-import { createTreeGeometry, type TreeForm } from './landscapeGeometry'
+import { DRYLAND_TREE_ENVELOPES, type TreeForm } from './landscapeGeometry'
 import { createExistingLandscapeEnvelopes, isNewLandscapeAllowed, prepareLandscapeMovementReservations } from './landscapeReservations'
 
 export interface LandscapeTree {
@@ -40,49 +40,32 @@ export const TREE_POCKETS = [
 const DEFAULT_TREE_SEED = 'cinderfront:6a:dryland-trees'
 let preparedTrees: readonly LandscapeTree[] | undefined
 function* treeLayoutWork(seed: string): Construction<readonly LandscapeTree[]> {
-  const resources = (['upright', 'wind'] as const).flatMap((form) => [0, 1].map((variant) => ({ form, variant, ...createTreeGeometry(form, variant) })))
-  try {
-    const envelopes = resources.map((r) => {
-      const vertices = [r.wood, r.leaves].flatMap((g) => {
-        const p = g.getAttribute('position')
-        return Array.from({ length: p.count }, (_, i) => new Vector3().fromBufferAttribute(p, i))
-      })
-      return { radius: Math.max(...vertices.map((v) => Math.hypot(v.x, v.z))), height: Math.max(...vertices.map((v) => v.y)), span: Math.max(...vertices.map((v) => v.x)) - Math.min(...vertices.map((v) => v.x)) }
-    })
-    yield
-    const existing = createExistingLandscapeEnvelopes(),
-      trees: LandscapeTree[] = []
-    for (const [pocketIndex, pocket] of TREE_POCKETS.entries()) {
-      const random = createDeterministicRandom(`${seed}:${pocketIndex}`)
-      let accepted = 0
-      for (let attempt = 0; accepted < pocket.count && attempt < 1200; attempt++) {
-        if (attempt % 8 === 0) yield
-        const a = random() * Math.PI * 2,
-          r = Math.sqrt(random()) * pocket.radius,
-          x = pocket.center[0] + Math.cos(a) * r,
-          z = pocket.center[1] + Math.sin(a) * r * 0.65
-        const index = Math.floor(random() * 4),
-          resource = resources[index]!,
-          envelope = envelopes[index]!,
-          scale = 3.6 + random() * 2.1,
-          radius = envelope.radius * scale + 0.15,
-          yaw = random() * Math.PI * 2
-        if (!pointInPolygon(x, z, REGIONAL_BOUNDS[pocket.region]) || inLandingGrade(x, z, radius + 10) || !isNewLandscapeAllowed(x, z, radius + 2)) continue
-        if (existing.some((e) => intersectsReservation(x, z, radius + 1, e)) || trees.some((t) => Math.hypot(t.position[0] - x, t.position[2] - z) < radius + t.radius + 8)) continue
-        const y = getLandingSupportHeight(x, z),
-          slope = Math.hypot(getLandingSupportHeight(x + 2, z) - getLandingSupportHeight(x - 2, z), getLandingSupportHeight(x, z + 2) - getLandingSupportHeight(x, z - 2)) / 4
-        if (slope > 0.28 || (pocket.region === 'radar' && y > 170) || (pocket.region === 'beach' && z < -2800)) continue
-        trees.push({ id: `6a:${pocket.region}:tree:${pocketIndex}:${accepted}`, region: pocket.region, form: resource.form, variant: resource.variant, position: [x, y, z], scale, yaw, radius, height: envelope.height * scale, crownSpan: envelope.span * scale, colorMix: random() })
-        accepted++
-      }
+  const forms = (['upright', 'wind'] as const).flatMap((form) => [0, 1].map((variant) => ({ form, variant, envelope: DRYLAND_TREE_ENVELOPES[form][variant]! })))
+  const existing = createExistingLandscapeEnvelopes(),
+    trees: LandscapeTree[] = []
+  for (const [pocketIndex, pocket] of TREE_POCKETS.entries()) {
+    const random = createDeterministicRandom(`${seed}:${pocketIndex}`)
+    let accepted = 0
+    for (let attempt = 0; accepted < pocket.count && attempt < 1200; attempt++) {
+      if (attempt % 8 === 0) yield
+      const a = random() * Math.PI * 2,
+        r = Math.sqrt(random()) * pocket.radius,
+        x = pocket.center[0] + Math.cos(a) * r,
+        z = pocket.center[1] + Math.sin(a) * r * 0.65
+      const { form, variant, envelope } = forms[Math.floor(random() * forms.length)]!
+      const scale = 3.6 + random() * 2.1,
+        radius = envelope.radius * scale + 0.15,
+        yaw = random() * Math.PI * 2
+      if (!pointInPolygon(x, z, REGIONAL_BOUNDS[pocket.region]) || inLandingGrade(x, z, radius + 10) || !isNewLandscapeAllowed(x, z, radius + 2)) continue
+      if (existing.some((e) => intersectsReservation(x, z, radius + 1, e)) || trees.some((t) => Math.hypot(t.position[0] - x, t.position[2] - z) < radius + t.radius + 8)) continue
+      const y = getLandingSupportHeight(x, z),
+        slope = Math.hypot(getLandingSupportHeight(x + 2, z) - getLandingSupportHeight(x - 2, z), getLandingSupportHeight(x, z + 2) - getLandingSupportHeight(x, z - 2)) / 4
+      if (slope > 0.28 || (pocket.region === 'radar' && y > 170) || (pocket.region === 'beach' && z < -2800)) continue
+      trees.push({ id: `6a:${pocket.region}:tree:${pocketIndex}:${accepted}`, region: pocket.region, form, variant, position: [x, y, z], scale, yaw, radius, height: envelope.height * scale, crownSpan: envelope.span * scale, colorMix: random() })
+      accepted++
     }
-    return trees
-  } finally {
-    resources.forEach((r) => {
-      r.wood.dispose()
-      r.leaves.dispose()
-    })
   }
+  return trees
 }
 export function createTreeLayout(seed = DEFAULT_TREE_SEED): readonly LandscapeTree[] {
   return seed === DEFAULT_TREE_SEED && preparedTrees ? preparedTrees : finishConstruction(treeLayoutWork(seed))

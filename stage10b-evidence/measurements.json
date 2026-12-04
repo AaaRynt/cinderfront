@@ -1,0 +1,3040 @@
+{
+  "reference": "bf72c8dbaaec8d552b7445457165f63eae67f344",
+  "applicationHashes": {
+    "before": "99eaad5088a2600357c3fe99b1746b5a7f684494b3b5d06784ecd536bdf0d1bd",
+    "after": "8dc411ba496b21630d5c0bda102bf5d1ab5bb34a4fcb06727ad0f0624ef78b90"
+  },
+  "capture": {
+    "viewport": [1280, 720],
+    "buffer": [1280, 720],
+    "dpr": 1,
+    "aa": true,
+    "shadows": [true, 1],
+    "tone": [4, 1.12],
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "visible": "visible",
+    "focus": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  "frozenBudgets": {
+    "extraDraws": 24,
+    "extraTrianglesPercent": 8,
+    "extraShadowDraws": 8,
+    "extraShadowTriangles": 9500,
+    "extraLights": 0,
+    "extraWarmP95Ms": 2,
+    "readyMedianPercentGrowth": 20,
+    "maxFirstTraversalPercentGrowth": 20,
+    "extraLinkedPrograms": 50,
+    "extraTextureCount": 0,
+    "extraTextureMippedMiB": 2.8,
+    "warmOwnerGrowth": 0
+  },
+  "violations": [],
+  "maximumRenderingGrowth": {
+    "extraDraws": 9,
+    "extraTrianglesPercent": 7.343801336107769,
+    "extraShadowDraws": 2,
+    "extraShadowTriangles": 8488,
+    "extraLights": 0
+  },
+  "submittedOrder": ["draws", "triangles", "lines", "points"],
+  "poses": {
+    "harbor": {
+      "camera": {
+        "time": 52,
+        "preset": "harbor",
+        "cue": null,
+        "position": [-4650, 650, 2700],
+        "target": [-3890, 40, 3560],
+        "quaternion": [0.08561906921189041, 0.9074729359863275, 0.22618004596543792, -0.34351831428137336],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [418, 351727, 0, 0],
+        "shadow": [126, 2432, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2775,
+          "geometries": 1234,
+          "materials": 375
+        },
+        "gpu": {
+          "geometries": 1039,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [427, 359939, 0, 0],
+        "shadow": [128, 5292, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2787,
+          "geometries": 1243,
+          "materials": 386
+        },
+        "gpu": {
+          "geometries": 1048,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 9,
+        "extraTrianglesPercent": 2.334765315144982,
+        "extraShadowDraws": 2,
+        "extraShadowTriangles": 2860,
+        "extraLights": 0
+      }
+    },
+    "apron": {
+      "camera": {
+        "time": 52,
+        "preset": "harbor",
+        "cue": null,
+        "position": [-2952, 55, 4340],
+        "target": [-3060, 12, 4422],
+        "quaternion": [-0.06799044619667516, 0.8852053194382842, 0.1369896438928789, 0.4393434637390711],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [106, 257600, 0, 0],
+        "shadow": [32, 624, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2775,
+          "geometries": 1234,
+          "materials": 375
+        },
+        "gpu": {
+          "geometries": 1039,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [115, 268657, 0, 0],
+        "shadow": [34, 3484, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2787,
+          "geometries": 1243,
+          "materials": 386
+        },
+        "gpu": {
+          "geometries": 1048,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 9,
+        "extraTrianglesPercent": 4.292313664596281,
+        "extraShadowDraws": 2,
+        "extraShadowTriangles": 2860,
+        "extraLights": 0
+      }
+    },
+    "courtyard": {
+      "camera": {
+        "time": 52,
+        "preset": "harbor",
+        "cue": null,
+        "position": [-3050, 26.999999999999993, 4363],
+        "target": [-3068, 14.8, 4441],
+        "quaternion": [-0.008548799422121103, 0.9907376614051309, 0.07506320084303714, 0.11283315195956552],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [65, 253961, 0, 0],
+        "shadow": [31, 612, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2775,
+          "geometries": 1234,
+          "materials": 375
+        },
+        "gpu": {
+          "geometries": 1039,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [74, 265209, 0, 0],
+        "shadow": [33, 3472, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2787,
+          "geometries": 1243,
+          "materials": 386
+        },
+        "gpu": {
+          "geometries": 1048,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 9,
+        "extraTrianglesPercent": 4.429026504069533,
+        "extraShadowDraws": 2,
+        "extraShadowTriangles": 2860,
+        "extraLights": 0
+      }
+    },
+    "service-low": {
+      "camera": {
+        "time": 52,
+        "preset": "harbor",
+        "cue": null,
+        "position": [-3091.9888892531417, 18.598344504017962, 4380.051850152006],
+        "target": [-3080, 15.9, 4436],
+        "quaternion": [0.0024820402855559886, 0.9941590944329125, 0.02342865755940557, -0.10532156681950987],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0.0,
+      "before": {
+        "submitted": [66, 253973, 0, 0],
+        "shadow": [32, 624, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2775,
+          "geometries": 1234,
+          "materials": 375
+        },
+        "gpu": {
+          "geometries": 1039,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [75, 265221, 0, 0],
+        "shadow": [34, 3484, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2787,
+          "geometries": 1243,
+          "materials": 386
+        },
+        "gpu": {
+          "geometries": 1048,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 9,
+        "extraTrianglesPercent": 4.4288172364779,
+        "extraShadowDraws": 2,
+        "extraShadowTriangles": 2860,
+        "extraLights": 0
+      }
+    },
+    "radar": {
+      "camera": {
+        "time": 25,
+        "preset": "radar-hill",
+        "cue": null,
+        "position": [3800, 1500, 2050],
+        "target": [3800, 165, 3750],
+        "quaternion": [0, 0.9451134450288439, 0.3267423694988308, 0],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [268, 466498, 0, 0],
+        "shadow": [80, 31676, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2730,
+          "geometries": 1195,
+          "materials": 324
+        },
+        "gpu": {
+          "geometries": 1006,
+          "textures": 9,
+          "programs": 512
+        }
+      },
+      "after": {
+        "submitted": [268, 479515, 0, 0],
+        "shadow": [80, 40164, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2742,
+          "geometries": 1204,
+          "materials": 335
+        },
+        "gpu": {
+          "geometries": 1015,
+          "textures": 9,
+          "programs": 528
+        }
+      },
+      "change": {
+        "extraDraws": 0,
+        "extraTrianglesPercent": 2.790365660731675,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 8488,
+        "extraLights": 0
+      }
+    },
+    "foothills": {
+      "camera": {
+        "time": 25,
+        "preset": "radar-hill",
+        "cue": null,
+        "position": [4770, 414.99999999999994, 2080],
+        "target": [3640, 158, 3740],
+        "quaternion": [-0.018724791970439702, 0.9537451010177346, 0.06078280510040885, 0.29381135964162586],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [275, 480212, 0, 0],
+        "shadow": [79, 31288, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2730,
+          "geometries": 1195,
+          "materials": 324
+        },
+        "gpu": {
+          "geometries": 1006,
+          "textures": 9,
+          "programs": 512
+        }
+      },
+      "after": {
+        "submitted": [275, 493565, 0, 0],
+        "shadow": [79, 39528, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2742,
+          "geometries": 1204,
+          "materials": 335
+        },
+        "gpu": {
+          "geometries": 1015,
+          "textures": 9,
+          "programs": 528
+        }
+      },
+      "change": {
+        "extraDraws": 0,
+        "extraTrianglesPercent": 2.780646880960913,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 8240,
+        "extraLights": 0
+      }
+    },
+    "junction": {
+      "camera": {
+        "time": 14,
+        "preset": "support-convoy",
+        "cue": null,
+        "position": [5050, 59, 395],
+        "target": [5015, 46, 462],
+        "quaternion": [-0.020275072545172596, 0.9676525519538196, 0.08260122759183007, 0.23751736216721298],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [470, 495016, 0, 0],
+        "shadow": [131, 5532, 0, 0],
+        "scene": {
+          "lights": 9,
+          "meshes": 2735,
+          "geometries": 1198,
+          "materials": 328
+        },
+        "gpu": {
+          "geometries": 1006,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [474, 508347, 0, 0],
+        "shadow": [132, 5592, 0, 0],
+        "scene": {
+          "lights": 9,
+          "meshes": 2747,
+          "geometries": 1207,
+          "materials": 339
+        },
+        "gpu": {
+          "geometries": 1015,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 4,
+        "extraTrianglesPercent": 2.6930442652358666,
+        "extraShadowDraws": 1,
+        "extraShadowTriangles": 60,
+        "extraLights": 0
+      }
+    },
+    "hill-low": {
+      "camera": {
+        "time": 25,
+        "preset": "radar-hill",
+        "cue": null,
+        "position": [4064.989321088793, 180.0412786417097, 2070.0901774724143],
+        "target": [4020, 162, 2450],
+        "quaternion": [-0.0013877158280649231, 0.9979866856994332, 0.023518859746925507, 0.058885589473537316],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0.0,
+      "before": {
+        "submitted": [189, 455684, 0, 0],
+        "shadow": [9, 23238, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2730,
+          "geometries": 1195,
+          "materials": 324
+        },
+        "gpu": {
+          "geometries": 1006,
+          "textures": 9,
+          "programs": 512
+        }
+      },
+      "after": {
+        "submitted": [189, 468193, 0, 0],
+        "shadow": [9, 30858, 0, 0],
+        "scene": {
+          "lights": 7,
+          "meshes": 2742,
+          "geometries": 1204,
+          "materials": 335
+        },
+        "gpu": {
+          "geometries": 1015,
+          "textures": 9,
+          "programs": 528
+        }
+      },
+      "change": {
+        "extraDraws": 0,
+        "extraTrianglesPercent": 2.745104063342141,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 7620,
+        "extraLights": 0
+      }
+    },
+    "bay": {
+      "camera": {
+        "time": 58,
+        "preset": "inspection-bay",
+        "cue": null,
+        "position": [4397.230313581159, 49.36963547700951, 209.87631869817645],
+        "target": [4358.34334929888, 45.76729691853704, 230.16927336004582],
+        "quaternion": [-0.021231211870745014, 0.8544547021754015, 0.035027616627822174, 0.5179087406543935],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0.0,
+      "before": {
+        "submitted": [1559, 598291, 0, 0],
+        "shadow": [134, 10242, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2776,
+          "geometries": 1235,
+          "materials": 376
+        },
+        "gpu": {
+          "geometries": 1176,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [1565, 592076, 0, 0],
+        "shadow": [134, 7602, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2788,
+          "geometries": 1244,
+          "materials": 387
+        },
+        "gpu": {
+          "geometries": 1185,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 6,
+        "extraTrianglesPercent": -1.0387921596681227,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": -2640,
+        "extraLights": 0
+      }
+    },
+    "approach": {
+      "camera": {
+        "time": 111,
+        "preset": "support-convoy",
+        "cue": null,
+        "position": [3436.547642594855, 181.6625139537633, 69.5601077714633],
+        "target": [3375.18612946071, 46.662513953763316, -184.13215601655241],
+        "quaternion": [-0.23474500912929683, 0.11502415234622197, 0.027985838386477075, 0.964821754478891],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0.0,
+      "before": {
+        "submitted": [503, 436080, 0, 0],
+        "shadow": [135, 10450, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2697,
+          "geometries": 1073,
+          "materials": 398
+        },
+        "gpu": {
+          "geometries": 1003,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [505, 459441, 0, 0],
+        "shadow": [135, 11814, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2709,
+          "geometries": 1082,
+          "materials": 409
+        },
+        "gpu": {
+          "geometries": 1012,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 2,
+        "extraTrianglesPercent": 5.357044578976344,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 1364,
+        "extraLights": 0
+      }
+    },
+    "bridge": {
+      "camera": {
+        "time": 125.4,
+        "preset": "corridor",
+        "cue": null,
+        "position": [3235, 81.99999999999997, -410.99999999999994],
+        "target": [3118, 44, -284],
+        "quaternion": [-0.03931157874999405, 0.9260647364566232, 0.10069102899057396, 0.3615522373717627],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [1392, 552304, 0, 0],
+        "shadow": [142, 11030, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2733,
+          "geometries": 1079,
+          "materials": 408
+        },
+        "gpu": {
+          "geometries": 1030,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [1399, 555500, 0, 0],
+        "shadow": [142, 12642, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2745,
+          "geometries": 1088,
+          "materials": 419
+        },
+        "gpu": {
+          "geometries": 1039,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 7,
+        "extraTrianglesPercent": 0.5786668211709589,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 1612,
+        "extraLights": 0
+      }
+    },
+    "upper": {
+      "camera": {
+        "time": 154,
+        "preset": "beachhead",
+        "cue": null,
+        "position": [2900, 25.999999999999996, -2570],
+        "target": [2819, 6, -2480],
+        "quaternion": [-0.029290874907399178, 0.9304948590058126, 0.07633079645422282, 0.35706438008232627],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [1242, 515154, 0, 0],
+        "shadow": [2, 4708, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2793,
+          "geometries": 1080,
+          "materials": 397
+        },
+        "gpu": {
+          "geometries": 1030,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [1249, 542769, 0, 0],
+        "shadow": [2, 12224, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2805,
+          "geometries": 1089,
+          "materials": 408
+        },
+        "gpu": {
+          "geometries": 1039,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 7,
+        "extraTrianglesPercent": 5.360532966840981,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 7516,
+        "extraLights": 0
+      }
+    },
+    "channel": {
+      "camera": {
+        "time": 106,
+        "preset": "industrial",
+        "cue": null,
+        "position": [835, 72, 1380],
+        "target": [781, 46, 1487],
+        "quaternion": [-0.024686873500773185, 0.9672747567514646, 0.10370959121033341, 0.23024861328385324],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [569, 377420, 0, 0],
+        "shadow": [6, 14108, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2726,
+          "geometries": 1112,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1080,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [576, 382244, 0, 0],
+        "shadow": [6, 14604, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2738,
+          "geometries": 1121,
+          "materials": 403
+        },
+        "gpu": {
+          "geometries": 1089,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 7,
+        "extraTrianglesPercent": 1.2781516612792032,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 496,
+        "extraLights": 0
+      }
+    },
+    "gauge": {
+      "camera": {
+        "time": 154,
+        "preset": "beachhead",
+        "cue": null,
+        "position": [2838, 12.600000000000003, -2587],
+        "target": [2808, 4, -2548],
+        "quaternion": [-0.027824564597190404, 0.9431964318225389, 0.0818076130291727, 0.3208018064984621],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [1248, 537267, 0, 0],
+        "shadow": [2, 4708, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2793,
+          "geometries": 1080,
+          "materials": 397
+        },
+        "gpu": {
+          "geometries": 1042,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [1255, 563602, 0, 0],
+        "shadow": [2, 12224, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2805,
+          "geometries": 1089,
+          "materials": 408
+        },
+        "gpu": {
+          "geometries": 1051,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 7,
+        "extraTrianglesPercent": 4.901659696203198,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 7516,
+        "extraLights": 0
+      }
+    },
+    "outlet": {
+      "camera": {
+        "time": 154,
+        "preset": "beachhead",
+        "cue": null,
+        "position": [2890, 11, -3015],
+        "target": [2840, 2, -2918],
+        "quaternion": [-0.00969589491863813, 0.9709958710775413, 0.0399719792935456, 0.23553184252548517],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [1489, 584384, 0, 0],
+        "shadow": [5, 6294, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2793,
+          "geometries": 1080,
+          "materials": 397
+        },
+        "gpu": {
+          "geometries": 1042,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [1496, 627300, 0, 0],
+        "shadow": [5, 14678, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2805,
+          "geometries": 1089,
+          "materials": 408
+        },
+        "gpu": {
+          "geometries": 1051,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 7,
+        "extraTrianglesPercent": 7.343801336107769,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 8384,
+        "extraLights": 0
+      }
+    },
+    "fuel-before": {
+      "camera": {
+        "time": 91.75,
+        "preset": "fuel-shock",
+        "cue": null,
+        "position": [-549, 58.000000000000014, 1709],
+        "target": [-399, 35.5, 1819],
+        "quaternion": [0.027189480267125976, 0.8903947893218636, 0.05365585673747974, -0.45119718566170697],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [608, 521039, 0, 0],
+        "shadow": [77, 16476, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2799,
+          "geometries": 1206,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1095,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [609, 517588, 0, 0],
+        "shadow": [77, 10044, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2811,
+          "geometries": 1215,
+          "materials": 403
+        },
+        "gpu": {
+          "geometries": 1104,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 1,
+        "extraTrianglesPercent": -0.6623304589483681,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": -6432,
+        "extraLights": 0
+      }
+    },
+    "fuel-near": {
+      "camera": {
+        "time": 92.95,
+        "preset": "fuel-shock",
+        "cue": null,
+        "position": [-549, 58.000000000000014, 1709],
+        "target": [-399, 35.5, 1819],
+        "quaternion": [0.027189480267125976, 0.8903947893218636, 0.05365585673747974, -0.45119718566170697],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [614, 524433, 0, 0],
+        "shadow": [78, 16488, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2810,
+          "geometries": 1204,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1095,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [615, 520982, 0, 0],
+        "shadow": [78, 10056, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2822,
+          "geometries": 1213,
+          "materials": 403
+        },
+        "gpu": {
+          "geometries": 1104,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 1,
+        "extraTrianglesPercent": -0.6580440208758809,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": -6432,
+        "extraLights": 0
+      }
+    },
+    "fuel-middle": {
+      "camera": {
+        "time": 93.13,
+        "preset": "fuel-shock",
+        "cue": null,
+        "position": [-549, 58.000000000000014, 1709],
+        "target": [-399, 35.5, 1819],
+        "quaternion": [0.027189480267125976, 0.8903947893218636, 0.05365585673747974, -0.45119718566170697],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [614, 524433, 0, 0],
+        "shadow": [78, 16488, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2810,
+          "geometries": 1204,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1095,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [615, 520982, 0, 0],
+        "shadow": [78, 10056, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2822,
+          "geometries": 1213,
+          "materials": 403
+        },
+        "gpu": {
+          "geometries": 1104,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 1,
+        "extraTrianglesPercent": -0.6580440208758809,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": -6432,
+        "extraLights": 0
+      }
+    },
+    "fuel-far": {
+      "camera": {
+        "time": 93.45,
+        "preset": "fuel-shock",
+        "cue": null,
+        "position": [-549, 58.000000000000014, 1709],
+        "target": [-399, 35.5, 1819],
+        "quaternion": [0.027189480267125976, 0.8903947893218636, 0.05365585673747974, -0.45119718566170697],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [611, 524309, 0, 0],
+        "shadow": [78, 16488, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2807,
+          "geometries": 1204,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1095,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [612, 520858, 0, 0],
+        "shadow": [78, 10056, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2819,
+          "geometries": 1213,
+          "materials": 403
+        },
+        "gpu": {
+          "geometries": 1104,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 1,
+        "extraTrianglesPercent": -0.6581996494433584,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": -6432,
+        "extraLights": 0
+      }
+    },
+    "fuel-settled": {
+      "camera": {
+        "time": 97,
+        "preset": "fuel-shock",
+        "cue": null,
+        "position": [-549, 58.000000000000014, 1709],
+        "target": [-399, 35.5, 1819],
+        "quaternion": [0.027189480267125976, 0.8903947893218636, 0.05365585673747974, -0.45119718566170697],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [617, 522231, 0, 0],
+        "shadow": [78, 16488, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2765,
+          "geometries": 1165,
+          "materials": 391
+        },
+        "gpu": {
+          "geometries": 1095,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [618, 518780, 0, 0],
+        "shadow": [78, 10056, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2777,
+          "geometries": 1174,
+          "materials": 402
+        },
+        "gpu": {
+          "geometries": 1104,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 1,
+        "extraTrianglesPercent": -0.6608186798562343,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": -6432,
+        "extraLights": 0
+      }
+    },
+    "verge": {
+      "camera": {
+        "time": 93.15,
+        "preset": "fuel-shock",
+        "cue": null,
+        "position": [-556.8621650294803, 45.23351703543092, 1764.0321848154513],
+        "target": [-360, 35.7, 1810],
+        "quaternion": [-0.014643243171583425, -0.7831681177811969, -0.01845637961337189, 0.621363530288061],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0.0,
+      "before": {
+        "submitted": [1243, 603829, 0, 0],
+        "shadow": [84, 16640, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2810,
+          "geometries": 1204,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1095,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [1246, 594904, 0, 0],
+        "shadow": [84, 10208, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2822,
+          "geometries": 1213,
+          "materials": 403
+        },
+        "gpu": {
+          "geometries": 1104,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 3,
+        "extraTrianglesPercent": -1.4780674661203697,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": -6432,
+        "extraLights": 0
+      }
+    },
+    "landing": {
+      "camera": {
+        "time": 166,
+        "preset": "lav-east",
+        "cue": null,
+        "position": [5480.6952224905235, 18.070762628417697, -2849.70170812369],
+        "target": [5453.499218344519, 5.070762628417699, -2857.471995022548],
+        "quaternion": [-0.17064718614712446, 0.5882777818475755, 0.1287194135933334, 0.779897494423949],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0.0,
+      "before": {
+        "submitted": [251, 433556, 0, 0],
+        "shadow": [50, 6742, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2799,
+          "geometries": 1081,
+          "materials": 403
+        },
+        "gpu": {
+          "geometries": 1041,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [251, 448991, 0, 0],
+        "shadow": [50, 7610, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2811,
+          "geometries": 1090,
+          "materials": 414
+        },
+        "gpu": {
+          "geometries": 1050,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 0,
+        "extraTrianglesPercent": 3.560093736449277,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 868,
+        "extraLights": 0
+      }
+    },
+    "endpoint": {
+      "camera": {
+        "time": 180,
+        "preset": "lcac-east",
+        "cue": null,
+        "position": [5494.387763909727, 29.64084591358545, -2848.0531838930056],
+        "target": [5450, 3.640845913585453, -2860],
+        "quaternion": [-0.2020309711326738, 0.5882807900385958, 0.15484464418799618, 0.7675495651363807],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0.0,
+      "before": {
+        "submitted": [222, 419243, 0, 0],
+        "shadow": [50, 6742, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2771,
+          "geometries": 1082,
+          "materials": 404
+        },
+        "gpu": {
+          "geometries": 1041,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [222, 415691, 0, 0],
+        "shadow": [50, 7610, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2783,
+          "geometries": 1091,
+          "materials": 415
+        },
+        "gpu": {
+          "geometries": 1050,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 0,
+        "extraTrianglesPercent": -0.847241337362814,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 868,
+        "extraLights": 0
+      }
+    },
+    "aftermath": {
+      "camera": {
+        "time": 7200,
+        "preset": "lcac-east",
+        "cue": null,
+        "position": [5494.387763909727, 29.64084591358545, -2848.0531838930056],
+        "target": [5450, 3.640845913585453, -2860],
+        "quaternion": [-0.2020309711326738, 0.5882807900385958, 0.15484464418799618, 0.7675495651363807],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0.0,
+      "before": {
+        "submitted": [109, 399723, 0, 0],
+        "shadow": [10, 3702, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2720,
+          "geometries": 1079,
+          "materials": 382
+        },
+        "gpu": {
+          "geometries": 1041,
+          "textures": 9,
+          "programs": 511
+        }
+      },
+      "after": {
+        "submitted": [109, 396171, 0, 0],
+        "shadow": [10, 4570, 0, 0],
+        "scene": {
+          "lights": 13,
+          "meshes": 2732,
+          "geometries": 1088,
+          "materials": 393
+        },
+        "gpu": {
+          "geometries": 1050,
+          "textures": 9,
+          "programs": 527
+        }
+      },
+      "change": {
+        "extraDraws": 0,
+        "extraTrianglesPercent": -0.8886153661410545,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 868,
+        "extraLights": 0
+      }
+    },
+    "service-access": {
+      "camera": {
+        "time": 52,
+        "preset": "harbor",
+        "cue": null,
+        "position": [-3054, 29.000000000000007, 4349],
+        "target": [-3071, 14, 4435],
+        "quaternion": [-0.008245212217255202, 0.9916722792587174, 0.08422927182450686, 0.09707490300394937],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [66, 253973, 0, 0],
+        "shadow": [32, 624, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2775,
+          "geometries": 1234,
+          "materials": 375
+        },
+        "gpu": {
+          "geometries": 1067,
+          "textures": 9,
+          "programs": 501
+        }
+      },
+      "after": {
+        "submitted": [75, 265221, 0, 0],
+        "shadow": [34, 3484, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2787,
+          "geometries": 1243,
+          "materials": 386
+        },
+        "gpu": {
+          "geometries": 1076,
+          "textures": 9,
+          "programs": 515
+        }
+      },
+      "change": {
+        "extraDraws": 9,
+        "extraTrianglesPercent": 4.4288172364779,
+        "extraShadowDraws": 2,
+        "extraShadowTriangles": 2860,
+        "extraLights": 0
+      }
+    },
+    "service-utilities": {
+      "camera": {
+        "time": 52,
+        "preset": "harbor",
+        "cue": null,
+        "position": [-3021, 19, 4457],
+        "target": [-3060, 11.4, 4465],
+        "quaternion": [-0.05952570138583007, 0.7714574787157982, 0.07297554654902878, 0.6292730877876944],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [158, 261623, 0, 0],
+        "shadow": [31, 640, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2775,
+          "geometries": 1234,
+          "materials": 375
+        },
+        "gpu": {
+          "geometries": 1067,
+          "textures": 9,
+          "programs": 501
+        }
+      },
+      "after": {
+        "submitted": [166, 269347, 0, 0],
+        "shadow": [33, 3500, 0, 0],
+        "scene": {
+          "lights": 10,
+          "meshes": 2787,
+          "geometries": 1243,
+          "materials": 386
+        },
+        "gpu": {
+          "geometries": 1076,
+          "textures": 9,
+          "programs": 515
+        }
+      },
+      "change": {
+        "extraDraws": 8,
+        "extraTrianglesPercent": 2.952339817217897,
+        "extraShadowDraws": 2,
+        "extraShadowTriangles": 2860,
+        "extraLights": 0
+      }
+    },
+    "lined-outfall": {
+      "camera": {
+        "time": 106,
+        "preset": "industrial",
+        "cue": null,
+        "position": [553, 48, 1068],
+        "target": [470, 36, 1086],
+        "quaternion": [-0.044018551954159865, 0.7765246583395589, 0.05458798033879258, 0.6261724798144852],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [791, 355536, 0, 0],
+        "shadow": [55, 10484, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2726,
+          "geometries": 1112,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1069,
+          "textures": 9,
+          "programs": 501
+        }
+      },
+      "after": {
+        "submitted": [798, 356696, 0, 0],
+        "shadow": [55, 10484, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2738,
+          "geometries": 1121,
+          "materials": 403
+        },
+        "gpu": {
+          "geometries": 1078,
+          "textures": 9,
+          "programs": 515
+        }
+      },
+      "change": {
+        "extraDraws": 7,
+        "extraTrianglesPercent": 0.32626794473695764,
+        "extraShadowDraws": 0,
+        "extraShadowTriangles": 0,
+        "extraLights": 0
+      }
+    },
+    "rack-intact": {
+      "camera": {
+        "time": 85,
+        "preset": "fuel-storage",
+        "cue": null,
+        "position": [554, 57.00000000000001, 2080],
+        "target": [401, 42, 2025],
+        "quaternion": [-0.037614742068950706, 0.5745942031502111, 0.026449644766996, 0.8171456719440909],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [709, 398602, 0, 0],
+        "shadow": [48, 28784, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2825,
+          "geometries": 1243,
+          "materials": 389
+        },
+        "gpu": {
+          "geometries": 1203,
+          "textures": 9,
+          "programs": 501
+        }
+      },
+      "after": {
+        "submitted": [708, 383678, 0, 0],
+        "shadow": [47, 21212, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2837,
+          "geometries": 1252,
+          "materials": 400
+        },
+        "gpu": {
+          "geometries": 1212,
+          "textures": 9,
+          "programs": 515
+        }
+      },
+      "change": {
+        "extraDraws": -1,
+        "extraTrianglesPercent": -3.7440855790989547,
+        "extraShadowDraws": -1,
+        "extraShadowTriangles": -7572,
+        "extraLights": 0
+      }
+    },
+    "rack-damaged": {
+      "camera": {
+        "time": 104,
+        "preset": "fuel-storage",
+        "cue": null,
+        "position": [554, 57.00000000000001, 2080],
+        "target": [401, 42, 2025],
+        "quaternion": [-0.037614742068950706, 0.5745942031502111, 0.026449644766996, 0.8171456719440909],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "cameraMaxAbsDifference": 0,
+      "before": {
+        "submitted": [608, 394214, 0, 0],
+        "shadow": [37, 28636, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2722,
+          "geometries": 1112,
+          "materials": 392
+        },
+        "gpu": {
+          "geometries": 1069,
+          "textures": 9,
+          "programs": 501
+        }
+      },
+      "after": {
+        "submitted": [607, 379290, 0, 0],
+        "shadow": [36, 21064, 0, 0],
+        "scene": {
+          "lights": 12,
+          "meshes": 2734,
+          "geometries": 1121,
+          "materials": 403
+        },
+        "gpu": {
+          "geometries": 1078,
+          "textures": 9,
+          "programs": 515
+        }
+      },
+      "change": {
+        "extraDraws": -1,
+        "extraTrianglesPercent": -3.785761033347368,
+        "extraShadowDraws": -1,
+        "extraShadowTriangles": -7572,
+        "extraLights": 0
+      }
+    }
+  },
+  "warmPacing": {
+    "pace-courtyard": {
+      "before": {
+        "frames": 241,
+        "medianMs": 16.7,
+        "p95Ms": 17.7,
+        "peakMs": 17.7,
+        "longTasks": 0
+      },
+      "after": {
+        "frames": 242,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "peakMs": 17.5,
+        "longTasks": 0
+      }
+    },
+    "pace-radar": {
+      "before": {
+        "frames": 239,
+        "medianMs": 16.7,
+        "p95Ms": 17.7,
+        "peakMs": 17.7,
+        "longTasks": 0
+      },
+      "after": {
+        "frames": 239,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "peakMs": 17.7,
+        "longTasks": 0
+      }
+    },
+    "pace-approach": {
+      "before": {
+        "frames": 241,
+        "medianMs": 16.7,
+        "p95Ms": 17.6,
+        "peakMs": 17.8,
+        "longTasks": 0
+      },
+      "after": {
+        "frames": 242,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "peakMs": 17.7,
+        "longTasks": 0
+      }
+    },
+    "pace-gauge": {
+      "before": {
+        "frames": 241,
+        "medianMs": 16.7,
+        "p95Ms": 17.7,
+        "peakMs": 17.7,
+        "longTasks": 0
+      },
+      "after": {
+        "frames": 241,
+        "medianMs": 16.7,
+        "p95Ms": 17.6,
+        "peakMs": 33.5,
+        "longTasks": 0
+      }
+    },
+    "pace-fuel-near": {
+      "before": {
+        "frames": 240,
+        "medianMs": 16.7,
+        "p95Ms": 17.6,
+        "peakMs": 33.4,
+        "longTasks": 0
+      },
+      "after": {
+        "frames": 242,
+        "medianMs": 16.7,
+        "p95Ms": 17.6,
+        "peakMs": 17.8,
+        "longTasks": 0
+      }
+    },
+    "pace-landing": {
+      "before": {
+        "frames": 239,
+        "medianMs": 16.7,
+        "p95Ms": 17.6,
+        "peakMs": 33.3,
+        "longTasks": 0
+      },
+      "after": {
+        "frames": 241,
+        "medianMs": 16.7,
+        "p95Ms": 17.7,
+        "peakMs": 33.3,
+        "longTasks": 0
+      }
+    }
+  },
+  "readiness": {
+    "before": {
+      "navigationReadyMs": [4480, 4489, 4523.2],
+      "medianReadyMs": 4489,
+      "medianFirstUiMs": 2290.9,
+      "medianFirstDrawMs": 3332.1
+    },
+    "after": {
+      "navigationReadyMs": [4721.7, 4749.6, 4770.1],
+      "medianReadyMs": 4749.6,
+      "medianFirstUiMs": 2257.8,
+      "medianFirstDrawMs": 3390.5
+    },
+    "growthPercent": 5.805301848964151
+  },
+  "firstTraversal": {
+    "before": {
+      "steps": [
+        {
+          "id": "harbor",
+          "elapsed": 509.09999999403954,
+          "gpu": {
+            "geometries": 1152,
+            "textures": 9,
+            "programs": 494
+          }
+        },
+        {
+          "id": "apron",
+          "elapsed": 505.89999997615814,
+          "gpu": {
+            "geometries": 1152,
+            "textures": 9,
+            "programs": 494
+          }
+        },
+        {
+          "id": "courtyard",
+          "elapsed": 498.7999999821186,
+          "gpu": {
+            "geometries": 1152,
+            "textures": 9,
+            "programs": 494
+          }
+        },
+        {
+          "id": "service-low",
+          "elapsed": 497.7999999821186,
+          "gpu": {
+            "geometries": 1152,
+            "textures": 9,
+            "programs": 494
+          }
+        },
+        {
+          "id": "radar",
+          "elapsed": 516.1999999880791,
+          "gpu": {
+            "geometries": 1153,
+            "textures": 9,
+            "programs": 498
+          }
+        },
+        {
+          "id": "foothills",
+          "elapsed": 498.2000000178814,
+          "gpu": {
+            "geometries": 1154,
+            "textures": 9,
+            "programs": 498
+          }
+        },
+        {
+          "id": "junction",
+          "elapsed": 515.4000000059605,
+          "gpu": {
+            "geometries": 1155,
+            "textures": 9,
+            "programs": 500
+          }
+        },
+        {
+          "id": "hill-low",
+          "elapsed": 516,
+          "gpu": {
+            "geometries": 1155,
+            "textures": 9,
+            "programs": 501
+          }
+        },
+        {
+          "id": "bay",
+          "elapsed": 516.6999999880791,
+          "gpu": {
+            "geometries": 1154,
+            "textures": 9,
+            "programs": 501
+          }
+        },
+        {
+          "id": "approach",
+          "elapsed": 529,
+          "gpu": {
+            "geometries": 987,
+            "textures": 9,
+            "programs": 504
+          }
+        },
+        {
+          "id": "bridge",
+          "elapsed": 519.0999999940395,
+          "gpu": {
+            "geometries": 1025,
+            "textures": 9,
+            "programs": 507
+          }
+        },
+        {
+          "id": "upper",
+          "elapsed": 516.2000000178814,
+          "gpu": {
+            "geometries": 1028,
+            "textures": 9,
+            "programs": 507
+          }
+        },
+        {
+          "id": "channel",
+          "elapsed": 712.5999999940395,
+          "gpu": {
+            "geometries": 1078,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "gauge",
+          "elapsed": 552.2000000178814,
+          "gpu": {
+            "geometries": 1040,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "outlet",
+          "elapsed": 499.09999999403954,
+          "gpu": {
+            "geometries": 1040,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "fuel-before",
+          "elapsed": 547.5,
+          "gpu": {
+            "geometries": 1093,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "fuel-near",
+          "elapsed": 547.1999999880791,
+          "gpu": {
+            "geometries": 1094,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "fuel-middle",
+          "elapsed": 518.0999999940395,
+          "gpu": {
+            "geometries": 1094,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "fuel-far",
+          "elapsed": 512.3000000119209,
+          "gpu": {
+            "geometries": 1094,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "fuel-settled",
+          "elapsed": 533.9000000059605,
+          "gpu": {
+            "geometries": 1094,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "verge",
+          "elapsed": 547.9000000059605,
+          "gpu": {
+            "geometries": 1094,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "landing",
+          "elapsed": 533.6000000238419,
+          "gpu": {
+            "geometries": 1040,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "endpoint",
+          "elapsed": 516.5999999940395,
+          "gpu": {
+            "geometries": 1041,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "aftermath",
+          "elapsed": 579.9000000059605,
+          "gpu": {
+            "geometries": 1041,
+            "textures": 9,
+            "programs": 511
+          }
+        }
+      ],
+      "totalMs": 12739.3
+    },
+    "after": {
+      "steps": [
+        {
+          "id": "harbor",
+          "elapsed": 514.2000000178814,
+          "gpu": {
+            "geometries": 1161,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "apron",
+          "elapsed": 498.30000001192093,
+          "gpu": {
+            "geometries": 1161,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "courtyard",
+          "elapsed": 497.5,
+          "gpu": {
+            "geometries": 1161,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "service-low",
+          "elapsed": 498.5,
+          "gpu": {
+            "geometries": 1161,
+            "textures": 9,
+            "programs": 511
+          }
+        },
+        {
+          "id": "radar",
+          "elapsed": 516.4000000059605,
+          "gpu": {
+            "geometries": 1162,
+            "textures": 9,
+            "programs": 515
+          }
+        },
+        {
+          "id": "foothills",
+          "elapsed": 498.90000000596046,
+          "gpu": {
+            "geometries": 1163,
+            "textures": 9,
+            "programs": 515
+          }
+        },
+        {
+          "id": "junction",
+          "elapsed": 515.5,
+          "gpu": {
+            "geometries": 1164,
+            "textures": 9,
+            "programs": 517
+          }
+        },
+        {
+          "id": "hill-low",
+          "elapsed": 516,
+          "gpu": {
+            "geometries": 1164,
+            "textures": 9,
+            "programs": 518
+          }
+        },
+        {
+          "id": "bay",
+          "elapsed": 516.6999999880791,
+          "gpu": {
+            "geometries": 1163,
+            "textures": 9,
+            "programs": 518
+          }
+        },
+        {
+          "id": "approach",
+          "elapsed": 531.3000000119209,
+          "gpu": {
+            "geometries": 996,
+            "textures": 9,
+            "programs": 521
+          }
+        },
+        {
+          "id": "bridge",
+          "elapsed": 516.9000000059605,
+          "gpu": {
+            "geometries": 1034,
+            "textures": 9,
+            "programs": 525
+          }
+        },
+        {
+          "id": "upper",
+          "elapsed": 515.8000000119209,
+          "gpu": {
+            "geometries": 1037,
+            "textures": 9,
+            "programs": 526
+          }
+        },
+        {
+          "id": "channel",
+          "elapsed": 546.5999999940395,
+          "gpu": {
+            "geometries": 1087,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "gauge",
+          "elapsed": 551.6999999880791,
+          "gpu": {
+            "geometries": 1049,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "outlet",
+          "elapsed": 499.09999999403954,
+          "gpu": {
+            "geometries": 1049,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "fuel-before",
+          "elapsed": 547.5999999940395,
+          "gpu": {
+            "geometries": 1102,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "fuel-near",
+          "elapsed": 532.6999999880791,
+          "gpu": {
+            "geometries": 1103,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "fuel-middle",
+          "elapsed": 514.9000000059605,
+          "gpu": {
+            "geometries": 1103,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "fuel-far",
+          "elapsed": 515.3000000119209,
+          "gpu": {
+            "geometries": 1103,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "fuel-settled",
+          "elapsed": 532.5,
+          "gpu": {
+            "geometries": 1103,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "verge",
+          "elapsed": 532.9000000059605,
+          "gpu": {
+            "geometries": 1103,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "landing",
+          "elapsed": 547.4000000059605,
+          "gpu": {
+            "geometries": 1049,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "endpoint",
+          "elapsed": 532,
+          "gpu": {
+            "geometries": 1050,
+            "textures": 9,
+            "programs": 527
+          }
+        },
+        {
+          "id": "aftermath",
+          "elapsed": 600.2999999821186,
+          "gpu": {
+            "geometries": 1050,
+            "textures": 9,
+            "programs": 527
+          }
+        }
+      ],
+      "totalMs": 12589.0
+    },
+    "growthPercent": -1.1798136475316467
+  },
+  "textures": {
+    "before": {
+      "finishArrays": [
+        {
+          "dimensions": [128, 128, 17],
+          "bytes": 1485460
+        },
+        {
+          "dimensions": [128, 128, 16],
+          "bytes": 1398080
+        }
+      ],
+      "enamel": {
+        "dimensions": [512, 512, 1],
+        "bytes": 1398100
+      },
+      "allocatedTextures": 9,
+      "ownedAtlasMippedBytes": 4281640
+    },
+    "after": {
+      "finishArrays": [
+        {
+          "dimensions": [128, 128, 21],
+          "bytes": 1834980
+        },
+        {
+          "dimensions": [128, 128, 20],
+          "bytes": 1747600
+        }
+      ],
+      "enamel": {
+        "dimensions": [512, 1024, 1],
+        "bytes": 2796204
+      },
+      "allocatedTextures": 9,
+      "ownedAtlasMippedBytes": 6378784
+    }
+  },
+  "resources": {
+    "before": {
+      "warm": [
+        {
+          "time": 93.1,
+          "playing": false,
+          "preset": "fuel-shock",
+          "contextLost": false,
+          "gpu": {
+            "geometries": 1088,
+            "textures": 9,
+            "programs": 505
+          },
+          "worldMeshCount": 1147,
+          "ownerCount": 93
+        },
+        {
+          "time": 93.1,
+          "playing": false,
+          "preset": "fuel-shock",
+          "contextLost": false,
+          "gpu": {
+            "geometries": 1088,
+            "textures": 9,
+            "programs": 505
+          },
+          "worldMeshCount": 1147,
+          "ownerCount": 93
+        },
+        {
+          "time": 93.1,
+          "playing": false,
+          "preset": "fuel-shock",
+          "contextLost": false,
+          "gpu": {
+            "geometries": 1088,
+            "textures": 9,
+            "programs": 505
+          },
+          "worldMeshCount": 1147,
+          "ownerCount": 93
+        }
+      ],
+      "locks": {
+        "resourceOwnership": true
+      }
+    },
+    "after": {
+      "warm": [
+        {
+          "time": 93.1,
+          "playing": false,
+          "preset": "fuel-shock",
+          "contextLost": false,
+          "gpu": {
+            "geometries": 1097,
+            "textures": 9,
+            "programs": 521
+          },
+          "worldMeshCount": 1159,
+          "ownerCount": 105
+        },
+        {
+          "time": 93.1,
+          "playing": false,
+          "preset": "fuel-shock",
+          "contextLost": false,
+          "gpu": {
+            "geometries": 1097,
+            "textures": 9,
+            "programs": 521
+          },
+          "worldMeshCount": 1159,
+          "ownerCount": 105
+        },
+        {
+          "time": 93.1,
+          "playing": false,
+          "preset": "fuel-shock",
+          "contextLost": false,
+          "gpu": {
+            "geometries": 1097,
+            "textures": 9,
+            "programs": 521
+          },
+          "worldMeshCount": 1159,
+          "ownerCount": 105
+        }
+      ],
+      "locks": {
+        "resourceOwnership": true
+      },
+      "recovery": {
+        "lostTime": 93.36666666666665,
+        "restoredTime": 93.36666666666665,
+        "preset": "west-bluff-creek",
+        "startedPaused": true,
+        "resumed": true,
+        "postRestore": {
+          "time": 93.1,
+          "playing": false,
+          "preset": "fuel-shock",
+          "contextLost": false,
+          "gpu": {
+            "geometries": 1062,
+            "textures": 9,
+            "programs": 517
+          },
+          "worldMeshCount": 1159
+        },
+        "postRestoreStable": true,
+        "ownerCount": 105
+      }
+    },
+    "expectedAtlasByteGrowth": 2097144,
+    "linkedProgramGrowth": 16,
+    "textureCountGrowth": 0
+  },
+  "preservation": {
+    "presets": [
+      ["overview", "Overview"],
+      ["harbor", "Harbor"],
+      ["industrial", "Industrial"],
+      ["radar-hill", "Radar Hill"],
+      ["corridor", "Convoy corridor"],
+      ["beachhead", "Beach inland"],
+      ["beach-offshore", "Beach offshore"],
+      ["wasp", "Wasp"],
+      ["talwar", "Talwar"],
+      ["molniya", "Molniya"],
+      ["fuel-storage", "Fuel storage"],
+      ["ammunition", "Ammunition"],
+      ["search-radar", "Search radar"],
+      ["btr", "BTR focus"],
+      ["t72", "T-72 focus"],
+      ["support-convoy", "Support convoy"],
+      ["secondary-pantsir", "Pantsir 02"],
+      ["lcac-west", "LCAC 01"],
+      ["lcac-east", "LCAC 02"],
+      ["lav-west", "LAV west"],
+      ["lav-east", "LAV east"],
+      ["f35-01", "F-35B 01"],
+      ["f35-02", "F-35B 02"],
+      ["su30", "Air reinforcement"],
+      ["inspection-bay", "Inspection bay"],
+      ["shore-break", "Shore break"],
+      ["fuel-shock", "Fuel shock (T+92)"],
+      ["service-courtyard", "Service courtyard"],
+      ["west-bluff-creek", "West Bluff Creek"]
+    ],
+    "originalCameraTransformSamples": 162,
+    "eventCount": 51,
+    "contactCheckpointsSeconds": [14, 58, 111, 124.9, 125.4, 165, 180, 7200],
+    "matchedMountedConvoyWheels": 288,
+    "matchedMountedLAVWheels": 512,
+    "matchedMountedLCACRamps": 16,
+    "worldSHA256": [
+      [14, "dcc00a3de14ce121f49fc893889dc148a51350f5633ce2c2fadbd2e37463688a"],
+      [58, "2c15f3a0e99298c33233466baab5b5810dfac3ee45638ddc5795503c43ec2f6d"],
+      [111, "2b14277ebb50c76f6c077eab70a8ff58a04b25c4719f50a4b1cfccd76611daa3"],
+      [124.9, "fe574f31c1818fa6d2c4749503eed24059adc0c8893fe19c21aeb5e3353443d6"],
+      [125.4, "6154222c83213dc6892a2ea140a94f352b0cf6c654657806178e758a81d92d5e"],
+      [165, "77fc800ce97dc05d50358f1dec150b57adf57e67f41e9a7bdf8ce95011579da2"],
+      [180, "f8f26c8ebdf08bbfe8136b2852d0515adadce0488ac52663073c3664ebb6794e"],
+      [7200, "646a409084308fe0068d2f33f734ba4ab54ea7d9487f8d7137bc4643017097c4"]
+    ],
+    "bridgeSectionsM": [
+      [38.701343929096325, 40.901344299316406],
+      [39.70274639345996, 40.901344299316406],
+      [39.27875864774036, 40.901344299316406]
+    ],
+    "landingSupport": [
+      [4300, -2920, 4.491520404815674, 4.491520404815674],
+      [4310, -3010, 4.546499252319336, 4.546499252319336],
+      [5450, -2860, 3.332946300506592, 3.332946300506592],
+      [5458, -2890, 0.5832775235176086, 0.5832775235176086],
+      [5570, -2660, 13.989075805932886, 13.509075927734386]
+    ],
+    "fixturePins": {
+      "stage7cConstructionPreservation.json": "8fd42db977266f73474c3b5170e7eac8a4d1343cf043de1e9702631d42aef7f8",
+      "stage7cPresentationPreservation.json": "b9b2edaa99a7a2ad8cea44e9e643be0e478c8edeb7d034cadc7aa2caed1e0df3"
+    }
+  },
+  "creek": {
+    "heightAndCrossingSamples": 112,
+    "centerLineSamples": 556,
+    "minWetDepthM": 0.3787999153137207,
+    "maxRayVsQueryErrorM": 6.023136138288976e-6,
+    "terrainVertexCount": 621585,
+    "waterFaces": 464,
+    "outletRays": [
+      [-2977, -0.5495122420451821, -0.09652173891663551, -0.11999999731779099],
+      [-2978, -0.5717561119627135, -0.10826086811721325, -0.11999999731779099],
+      [-2979, -0.593999981880188, -0.11999999731779099, -0.11999999731779099],
+      [-2980, null, -0.1469999998807907, -0.11999999731779099],
+      [-2981, null, -0.17400000095369705, -0.11999999731779099],
+      [-2983, null, -0.2280000030994529, -0.11999999731779099],
+      [-2985, null, -0.28200000524520874, -0.11999999731779099]
+    ],
+    "perimeterAndLandingGrids": {
+      "samples": 1838,
+      "maxHeightDifference": {
+        "x": 2725,
+        "z": -2958.75,
+        "heightDifference": 0,
+        "insideOutsideDifference": -7.527881429325589e-9
+      },
+      "maxInsideOutsideDifference": {
+        "x": 2950,
+        "z": -2400,
+        "heightDifference": 0,
+        "insideOutsideDifference": -2.7832304652974926e-5
+      },
+      "anchors": {
+        "before": [
+          {
+            "x": 2450,
+            "z": 3650,
+            "control": 108,
+            "map": 108,
+            "presented": 113.6842105263158
+          },
+          {
+            "x": 3300,
+            "z": 4480,
+            "control": 184,
+            "map": 184,
+            "presented": 184
+          },
+          {
+            "x": 3700,
+            "z": 4180,
+            "control": 220,
+            "map": 209.35,
+            "presented": 209.35
+          },
+          {
+            "x": 4325,
+            "z": 4000,
+            "control": 195,
+            "map": 194.35,
+            "presented": 194.35
+          },
+          {
+            "x": 4050,
+            "z": 2850,
+            "control": 126,
+            "map": 126,
+            "presented": 126
+          },
+          {
+            "x": 5050,
+            "z": 3200,
+            "control": 96,
+            "map": 96,
+            "presented": 107.36842105263158
+          }
+        ],
+        "after": [
+          {
+            "x": 2450,
+            "z": 3650,
+            "control": 108,
+            "map": 108,
+            "presented": 113.6842105263158
+          },
+          {
+            "x": 3300,
+            "z": 4480,
+            "control": 184,
+            "map": 184,
+            "presented": 184
+          },
+          {
+            "x": 3700,
+            "z": 4180,
+            "control": 220,
+            "map": 209.35,
+            "presented": 209.35
+          },
+          {
+            "x": 4325,
+            "z": 4000,
+            "control": 195,
+            "map": 194.35,
+            "presented": 194.35
+          },
+          {
+            "x": 4050,
+            "z": 2850,
+            "control": 126,
+            "map": 126,
+            "presented": 126
+          },
+          {
+            "x": 5050,
+            "z": 3200,
+            "control": 96,
+            "map": 96,
+            "presented": 107.36842105263158
+          }
+        ]
+      },
+      "landingGrids": {
+        "before": [8400, "a3ad6dc50ed0d679f281e22986d57337e16d878d4929b0b0368fc1519e5dc99d"],
+        "after": [8400, "a3ad6dc50ed0d679f281e22986d57337e16d878d4929b0b0368fc1519e5dc99d"]
+      }
+    }
+  },
+  "mountedSupports": {
+    "roots": [
+      {
+        "name": "10a-creek-tree",
+        "count": 17,
+        "minGap": -0.09368904351082818,
+        "maxGap": -0.023996692165016764,
+        "castShadow": true
+      },
+      {
+        "name": "10a-creek-grass",
+        "count": 46,
+        "minGap": -0.15224682902084297,
+        "maxGap": -0.02398252752808494,
+        "castShadow": false
+      },
+      {
+        "name": "10a-creek-scrub",
+        "count": 74,
+        "minGap": -0.041254563385895615,
+        "maxGap": -0.023964717091272014,
+        "castShadow": false
+      },
+      {
+        "name": "10a-creek-stone",
+        "count": 112,
+        "minGap": -0.08064003120319996,
+        "maxGap": -0.06497330360247533,
+        "castShadow": false
+      },
+      {
+        "name": "10a-creek-reed",
+        "count": 166,
+        "minGap": -0.11580952335984396,
+        "maxGap": -0.023938249535017775,
+        "castShadow": false
+      },
+      {
+        "name": "10a-verge-grass",
+        "count": 156,
+        "minGap": -0.026832660946645603,
+        "maxGap": -0.0239953717904271,
+        "castShadow": false
+      },
+      {
+        "name": "10a-verge-scrub",
+        "count": 26,
+        "minGap": -0.024007213433925756,
+        "maxGap": -0.023996981102335724,
+        "castShadow": false
+      },
+      {
+        "name": "10a-verge-stone",
+        "count": 90,
+        "minGap": -0.07279345293719786,
+        "maxGap": -0.06499587075906987,
+        "castShadow": false
+      },
+      {
+        "name": "10a-hill-tree",
+        "count": 16,
+        "minGap": -0.0240073874519382,
+        "maxGap": -0.023992373567438108,
+        "castShadow": true
+      },
+      {
+        "name": "10a-hill-grass",
+        "count": 48,
+        "minGap": -0.03447103917702066,
+        "maxGap": -0.02391764079402492,
+        "castShadow": false
+      },
+      {
+        "name": "10a-hill-scrub",
+        "count": 83,
+        "minGap": -0.026951965205711303,
+        "maxGap": -0.02398229084840864,
+        "castShadow": false
+      },
+      {
+        "name": "10a-hill-stone",
+        "count": 18,
+        "minGap": -0.28248119332812394,
+        "maxGap": -0.06496376307248397,
+        "castShadow": true
+      }
+    ],
+    "buildings": [
+      {
+        "name": "gate office",
+        "minPenetration": 0.2600155394659964,
+        "minPlinth": 0.220015768347821
+      },
+      {
+        "name": "mess hall",
+        "minPenetration": 0.26007139226061327,
+        "minPlinth": 0.2200712502691431
+      },
+      {
+        "name": "repair bay",
+        "minPenetration": 0.26010211327871957,
+        "minPlinth": 0.2201014520645117
+      },
+      {
+        "name": "accommodation and washroom",
+        "minPenetration": 0.26004437007378556,
+        "minPlinth": 0.22001542337733326
+      },
+      {
+        "name": "utility pad",
+        "minPenetration": 0.2600341459697688,
+        "minPlinth": 0.22001410455703763
+      }
+    ],
+    "sight": [],
+    "canopyPostBaseMinusApron": [-0.024999938025644042, -0.024999524207999002],
+    "approachJoints": [
+      {
+        "side": -1,
+        "outerTopMinusGravel": 0.0012256701977655382,
+        "innerTopMinusDeck": 9.899484495257127e-6
+      },
+      {
+        "side": 1,
+        "outerTopMinusGravel": 0.001303023486633137,
+        "innerTopMinusDeck": -9.899484496145305e-6
+      }
+    ]
+  },
+  "runtimeControlReceipts": {
+    "paused": {
+      "8c-fuel-grass": {
+        "instances": 48,
+        "clock": 1.0999999999999943,
+        "wind": 13.099999999999994,
+        "linked": true,
+        "arrival": [0.7093368172645569, 1.527099609375]
+      },
+      "8c-fuel-scrub": {
+        "instances": 24,
+        "clock": 1.0999999999999943,
+        "wind": 13.099999999999994,
+        "linked": true,
+        "arrival": [0.7147841453552246, 1.5053143501281738]
+      },
+      "8c-fuel-upright": {
+        "instances": 2,
+        "clock": 1.0999999999999943,
+        "wind": 13.099999999999994,
+        "linked": true,
+        "arrival": [0.7236708402633667, 1.1858088970184326]
+      },
+      "8c-fuel-wind": {
+        "instances": 4,
+        "clock": 1.0999999999999943,
+        "wind": 13.099999999999994,
+        "linked": true,
+        "arrival": [0.7416478395462036, 1.3420710563659668]
+      }
+    },
+    "settled": {
+      "8c-fuel-grass": {
+        "instances": 48,
+        "clock": 5.05,
+        "wind": 17.099999999999994,
+        "linked": true,
+        "arrival": [0.7093368172645569, 1.527099609375]
+      },
+      "8c-fuel-scrub": {
+        "instances": 24,
+        "clock": 5.05,
+        "wind": 17.099999999999994,
+        "linked": true,
+        "arrival": [0.7147841453552246, 1.5053143501281738]
+      },
+      "8c-fuel-upright": {
+        "instances": 2,
+        "clock": 5.05,
+        "wind": 17.099999999999994,
+        "linked": true,
+        "arrival": [0.7236708402633667, 1.1858088970184326]
+      },
+      "8c-fuel-wind": {
+        "instances": 4,
+        "clock": 5.05,
+        "wind": 17.099999999999994,
+        "linked": true,
+        "arrival": [0.7416478395462036, 1.3420710563659668]
+      }
+    },
+    "live": {
+      "8c-fuel-grass": {
+        "instances": 48,
+        "clock": 5.05,
+        "wind": 13.033333333333331,
+        "linked": true,
+        "arrival": [0.7093368172645569, 1.527099609375]
+      },
+      "8c-fuel-scrub": {
+        "instances": 24,
+        "clock": 5.05,
+        "wind": 13.033333333333331,
+        "linked": true,
+        "arrival": [0.7147841453552246, 1.5053143501281738]
+      },
+      "8c-fuel-upright": {
+        "instances": 2,
+        "clock": 5.05,
+        "wind": 13.033333333333331,
+        "linked": true,
+        "arrival": [0.7236708402633667, 1.1858088970184326]
+      },
+      "8c-fuel-wind": {
+        "instances": 4,
+        "clock": 5.05,
+        "wind": 13.033333333333331,
+        "linked": true,
+        "arrival": [0.7416478395462036, 1.3420710563659668]
+      }
+    },
+    "guides": ["wasp", "f35-01", "f35-02", "radar-hill", "inspection-bay", "support-convoy", "fuel-shock", "ammunition", "shore-break", "lav-east", "lcac-east"],
+    "labels": ["T+00:53Inspection bay passSix convoy trucks pass the roadside bay", "T+01:30Fuel shockThe T+92 front reaches two groups of trees", "T+02:32Shore breakThe crest breaks beside the east landing craft", "T+02:44LAV deploymentThe lead east LAV rolls down the bow ramp"],
+    "presets": 29
+  },
+  "creekAndHabitatClocks": {
+    "paused": {
+      "time": 154,
+      "tree": {
+        "time": 34,
+        "linked": true,
+        "bend": true,
+        "normals": true
+      },
+      "depth": {
+        "time": 34,
+        "linked": true,
+        "bend": true,
+        "normals": false
+      },
+      "reed": {
+        "time": 34,
+        "linked": true,
+        "bend": true,
+        "normals": true
+      },
+      "water": {
+        "time": 34,
+        "linked": true,
+        "bend": false,
+        "normals": false
+      }
+    },
+    "moved": {
+      "time": 154.5,
+      "tree": {
+        "time": 34.5,
+        "linked": true,
+        "bend": true,
+        "normals": true
+      },
+      "depth": {
+        "time": 34.5,
+        "linked": true,
+        "bend": true,
+        "normals": false
+      },
+      "reed": {
+        "time": 34.5,
+        "linked": true,
+        "bend": true,
+        "normals": true
+      },
+      "water": {
+        "time": 34.5,
+        "linked": true,
+        "bend": false,
+        "normals": false
+      }
+    },
+    "native": {
+      "time": 154.29999999999998,
+      "tree": {
+        "time": 34.29999999999998,
+        "linked": true,
+        "bend": true,
+        "normals": true
+      },
+      "depth": {
+        "time": 34.29999999999998,
+        "linked": true,
+        "bend": true,
+        "normals": false
+      },
+      "reed": {
+        "time": 34.29999999999998,
+        "linked": true,
+        "bend": true,
+        "normals": true
+      },
+      "water": {
+        "time": 34.29999999999998,
+        "linked": true,
+        "bend": false,
+        "normals": false
+      }
+    },
+    "preciseReturn": true
+  },
+  "sightAndFuelClearance": {
+    "rows": [
+      {
+        "id": "radar",
+        "eye": [3800, 1500, 2050],
+        "checks": [
+          {
+            "subject": "radar_search_site",
+            "target": [3550, 215, 4150],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "radar_tracking_site",
+            "target": [4325, 200, 4000],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "sam_platform_01",
+            "target": [3050, 176, 3375],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "sam_platform_02",
+            "target": [3425, 192, 3450],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "sam_platform_03",
+            "target": [3550, 176, 3150],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "sam_platform_04",
+            "target": [3200, 159, 3025],
+            "added": null,
+            "groundHit": null
+          }
+        ]
+      },
+      {
+        "id": "junction",
+        "eye": [5050, 59, 395],
+        "checks": [
+          {
+            "subject": "defender_support_fire_01",
+            "target": [5013.617497730137, 46.297793831138684, 437.26810708189157],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "defender_support_engineering_01",
+            "target": [5046.311662820106, 45.89507198409226, 446.3499178678844],
+            "added": null,
+            "groundHit": null
+          }
+        ]
+      },
+      {
+        "id": "bay",
+        "eye": [4397.230313581159, 49.36963547700951, 209.87631869817645],
+        "checks": [
+          {
+            "subject": "defender_support_recovery_01",
+            "target": [4371.728169994396, 47.09791592129094, 212.817375430247],
+            "added": null,
+            "groundHit": null
+          }
+        ]
+      },
+      {
+        "id": "approach",
+        "eye": [3436.547642594855, 181.6625139537633, 69.5601077714633],
+        "checks": [
+          {
+            "subject": "defender_support_fire_01",
+            "target": [3300.0684967991015, 48.645098136412734, -215.76063292670102],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "defender_support_engineering_01",
+            "target": [3329.746614220267, 48.04663866767081, -203.48158904545414],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "defender_support_recovery_01",
+            "target": [3359.5510997639726, 47.35811755863162, -190.49832085593545],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "defender_support_fire_02",
+            "target": [3389.975535457485, 46.788305212333476, -178.06779187155385],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "defender_support_logistics_01",
+            "target": [3420.441110418415, 46.51819294245642, -164.91467302282493],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "defender_support_logistics_02",
+            "target": [3451.333920105021, 46.5187312050748, -152.0699283768452],
+            "added": null,
+            "groundHit": null
+          }
+        ]
+      },
+      {
+        "id": "bridge",
+        "eye": [3235, 81.99999999999997, -410.99999999999994],
+        "checks": [
+          {
+            "subject": "deck",
+            "target": [3100, 41.3, -300],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "west approach",
+            "target": [3070, 42.2, -311],
+            "added": null,
+            "groundHit": null
+          }
+        ]
+      },
+      {
+        "id": "fuel-near",
+        "eye": [-549, 58.000000000000014, 1709],
+        "checks": [
+          {
+            "subject": "near-upright",
+            "target": [-495.5, 43.5114912827401, 1805.7],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "near-wind",
+            "target": [-473, 43.02454828793174, 1804.9],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "far-upright",
+            "target": [-217, 43.90781636982368, 1806.6],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "far-wind",
+            "target": [-196, 43.65854089358774, 1806.4],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "middle-shelter-tree",
+            "target": [-368, 42.5911569667549, 1806.6],
+            "added": null,
+            "groundHit": null
+          },
+          {
+            "subject": "far-lee-tree",
+            "target": [-152, 41.908147076223386, 1806.6],
+            "added": null,
+            "groundHit": null
+          }
+        ]
+      },
+      {
+        "id": "landing",
+        "eye": [5480.6952224905235, 18.070762628417697, -2849.70170812369],
+        "checks": [
+          {
+            "subject": "east ramp",
+            "target": [5450, 6.2675175197788935, -2860],
+            "added": null,
+            "groundHit": null
+          }
+        ]
+      }
+    ],
+    "clear": {
+      "groups": [
+        {
+          "kind": "grass",
+          "count": 48,
+          "maxGap": -0.09999677657216921,
+          "minRoad": 496.59316826869843,
+          "minBerm": 4.0174802190134145,
+          "minBounds": 0.004789976502777904,
+          "maxTip": 1.4303737878799438,
+          "overlappingSweeps": 0
+        },
+        {
+          "kind": "scrub",
+          "count": 24,
+          "maxGap": -0.09812000846519453,
+          "minRoad": 497.28421990538266,
+          "minBerm": 2.637816055239629,
+          "minBounds": 0.003678000468411824,
+          "maxTip": 1.3068122863769531,
+          "overlappingSweeps": 0
+        },
+        {
+          "kind": "upright",
+          "count": 2,
+          "maxGap": -0.09101808636662412,
+          "minRoad": 493.837311848087,
+          "minBerm": 0.8688416801169042,
+          "minBounds": 0.015557224140756887,
+          "maxTip": 3.913569927215576,
+          "overlappingSweeps": 0
+        },
+        {
+          "kind": "wind",
+          "count": 4,
+          "maxGap": -0.09147476510970165,
+          "minRoad": 493.2528434406622,
+          "minBerm": 1.5198209393547537,
+          "minBounds": 0.04261964157810638,
+          "maxTip": 3.55800461769104,
+          "overlappingSweeps": 0
+        }
+      ],
+      "water": {
+        "wetPoints": 417,
+        "minWetDepth": 0.12225784212876079,
+        "bankPoints": 278,
+        "minBankAboveWater": 0.06609069146556834
+      },
+      "flags": {
+        "referenceAssets": 0
+      }
+    }
+  },
+  "shortViewport": [
+    {
+      "pose": {
+        "time": 52,
+        "preset": "service-courtyard",
+        "group": "Environment details",
+        "guide": false,
+        "position": [-3045.4011627906975, 36.58720930232557, 4305.5],
+        "fov": 32.77353982070412,
+        "viewport": [1024, 430],
+        "rect": [645.453125, 23.25, 835.453125, 59.25],
+        "panel": [316, 418],
+        "target": [-3071, 14, 4435]
+      },
+      "orbit": {
+        "position": [-2998.968055323854, 56.4313223806548, 4330.37345309274],
+        "time": 52,
+        "preset": "service-courtyard"
+      }
+    },
+    {
+      "pose": {
+        "time": 154,
+        "preset": "west-bluff-creek",
+        "group": "Environment details",
+        "guide": false,
+        "position": [2854.0163085551408, 17.372683069181424, -2605.9735437372156],
+        "fov": 32.77353982070412,
+        "viewport": [1024, 430],
+        "rect": [645.453125, 23.25, 835.453125, 59.25],
+        "panel": [316, 418],
+        "target": [2808, 4, -2548]
+      },
+      "orbit": {
+        "position": [2870.8077375769967, 28.628373019823933, -2581.2549608602544],
+        "time": 154,
+        "preset": "west-bluff-creek"
+      }
+    }
+  ],
+  "plainViewer": {
+    "state": {
+      "choices": 29,
+      "canvas": [1280, 720],
+      "probe": false,
+      "review": false,
+      "saltline": 0
+    },
+    "errors": []
+  },
+  "fileSHA256": {
+    "comparison-contract.json": "858db83b465969929501b14294938a79500609c28e4a3e6b808ee6f8b1a0c1af",
+    "convoy-paired.mp4": "73c747be9a732acd6a1f8e1ca3978838b7f3cb290e398a9471359e78b555f358",
+    "creek-paired.mp4": "b8b2a1431c2dc895ab9c5b9c4dc742ec4ed17be6eadf375381025a9e0d8deda5",
+    "fuel-paired.mp4": "43375c03d75d4160422520da5d00975d79431d7e350913c467824b24a46e4b41",
+    "guide-paired.mp4": "14e3b46041e51261ddec94ddb55825714bef415dc23501412a1edc395dab3565",
+    "inspection-contract.json": "5ca7871e4bd09e4f37cac85165c66d41b64c7d3224a474a9d225f54758d87b48",
+    "media.json": "1d09d527cb24b75a137667e685f3e79437b0e90a64ec87a9762df48cdb2a4cb4",
+    "stills/aftermath.jpg": "c933419ca8d6bb5dfbc220525fc502ba78afb603d264482e9dae1fb40d169b31",
+    "stills/approach.jpg": "148505ca21102bce6628c5a2d4ecf4d2f1619e306af8869f0a6834db894921cf",
+    "stills/apron.jpg": "23d96b1f1821caf0d55e87152b80a467538546fb07efd5c0bdd26b7ac1257705",
+    "stills/bay.jpg": "c50a066f052cf3f22506834abcb8904303f4567cf9e95dfd50e99205011fce2a",
+    "stills/bridge.jpg": "84ee37dab77c91ab8087ca398568cbcefea8fd189859437f7b86b1b380b7df22",
+    "stills/channel.jpg": "89133e66459cc0d2c8fe93dfdfe3bf709da2c32d5599c8678d2b3da334041c80",
+    "stills/courtyard.jpg": "bcb67c4bcfc51cffc962da17b640707fb098c11051963f743265e97e01c5147d",
+    "stills/endpoint.jpg": "bd30ca50253dad63ea5fd631fb11c9dbf397e454097c73d7fb33140b5d0fbe29",
+    "stills/foothills.jpg": "eb4ad010a389fa29e5796c48cf8ff2fe6a3159b98223bc1daacf8a984af3f645",
+    "stills/fuel-before.jpg": "43f9239040e64daa57c5f82de6e98e02fec52cb9db721f43c29ff87b259ac76a",
+    "stills/fuel-far.jpg": "eada9ba282b498c5079e8e7e912f8a46d6a48f49cd152c7d562142dbb2dbbce0",
+    "stills/fuel-middle.jpg": "9554de17d5ddbcb46cc80843590f4829a8cf754f5b6a673a4eaaf68252b05df4",
+    "stills/fuel-near.jpg": "0dcb8424d56b763c930e10fdea167c3d789c77847988668bd809ea37b824932b",
+    "stills/fuel-settled.jpg": "d32f4fcc145cf24e0d817b4a4a4392b5df293a33c1288cfcc956973c03b47d4b",
+    "stills/gauge.jpg": "2ff0d0a975c357a1d9355002b38e6f3d98cfa9d89eb803a6c8c8a9fec5a546f7",
+    "stills/harbor.jpg": "b40be2f124d789f7134ef994251cff35c09e788a8532fb9773ea2e59fd4d6b79",
+    "stills/hill-low.jpg": "6c48c1e2a0d0bb5fa48131536bf6d36b6d3fac3e94e236b25713ceabdd2a04a7",
+    "stills/junction.jpg": "9543754347275c970caf9c9186b32e8e3dbf88d2bb14be672b65cbd9bcdc741f",
+    "stills/landing.jpg": "237bf5e6060eeeeabc5b510a056b0e211d91b2e598e1a1a034d38939a5baf5e0",
+    "stills/lined-outfall.jpg": "5eb9796d81cca4d990e22565e9e8e31c44152ae9f04da3ad4dfa775568311c01",
+    "stills/outlet.jpg": "fc03e4c1c7b8134bd273a67f4696d71290160edae762ba4ebc2fc9f6121e3b20",
+    "stills/rack-damaged.jpg": "aacd29daada54111ab9b09bb8bb80bc11701284f9284059c55632bd074a74eac",
+    "stills/rack-intact.jpg": "90802fd325761014026be285e73123afb9d36567af26ff98fcac555f5210a537",
+    "stills/radar.jpg": "2a4df6ef5e11921be61d4a5a7502833fa07738d11b8c1fad335d6c704bc0e699",
+    "stills/service-access.jpg": "5388cd786eac4f533d2521cdbe2c31ac7629bef4c42759a087043549ce154439",
+    "stills/service-low.jpg": "f2bb41b5993e91db2e3f32976065e5d27853030ff500c456f872ecf9e5381f48",
+    "stills/service-utilities.jpg": "e503222f35c591be6ce804ff4a7efe156dd519827a485fc10b24228972320c90",
+    "stills/short-service-courtyard.jpg": "7df433e3c92533a25dcf14118541a6b4b00cd157193c4326259cda9501a0839d",
+    "stills/short-west-bluff-creek.jpg": "fbd7d8dc57f49d2d1d5fcc0b80475d872b55867926cec5c6b162f77d78f7d5bc",
+    "stills/upper.jpg": "2f763cb8f3247be467864fb2628af3c09c994b0e163758899960abc8f9535bee",
+    "stills/verge.jpg": "7c611aacebac8fb310e84e6cba6ba72e26efce92201d0c3b985ed7b6387caae2"
+  }
+}

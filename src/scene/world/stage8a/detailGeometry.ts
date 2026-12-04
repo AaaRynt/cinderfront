@@ -1,12 +1,13 @@
-import { BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, IcosahedronGeometry, LatheGeometry, PlaneGeometry, Quaternion, TorusGeometry, Vector2, Vector3 } from 'three'
+import { BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, IcosahedronGeometry, PlaneGeometry, Quaternion, TorusGeometry, Vector3 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 import type { DetailKind } from './detailLayout'
 
 import { createGrassGeometry, createRockGeometry, createScrubGeometry, createTreeGeometry, type TreeForm } from '../landscape/landscapeGeometry'
 import { createDeterministicRandom } from '../stage2/environment/seededLayout'
+import { drumGeometry, usedTireGeometry } from '../stage10b/propShapes'
 
-function colored(source: BufferGeometry, tint: string | ((x: number, y: number, z: number) => Color)) {
+function colored(source: BufferGeometry, tint: string | ((x: number, y: number, z: number) => Color), keepUv = false) {
   const geometry = source.index ? source.toNonIndexed() : source
   if (source !== geometry) source.dispose()
   const p = geometry.getAttribute('position')
@@ -16,7 +17,7 @@ function colored(source: BufferGeometry, tint: string | ((x: number, y: number, 
     const c = typeof tint === 'function' ? tint(p.getX(i), p.getY(i), p.getZ(i)) : solid!
     colors.push(c.r, c.g, c.b)
   }
-  geometry.deleteAttribute('uv')
+  if (!keepUv) geometry.deleteAttribute('uv')
   geometry.setAttribute('color', new Float32BufferAttribute(colors, 3))
   return geometry
 }
@@ -36,38 +37,6 @@ function brace(a: Vector3, b: Vector3, width: number, tint: string) {
   const center = a.clone().lerp(b, 0.5)
   const rotation = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), direction.clone().normalize())
   return colored(new BoxGeometry(width, direction.length(), width).applyQuaternion(rotation).translate(center.x, center.y, center.z), tint)
-}
-
-/** Crown lobes follow the existing branch tips. The original open sprays break
- * the edges of the denser, low-poly foliage. Roots and crown fit as one batch. */
-function fullerTree(form: TreeForm, variant: number) {
-  const { wood, leaves } = createTreeGeometry(form, variant)
-  const random = createDeterministicRandom(`8a:canopy:${form}`)
-  const leaf = leaves.getAttribute('position')
-  const parts = [wood, leaves]
-  const shades = ['#687655', '#7a8259', '#8c9067', '#9c9e73']
-  for (let i = 0; i < leaf.count; i += 18) {
-    const center = new Vector3()
-    for (let j = i; j < i + 18; j++) center.add(new Vector3().fromBufferAttribute(leaf, j))
-    center.multiplyScalar(1 / 18)
-    const lobe = new IcosahedronGeometry(1, i % 54 === 0 ? 0 : 1)
-    const p = lobe.getAttribute('position')
-    const phase = random() * 8
-    for (let v = 0; v < p.count; v++) {
-      const x = p.getX(v),
-        y = p.getY(v),
-        z = p.getZ(v)
-      const r = 1 + 0.23 * Math.sin(9 * x + 4 * z + phase) * Math.cos(5 * y - 4 * z)
-      p.setXYZ(v, x * r, y * r, z * r)
-    }
-    const radius = 0.102 + random() * 0.088
-    lobe.scale(radius * (form === 'wind' ? 1.55 : 1.08), radius * (0.43 + random() * 0.36), radius)
-    lobe.rotateY(random() * 2)
-    lobe.translate(center.x, center.y + 0.016, center.z)
-    lobe.computeVertexNormals()
-    parts.push(colored(lobe, (_x, y) => new Color(shades[Math.min(3, Math.max(0, Math.floor(((y - center.y) / radius) * 2 + 1.8)))]!)))
-  }
-  return join(parts)
 }
 
 function shelter() {
@@ -111,37 +80,16 @@ function shelter() {
 }
 
 function oilDrum() {
-  const profile = [
-    [0, 0],
-    [0.25, 0],
-    [0.28, 0.018],
-    [0.28, 0.054],
-    [0.265, 0.065],
-    [0.266, 0.27],
-    [0.288, 0.29],
-    [0.287, 0.328],
-    [0.266, 0.349],
-    [0.266, 0.582],
-    [0.288, 0.603],
-    [0.287, 0.637],
-    [0.266, 0.66],
-    [0.266, 0.834],
-    [0.282, 0.845],
-    [0.282, 0.884],
-    [0.255, 0.884],
-    [0.244, 0.862],
-    [0, 0.862],
-  ]
-  const steel = new Color('#969087')
-  const rust = new Color('#8d5236')
-  const cylinder = colored(
-    new LatheGeometry(
-      profile.map(([x, y]) => new Vector2(x, y)),
-      14,
-    ),
-    (x, y, z) => steel.clone().lerp(rust, 0.44 + 0.33 * Math.sin(x * 10 + z * 9 + y * 16) ** 2 + 0.13 * Math.cos(y * 29)),
+  const steel = new Color('#979589')
+  const rust = new Color('#966849')
+  return colored(
+    drumGeometry().scale(0.6, 0.878, 0.6).translate(0, 0.439, 0),
+    (x, y, z) => {
+      const seams = Math.max(0, Math.cos(y * 27.6))
+      return steel.clone().lerp(rust, 0.28 + 0.41 * seams + 0.22 * Math.sin(x * 31 + z * 16 + y * 8) ** 2)
+    },
+    true,
   )
-  return join([cylinder, box(0.13, 0.87, 0, 0.06, 0.024, 0.065, '#57463b')])
 }
 
 export const SIGN_PANELS = {
@@ -160,7 +108,7 @@ export function createSignFace(site: keyof typeof SIGN_PANELS) {
   // Face the road. The second image occupies the lower half of the atlas.
   const face = new PlaneGeometry(w - 0.025, h - 0.025)
   const uv = face.getAttribute('uv')
-  for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) * 0.5 + (site === 'corridor' ? 0.5 : 0))
+  for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) * 0.25 + (site === 'corridor' ? 0.75 : 0.5))
   return face.rotateY(Math.PI).rotateZ(0.018).translate(0, y, z)
 }
 
@@ -177,13 +125,14 @@ function footing() {
 }
 
 export function createDetailPlantGeometry(kind: 'grass' | 'scrub' | TreeForm) {
-  if (kind === 'grass') return join([createGrassGeometry(0), createGrassGeometry(1).rotateY(1.4).scale(0.76, 0.73, 0.76)])
-  if (kind === 'scrub') return join([createScrubGeometry(1), createScrubGeometry(0).scale(0.76, 0.74, 0.76).rotateY(0.84)])
-  return fullerTree(kind, kind === 'upright' ? 0 : 1)
+  if (kind === 'grass') return createGrassGeometry(0)
+  if (kind === 'scrub') return createScrubGeometry(1)
+  const { wood, leaves } = createTreeGeometry(kind, kind === 'upright' ? 0 : 1)
+  return join([wood, leaves])
 }
 
 export function createDetailGeometries(): Record<DetailKind, BufferGeometry> {
-  const tire = new TorusGeometry(0.37, 0.102, 7, 20).rotateX(Math.PI * 0.5).scale(1, 1.24, 1)
+  const tire = usedTireGeometry()
   return {
     grass: createDetailPlantGeometry('grass'),
     scrub: createDetailPlantGeometry('scrub'),
@@ -193,7 +142,7 @@ export function createDetailGeometries(): Record<DetailKind, BufferGeometry> {
     wind: createDetailPlantGeometry('wind'),
     shelter: shelter(),
     drum: oilDrum(),
-    tire: colored(tire, (x, y, z) => new Color('#353531').multiplyScalar(0.79 + 0.19 * Math.cos(20 * Math.atan2(z, x)) ** 2 + y * 0.65)),
+    tire: colored(tire, (x, y, z) => new Color('#4b4943').multiplyScalar(0.78 + 0.2 * Math.cos(9 * Math.atan2(z, x)) ** 2 + y * 0.57), true),
     'wash-sign': signBack('corridor'),
     'route-sign': signBack('beach'),
     remnant: footing(),

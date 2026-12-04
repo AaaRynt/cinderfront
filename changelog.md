@@ -409,3 +409,9 @@ The paired 1× opening and 14 fixed poses show both departures. The mounted supp
 Shaped the Radar Hill spurs and foothills, cut West Bluff Creek into the mainland, and fitted its banks, inspection deck and sea outlet. The convoy now passes a maintained junction, a disused inspection bay and a scoured dry wash. A gate office, mess hall and repair bays share the harbor maintenance apron. Five new verge patches extend the T+92 vegetation response.
 
 Twenty-two matched views and four native 1× clips document the changes. All 288 sampled wheel contacts matched Stage 9D. Median readiness rose from 4.48 to 4.79 s, and warm frame P95 stayed at or below 17.3 ms across terrain, convoy and fuel views. Both fixture pins, 825 tests, both no-emit TypeScript checks, lint and whitespace checks passed. [Stage 10A acceptance and evidence](STAGE10A_ACCEPTANCE.md)
+
+## Stage 10B — Procedural Materials, Vegetation, and Base Detail (2026-12-04)
+
+Refined pavement, exposed rock, creek margins and building finishes. Added tapered tree forms, rooted wind motion, courtyard trim and equipment, and a quarters and washroom block with a nearby utility pad. Updated the convoy signs, drums and tires. Added Service courtyard and West Bluff Creek to Environment details.
+
+The 29 paired views and four native 1× clips show the changes. All 288 convoy and 512 LAV wheel samples match Stage 10A. Median readiness measured 4.49 s before and 4.75 s after. Warm frame P95 stayed at or below 17.7 ms. Native graphics recovery and both fixture pins passed. 831 tests passed with the reference manifests. Both no-emit checks, lint, formatting and whitespace checks passed. [Stage 10B acceptance and evidence](STAGE10B_ACCEPTANCE.md)

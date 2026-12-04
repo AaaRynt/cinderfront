@@ -131,13 +131,20 @@ describe('local motion envelopes', () => {
     const surface = applyLocalWind(new MeshStandardMaterial(), 'wind', clock)
     const depth = applyLocalWind(new MeshDepthMaterial(), 'wind', clock)
     const compile = (material: MeshDepthMaterial | MeshStandardMaterial) => {
-      const input = { uniforms: {}, vertexShader: '#include <common>\n#include <begin_vertex>' } as Parameters<typeof material.onBeforeCompile>[0]
+      const input = { uniforms: {}, vertexShader: '#include <common>\n#include <beginnormal_vertex>\n#include <begin_vertex>' } as Parameters<typeof material.onBeforeCompile>[0]
       material.onBeforeCompile(input, {} as Parameters<typeof material.onBeforeCompile>[1])
       return input
     }
     const visibleShader = compile(surface)
     const depthShader = compile(depth)
-    expect(visibleShader.vertexShader).toEqual(depthShader.vertexShader)
+    const positionCode = 'transformed += windInverse * vec3(drift.x,0.,drift.y) * weight * weight;'
+    for (const shader of [visibleShader, depthShader]) {
+      expect(shader.vertexShader).toContain(positionCode)
+      expect(shader.vertexShader).toContain('windWorld *= instanceMatrix')
+      expect(shader.vertexShader).toContain('windForce * (0.9 + 0.1 * sin(flutterPhase))')
+    }
+    expect(visibleShader.vertexShader).toContain('objectNormal.y -= dot(objectNormal, localShear)')
+    expect(depthShader.vertexShader).not.toContain('objectNormal.y -=')
     expect(visibleShader.uniforms.uLocalMotionTime).toBe(clock)
     expect(depthShader.uniforms.uLocalMotionTime).toBe(clock)
     expect(visibleShader.uniforms.uWindProfile.value.toArray()).toEqual(depthShader.uniforms.uWindProfile.value.toArray())

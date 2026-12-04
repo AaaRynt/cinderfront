@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 
-import { withoutWestBluffCreek } from '../../../test/stage10aTerrainReview'
+import { beforeTerrainAndServiceAdditions } from '../../../test/stage10aTerrainReview'
 import { createLandingMainlandGeometry } from '../landing/landingTerrain'
 import { getLandscapeMovementReservations } from '../landscape/landscapeReservations'
 import { getMapTerrainHeight, getTerrainHeight, terrainCreekRows } from '../stage2/terrainModel'
@@ -14,10 +14,10 @@ import { creekBankX, creekSection, CREEK_PATCH, CREEK_CROSSING_Z, CREEK_HEAD_Z, 
 import { crossingParts, harborServiceParts, roadsideParts } from './serviceSites'
 
 describe('West Bluff Creek', () => {
-  it('adds precisely one mapped reach and retains every prior map record', () => {
+  it('matches the mapped reach and retains prior map records outside reviewed additions', () => {
     for (const path of ['assets/map/map-spec.yaml', 'assets/map/map-layout.svg']) {
       const source = readFileSync(path, 'utf8')
-      expect(withoutWestBluffCreek(path, source)).toBe(execFileSync('git', ['show', '9f62001:' + path], { encoding: 'utf8' }))
+      expect(beforeTerrainAndServiceAdditions(path, source)).toBe(execFileSync('git', ['show', '9f62001:' + path], { encoding: 'utf8' }))
       if (path.endsWith('.yaml')) expect(JSON.parse(source.match(/stations_xz_water_halfwidth_m: (\[.*\])/)![1]!)).toEqual(CREEK_STATIONS)
       else for (const [x, z] of CREEK_STATIONS) expect(source).toContain(x + ',' + z)
     }

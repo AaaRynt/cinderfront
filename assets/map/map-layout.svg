@@ -220,6 +220,8 @@
         <g id="jetty_harbor_support_01"><polygon points="-4104,3079 -3974,3439 -3926,3422 -4056,3061" class="facility-dark"/></g>
         <g id="jetty_harbor_support_02"><polygon points="-3764,3026 -3674,3376 -3626,3364 -3716,3014" class="facility-dark"/></g>
         <g id="harbor_maintenance_apron"><polygon points="-4300,4470 -3000,4540 -2870,4230 -4170,4110" class="facility"/></g>
+        <g id="harbor_maintenance_accommodation"><polygon points="-3080.6,4459.3 -3055.4,4459.3 -3055.4,4472.9 -3080.6,4472.9" fill="#3a5c56" stroke="#283c37" stroke-width="2"/></g>
+        <g id="harbor_maintenance_utilities"><polygon points="-3054,4456.5 -3044,4456.5 -3044,4467.5 -3054,4467.5" fill="#738570" stroke="#283c37" stroke-width="2"/></g>
         <g id="harbor_south_service_apron"><polygon points="-3150,2960 -2550,2980 -2450,2650 -3100,2620" fill="#c9c5b8" stroke="#515654" stroke-width="1.2" class="technical"/></g>
         <g id="warehouse_harbor_01"><polygon points="-3975,4395 -3360,4480 -3330,4260 -3945,4175" class="facility"/></g>
         <g id="warehouse_harbor_02"><polygon points="-3110,2685 -2590,2705 -2598,2915 -3118,2895" class="facility"/></g>

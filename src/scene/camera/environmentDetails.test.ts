@@ -36,7 +36,7 @@ describe('environment detail cameras', () => {
         }
       }
       simulationStore.getState().restart()
-      expect(useCameraStore.getState().preset).toBe('fuel-shock')
+      expect(useCameraStore.getState().preset).toBe('west-bluff-creek')
       expect(simulationStore.getState()).toMatchObject({ timeSeconds: 0, isPlaying: false })
     } finally {
       simulationStore.getState().restart()

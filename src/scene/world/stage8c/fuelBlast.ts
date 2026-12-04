@@ -47,23 +47,25 @@ export function fuelBlastEnvelope(age: number, kind: WindKind = 'upright', arriv
   return Math.exp(-REBOUND_DAMPING * reboundAge) * Math.cos(REBOUND_RATE * reboundAge) * (1 - smoothstep01((age - FADE_START_SECONDS) / (FUEL_BLAST_SETTLE_SECONDS - FADE_START_SECONDS)))
 }
 
-const fuelBlastShader = (kind: WindKind) => `
+const fuelBlastShader = `
   uniform float uFuelBlastAge;
+  uniform float uFuelAttack;
+  uniform float uFuelRecovery;
   // World XZ direction, arrival age from the cascade, and peak metres.
   attribute vec4 fuelResponse;
   float fuelBlastEnvelope(float age) {
     if (age <= 0.0 || age >= ${FUEL_BLAST_SETTLE_SECONDS}) return 0.0;
-    if (age < ${FORM_ATTACK[kind]}) return smoothstep(0.0, ${FORM_ATTACK[kind]}, age);
-    float reboundAge = (age - ${FORM_ATTACK[kind]}) * ${FORM_RECOVERY[kind].toFixed(2)} * (1.0 + 0.24 * fuelResponse.z / ${FUEL_SHOCK_DURATION_SECONDS});
+    if (age < uFuelAttack) return smoothstep(0.0, uFuelAttack, age);
+    float reboundAge = (age - uFuelAttack) * uFuelRecovery * (1.0 + 0.24 * fuelResponse.z / ${FUEL_SHOCK_DURATION_SECONDS});
     return exp(-${REBOUND_DAMPING} * reboundAge) * cos(${REBOUND_RATE} * reboundAge) * (1.0 - smoothstep(${FADE_START_SECONDS}, ${FUEL_BLAST_SETTLE_SECONDS}, age));
   }
 `
 
 export function applyFuelBlast<T extends MeshStandardMaterial | MeshDepthMaterial>(material: T, kind: WindKind, windClock: MotionClock, blastClock: MotionClock) {
   return applyLocalWind(material, kind, windClock, {
-    programKey: '10a-fuel-verge-' + kind,
-    uniforms: { uFuelBlastAge: blastClock },
-    declarations: fuelBlastShader(kind),
+    programKey: 'fuel-verge-pulse',
+    uniforms: { uFuelBlastAge: blastClock, uFuelAttack: { value: FORM_ATTACK[kind] }, uFuelRecovery: { value: FORM_RECOVERY[kind] } },
+    declarations: fuelBlastShader,
     worldXZ: 'fuelResponse.xy * (fuelResponse.w * fuelBlastEnvelope(uFuelBlastAge - fuelResponse.z))',
   })
 }

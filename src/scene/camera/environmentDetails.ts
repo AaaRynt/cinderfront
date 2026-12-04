@@ -8,6 +8,8 @@ export const ENVIRONMENT_DETAILS = {
   },
   'shore-break': { label: 'Shore break', position: [5540, 12.5, -2987], target: [5501, 0.3, -2925] },
   'fuel-shock': { label: 'Fuel shock (T+92)', position: [-549, 58, 1709], target: [-399, 35.5, 1819] },
+  'service-courtyard': { label: 'Service courtyard', position: [-3054, 29, 4349], target: [-3071, 14.0, 4435] },
+  'west-bluff-creek': { label: 'West Bluff Creek', position: [2838, 12.6, -2587], target: [2808, 4, -2548] },
 } satisfies Record<string, { label: string; position: Position; target: Position }>
 
 export type EnvironmentDetailPreset = keyof typeof ENVIRONMENT_DETAILS
