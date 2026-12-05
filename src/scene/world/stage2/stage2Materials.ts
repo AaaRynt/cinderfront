@@ -1,11 +1,13 @@
 import { DoubleSide, MeshStandardMaterial } from 'three'
 
+import { applyDawnHaze } from '@/scene/lighting/dawn'
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial'
 
 import { applyLandscapeSurface } from '../landscape/landscapeMaterial'
 import { applyRoadShoulder } from '../landscape/roadShoulder'
 import { drainageFinish } from '../stage10a/drainageFinishes'
 import { pavingFinish } from '../stage10a/siteWear'
+import { applyCoastSediment, applyLandingSand } from '../stage10c/landingSand'
 import { FUEL_TANKS } from './stage2Data'
 
 export type TankWallId = (typeof FUEL_TANKS)[number]['id'] | 'fuel-firewater-tank'
@@ -25,15 +27,15 @@ export function createStage2Materials() {
   const structure = { metalness: 0.18, roughness: 0.74 } as const
 
   return {
-    terrain: applyLandscapeSurface(new SurfaceMaterial('soil', { metalness: 0, roughness: 0.96, side: DoubleSide, vertexColors: true }, { mapping: 'ground', strength: 0.4 }), 0.55, true),
+    terrain: applyDawnHaze(applyLandingSand(applyLandscapeSurface(new SurfaceMaterial('soil', { metalness: 0, roughness: 0.96, side: DoubleSide, vertexColors: true }, { mapping: 'ground', strength: 0.4 }), 0.55, true))),
     dryWash: drainageFinish(true),
     linedRunoff: drainageFinish(false),
-    coastRock: applyLandscapeSurface(new MeshStandardMaterial({ color: '#595244', flatShading: true, ...matte }), 0.2),
+    coastRock: applyDawnHaze(applyCoastSediment(applyLandscapeSurface(new MeshStandardMaterial({ color: '#595244', flatShading: true, ...matte }), 0.26))),
     ocean: new MeshStandardMaterial({ color: '#244e5c', metalness: 0.08, roughness: 0.32, side: DoubleSide }),
     harborWater: new MeshStandardMaterial({ color: '#315c63', metalness: 0.04, opacity: 0.9, roughness: 0.42, transparent: true }),
     shallowWater: new MeshStandardMaterial({ color: '#477b7d', metalness: 0.02, opacity: 0.72, roughness: 0.52, transparent: true }),
     intertidalWater: new MeshStandardMaterial({ color: '#6e8176', metalness: 0.01, opacity: 0.55, roughness: 0.68, transparent: true }),
-    sand: applyLandscapeSurface(new MeshStandardMaterial({ color: '#917e55', ...matte }), 0.2),
+    sand: applyDawnHaze(applyLandingSand(applyLandscapeSurface(new MeshStandardMaterial({ color: '#917e55', ...matte }), 0.2), true)),
     asphalt: applyRoadShoulder(applyLandscapeSurface(new SurfaceMaterial('asphalt', { color: '#51534d', metalness: 0.02, roughness: 0.88 }, { mapping: 'ground', strength: 0.71 }), 0.27), true),
     gravel: applyRoadShoulder(applyLandscapeSurface(new SurfaceMaterial('ballast', { color: '#827660', ...matte }, { mapping: 'ground', strength: 0.68 }), 0.31)),
     hardstand: pavingFinish(new SurfaceMaterial('slab', { color: '#787670', metalness: 0.01, roughness: 0.9 }, { mapping: 'ground', strength: 0.59 }), true),

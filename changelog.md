@@ -415,3 +415,9 @@ Twenty-two matched views and four native 1× clips document the changes. All 288
 Refined pavement, exposed rock, creek margins and building finishes. Added tapered tree forms, rooted wind motion, courtyard trim and equipment, and a quarters and washroom block with a nearby utility pad. Updated the convoy signs, drums and tires. Added Service courtyard and West Bluff Creek to Environment details.
 
 The 29 paired views and four native 1× clips show the changes. All 288 convoy and 512 LAV wheel samples match Stage 10A. Median readiness measured 4.49 s before and 4.75 s after. Warm frame P95 stayed at or below 17.7 ms. Native graphics recovery and both fixture pins passed. 831 tests passed with the reference manifests. Both no-emit checks, lint, formatting and whitespace checks passed. [Stage 10B acceptance and evidence](STAGE10B_ACCEPTANCE.md)
+
+## Stage 10C — Dawn Lighting, Atmosphere, and Water (2026-12-05)
+
+Aligned the dawn sky, sun, focused shadows and water reflections. Added distance and elevation haze, deepened contact at the service courtyard, and differentiated offshore swell, harbor water, west and east beach wash, and downstream creek flow. Added fitted margin pebbles and finite traces from the mounted LAV wheels on both exit paths.
+
+The 38 matched views, six native 1× clips and full guide runs cover both shore and ramp sequences through T+190. Terrain, water supports and all sampled wheel and ramp transforms matched Stage 10B. Warm frame P95 stayed at or below 17.6 ms. Native graphics recovery and no-emit, lint, format and whitespace checks passed. The workspace retained the six historical manifest-hash failures. With the earlier accepted manifest bytes, all 836 tests passed. [Stage 10C acceptance and evidence](STAGE10C_ACCEPTANCE.md)

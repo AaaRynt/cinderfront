@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 
 import { beforeTerrainAndServiceAdditions } from './stage10aTerrainReview'
 import { STAGE10B_REVIEWED_SOURCES } from './stage10bReviewedSources'
+import { beforeStage10cSource } from './stage10cReviewedSources'
 
 export const STAGE7C_SOURCE_CHANGES: Readonly<Record<string, string>> = {
   'src/main.tsx': 'mount the lightweight bootstrap shell before deferred scene/simulation imports; retain StrictMode and the existing root',
@@ -85,7 +86,7 @@ function sourceAt(revision: string, path: string): Buffer {
 }
 
 function beforeStage10bSource(path: string): Buffer {
-  const source = readFileSync(path)
+  const source = beforeStage10cSource(path)
   const approved = STAGE10B_REVIEWED_SOURCES[path]
   if (approved && createHash('sha256').update(source).digest('hex') === approved) return sourceAt('bf72c8d', path)
   return source

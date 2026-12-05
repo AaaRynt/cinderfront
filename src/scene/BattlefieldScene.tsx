@@ -1,8 +1,6 @@
-import type { Mesh } from 'three'
-
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Canvas, useFrame } from '@react-three/fiber'
 import { memo, useMemo, useRef } from 'react'
-import { ACESFilmicToneMapping, BackSide, DoubleSide, RingGeometry } from 'three'
+import { ACESFilmicToneMapping, DoubleSide, RingGeometry } from 'three'
 
 import type { F35AircraftState, SimulationWorldState } from '@/simulation'
 
@@ -11,7 +9,6 @@ import { deriveAircraftState, deriveRuntimeWorldState, simulationStore, useSimul
 import type { Vec3 } from './effects/BattleEffects'
 
 import { CameraRig } from './camera/CameraRig'
-import { FocusedSun } from './camera/FocusedSun'
 import { periodicAngle } from './effects/aftermath/effectClocks'
 import { ImpactEffect, MissileFlight, StovlExhaust, TracerBurst } from './effects/BattleEffects'
 import { Stage3BattleEffects } from './effects/Stage3BattleEffects'
@@ -19,6 +16,8 @@ import { Stage4B2AArmoredEffects } from './effects/Stage4B2AArmoredEffects'
 import { Stage4BGroundVehicleEffects } from './effects/Stage4BGroundVehicleEffects'
 import { SupportConvoyEffects } from './effects/SupportConvoyEffects'
 import { FixedAaa, PrimarySearchRadar, TrackingRadar } from './installations/RadarInstallations'
+import { DAWN } from './lighting/dawn'
+import { DawnLighting } from './lighting/DawnLighting'
 import { SceneReadiness } from './readiness/SceneReadiness'
 import { Btr80Group, F35BModel, PantsirModel, T72BGroup, WaspModel } from './vehicles'
 import { LandingCrafts } from './vehicles/LandingCrafts'
@@ -84,54 +83,7 @@ function SimulationDriver() {
 }
 
 function DawnEnvironment() {
-  const camera = useThree((state) => state.camera)
-  const sky = useRef<Mesh>(null)
-
-  useFrame(() => {
-    sky.current?.position.copy(camera.position)
-  })
-
-  return (
-    <>
-      <color attach="background" args={['#0b1820']} />
-      <fog attach="fog" args={['#344852', 7_800, 21_000]} />
-      <mesh ref={sky} frustumCulled={false} scale={19_000}>
-        <sphereGeometry args={[1, 48, 24]} />
-        <shaderMaterial
-          depthWrite={false}
-          fragmentShader={`
-            varying vec3 vSkyPosition;
-            void main() {
-              vec3 skyDirection = normalize(vSkyPosition);
-              float height = skyDirection.y;
-              vec3 horizon = vec3(0.075, 0.115, 0.145);
-              vec3 zenith = vec3(0.009, 0.027, 0.052);
-              vec3 warm = vec3(0.20, 0.105, 0.038);
-              float verticalMix = smoothstep(-0.08, 0.72, height);
-              float horizonGlow = exp(-pow((height - 0.015) * 7.0, 2.0));
-              float sunward = pow(max(0.0, dot(normalize(skyDirection.xz + vec2(0.0001)), vec2(-0.755, -0.656))), 3.0);
-              vec3 color = mix(horizon, zenith, verticalMix) + warm * horizonGlow * (0.08 + sunward * 0.36);
-              gl_FragColor = vec4(color, 1.0);
-              #include <tonemapping_fragment>
-              #include <colorspace_fragment>
-            }
-          `}
-          side={BackSide}
-          vertexShader={`
-            varying vec3 vSkyPosition;
-            void main() {
-              vSkyPosition = position;
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            }
-          `}
-        />
-      </mesh>
-      <hemisphereLight color="#b1c8d3" groundColor="#4b514a" intensity={1.25} />
-      <ambientLight color="#91adb9" intensity={0.5} />
-      <FocusedSun />
-      <directionalLight color="#789aaa" intensity={0.48} position={[4_000, 6_000, 2_000]} />
-    </>
-  )
+  return <DawnLighting />
 }
 
 function DownwashDisturbance({ aircraft, time, waspDeckY }: { aircraft: F35AircraftState; time: number; waspDeckY: number }) {
@@ -264,7 +216,7 @@ export function BattlefieldScene() {
         gl={{ antialias: true, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
           gl.toneMapping = ACESFilmicToneMapping
-          gl.toneMappingExposure = 1.12
+          gl.toneMappingExposure = DAWN.exposure
         }}
         shadows="percentage"
       >

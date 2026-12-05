@@ -1,4 +1,4 @@
-import { BufferGeometry, Float32BufferAttribute, MathUtils } from 'three'
+import { BufferGeometry, Float32BufferAttribute, MathUtils, Vector4 } from 'three'
 
 import type { XZPoint } from '../worldData'
 
@@ -16,7 +16,8 @@ export const EAST_SURF = {
   maximumLift: 1.14,
 } as const
 export const EAST_FRONTAGE = { ...EAST_SURF, minX: 5515, maxX: 5680, inland: 14, taper: 0 } as const
-const SURF_SITES = { pocket: EAST_SURF, frontage: EAST_FRONTAGE } as const
+export const WEST_SURF = { ...EAST_SURF, minX: 4350, maxX: 4390, inland: 14, taper: 0 } as const
+export const SURF_SITES = { pocket: EAST_SURF, frontage: EAST_FRONTAGE, west: WEST_SURF } as const
 export type SurfSite = keyof typeof SURF_SITES
 
 // The fitted landing grade gives way to a steep exposed bank. Only the shallow
@@ -35,6 +36,8 @@ const SWELL_START = -49
 const PHASE_STAGGER = 0.15
 const EDGE_FEATHER = 0.17
 const FRONTAGE_LAG = PHASE_STAGGER - 0.015 * Math.sin(6.1)
+const WEST_LAG = 0.12
+const WEST_RUNUP_FACTOR = 0.64
 
 export function eastSurfXZ(u: number, d: number, site: SurfSite = 'pocket'): XZPoint {
   const { minX, maxX, taper } = SURF_SITES[site]
@@ -43,9 +46,9 @@ export function eastSurfXZ(u: number, d: number, site: SurfSite = 'pocket'): XZP
 }
 
 export function sampleSurf(u: number, runtime: number, site: SurfSite = 'pocket') {
-  const lag = site === 'frontage' ? FRONTAGE_LAG : 0
+  const lag = site === 'frontage' ? FRONTAGE_LAG : site === 'west' ? WEST_LAG : 0
   const phase = MathUtils.euclideanModulo(localMotionTime(runtime) / SURF_PERIOD_SECONDS - PHASE_STAGGER * u + 0.015 * Math.sin(6.1 * u) - lag, 1)
-  const openRunup = 16.5 + 1.4 * Math.sin(11.1 * u + 0.4) + 1.3 * Math.sin(23.4 * u + 1.2)
+  const openRunup = (16.5 + 1.4 * Math.sin(11.1 * u + 0.4) + 1.3 * Math.sin(23.4 * u + 1.2)) * (site === 'west' ? WEST_RUNUP_FACTOR : 1)
   const runup = site === 'frontage' ? Math.min(openRunup, frontageRimAt(u) - 2.0) : openRunup
   const front = phase < BREAK_PHASE ? MathUtils.lerp(SWELL_START, BREAK_AT, phase / BREAK_PHASE) : phase < RUNUP_PHASE ? MathUtils.lerp(BREAK_AT, runup, 1 - (1 - (phase - BREAK_PHASE) / (RUNUP_PHASE - BREAK_PHASE)) ** 1.55) : MathUtils.lerp(runup, BREAK_AT, MathUtils.smoothstep(phase, RUNUP_PHASE, END_PHASE))
   const swell = MathUtils.smoothstep(phase, 0.015, 0.13) * (1 - MathUtils.smoothstep(phase, 0.46, 0.64))
@@ -55,25 +58,31 @@ export function sampleSurf(u: number, runtime: number, site: SurfSite = 'pocket'
   return { phase, runup, front, swell, breaking, wash, damp }
 }
 
-export function surfShader(site: SurfSite) {
+export function surfUniforms(site: SurfSite) {
   const strip = SURF_SITES[site]
   const frontage = site === 'frontage'
-  const rim = frontage
-    ? `float eastSurfRim(float u) {
-         return ${EAST_FRONTAGE.inland.toFixed(1)} * (1.0 - smoothstep(2.0, ${FRONTAGE_RIM_END_M.toFixed(1)}, u * ${FRONTAGE_WIDTH_M.toFixed(1)}));
-       }`
-    : ''
-  const inlandEdge = frontage ? 'smoothstep(eastSurfRim(coord.x) - 2.0, eastSurfRim(coord.x), coord.y)' : 'smoothstep(20.0, 22.0, coord.y)'
-  return `
+  const width = strip.maxX - strip.minX
+  return {
+    uSurfShape: { value: new Vector4(width, strip.inland, strip.taper / width, frontage ? FRONTAGE_LAG : site === 'west' ? WEST_LAG : 0) },
+    uSurfStyle: { value: new Vector4(site === 'west' ? WEST_RUNUP_FACTOR : 1, frontage ? 0.055 : EDGE_FEATHER, frontage ? 1 : 0, strip.offshore) },
+  }
+}
+
+export const SURF_GLSL = /* glsl */ `
   uniform float uLocalMotionTime;
+  uniform vec4 uSurfShape;
+  uniform vec4 uSurfStyle;
   varying vec2 vEastSurf;
   struct EastSurfState { float phase; float runup; float front; float swell; float breaking; float wash; float damp; };
-  ${rim}
+
+  float eastSurfRim(float u) {
+    return uSurfShape.y * (1. - uSurfStyle.z * smoothstep(2., ${FRONTAGE_RIM_END_M.toFixed(1)}, u * uSurfShape.x));
+  }
 
   EastSurfState eastSurfState(float u) {
-    float p = fract(uLocalMotionTime / ${SURF_PERIOD_SECONDS.toFixed(1)} - ${PHASE_STAGGER} * u + 0.015 * sin(6.1 * u)${frontage ? ` - ${FRONTAGE_LAG.toFixed(8)}` : ''});
-    float runup = 16.5 + 1.4 * sin(11.1 * u + 0.4) + 1.3 * sin(23.4 * u + 1.2);
-    ${frontage ? 'runup = min(runup, eastSurfRim(u) - 2.0);' : ''}
+    float p = fract(uLocalMotionTime / ${SURF_PERIOD_SECONDS.toFixed(1)} - ${PHASE_STAGGER} * u + 0.015 * sin(6.1 * u) - uSurfShape.w);
+    float runup = (16.5 + 1.4 * sin(11.1 * u + 0.4) + 1.3 * sin(23.4 * u + 1.2)) * uSurfStyle.x;
+    if (uSurfStyle.z > .5) runup = min(runup, eastSurfRim(u) - 2.);
     float front = p < ${BREAK_PHASE}
       ? mix(${SWELL_START.toFixed(1)}, ${BREAK_AT}, p / ${BREAK_PHASE})
       : p < ${RUNUP_PHASE}
@@ -87,10 +96,11 @@ export function surfShader(site: SurfSite) {
   }
 
   float eastSurfEdge(vec2 coord) {
-    float taperedSide = max(0.0, coord.y) * ${(strip.taper / (strip.maxX - strip.minX)).toPrecision(17)};
-    return smoothstep(0.0, ${frontage ? 0.055 : EDGE_FEATHER}, min(coord.x - taperedSide, 1.0 - coord.x))
-      * smoothstep(-${strip.offshore.toFixed(1)}, -43.0, coord.y)
-      * (1.0 - ${inlandEdge});
+    float taperedSide = max(0., coord.y) * uSurfShape.z;
+    float rim = eastSurfRim(coord.x);
+    return smoothstep(0., uSurfStyle.y, min(coord.x - taperedSide, 1. - coord.x))
+      * smoothstep(-uSurfStyle.w, -43., coord.y)
+      * (1. - smoothstep(rim - 2., rim, coord.y));
   }
 
   float eastRidge(float d, float breaking) {
@@ -102,14 +112,13 @@ export function surfShader(site: SurfSite) {
     return state.wash * smoothstep(-24.0, -7.0, rel) * (1.0 - smoothstep(-0.45, 1.6, rel));
   }
 `
-}
 
 export function createEastSurfGeometry(wet: boolean, site: SurfSite = 'pocket') {
   const geometry = new BufferGeometry()
   const strip = SURF_SITES[site]
   const frontage = site === 'frontage'
-  const nx = frontage ? 90 : 36
-  const offshoreDensity = frontage ? 1 : 2
+  const nx = frontage ? 90 : site === 'west' ? 30 : 36
+  const offshoreDensity = site === 'pocket' ? 2 : 1
   const offshoreRows = wet ? 0 : strip.offshore * offshoreDensity
   // The still contact point is a row in both grids.
   const nz = offshoreRows + strip.inland * 2

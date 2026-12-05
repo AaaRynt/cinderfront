@@ -1,0 +1,56 @@
+{
+  "offshore": {
+    "frames": 240,
+    "fps": 30,
+    "duration": 8.0,
+    "sourceWindows": [["offshore", 0, 8]],
+    "maxPairedDifferenceSeconds": 0.03333,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 872659
+  },
+  "harbor-orbit": {
+    "frames": 240,
+    "fps": 30,
+    "duration": 8.0,
+    "sourceWindows": [["harbor-orbit", 0, 8]],
+    "maxPairedDifferenceSeconds": 0,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 793807
+  },
+  "creek-flow": {
+    "frames": 240,
+    "fps": 30,
+    "duration": 8.0,
+    "sourceWindows": [["creek-flow", 153, 161]],
+    "maxPairedDifferenceSeconds": 0.03333,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 620219
+  },
+  "guide-shore": {
+    "frames": 1080,
+    "fps": 30,
+    "duration": 36.0,
+    "sourceWindows": [["guide-shore", 152, 188]],
+    "maxPairedDifferenceSeconds": 0,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 5902288
+  },
+  "west-frontage": {
+    "frames": 240,
+    "fps": 30,
+    "duration": 8.0,
+    "sourceWindows": [["west-frontage", 155, 163]],
+    "maxPairedDifferenceSeconds": 0.03333,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 708310
+  },
+  "west-landing": {
+    "frames": 390,
+    "fps": 30,
+    "duration": 13.0,
+    "sourceWindows": [["west-landing", 160, 173]],
+    "maxPairedDifferenceSeconds": 0,
+    "maxOffsetFromTargetSeconds": 0.03333,
+    "bytes": 3975020
+  }
+}

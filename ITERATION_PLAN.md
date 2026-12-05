@@ -22,6 +22,8 @@ The scenario and map specifications should not be casually rewritten during impl
 
 ## Current Sequencing Decision
 
+**Stage 10C, Dawn Lighting, Atmosphere, and Water, is COMPLETE.** The normal viewer shares one dawn direction across sky, focused shadows and water. Refined sea, harbor, wash and creek shading and contact-driven LAV traces retain the existing support surfaces. [Stage 10C acceptance and evidence](STAGE10C_ACCEPTANCE.md)
+
 **Stage 10B, Procedural Materials, Vegetation, and Base Detail, is COMPLETE.** Shared finishes distinguish the convoy roads, Radar Hill and creek banks. The harbor courtyard adds quarters, a washroom and utilities. Service courtyard and West Bluff Creek are available in Environment details. [Stage 10B acceptance and evidence](STAGE10B_ACCEPTANCE.md)
 
 **Stage 10A, Terrain, Drainage, and Environment Detail, is COMPLETE.** Radar Hill and its foothills have connected relief, West Bluff Creek reaches the coast, and the convoy, harbor apron and fuel verges have distinct ground treatments. The paired viewer recordings cover all three route sites, the crossing and the T+92 response. [Stage 10A acceptance and evidence](STAGE10A_ACCEPTANCE.md)
@@ -83,6 +85,7 @@ The intended sequence is:
 15. refine the Wasp and F-35B geometry in Stage 9D and show the first departure in the existing guide.
 16. shape the landforms and drainage and upgrade the environment along the main viewer routes in Stage 10A.
 17. refine the procedural materials, vegetation, service facilities and roadside detail in Stage 10B, with accessible environment views and matched live acceptance.
+18. refine dawn lighting, depth, coastal water and landing-frontage finishes in Stage 10C, with matched native playback and rendering measurements.
 
 This sequencing does not authorize generalized vehicle AI, pathfinding, emergent combat simulation, or nondeterministic outcomes. Movement and reactions remain authored and derived from absolute simulation time.
 
@@ -1276,7 +1279,7 @@ Twenty-two matched poses and four native 1× comparisons accompany the catchment
 
 # Stage 10B — Procedural Materials, Vegetation, and Base Detail
 
-**Original scope, 2026-11-29, against `bf72c8d`.** The reference commit subject is `Stage 10E`; the accepted environment delivery in its documentation is Stage 10A. The next prompt follows the documented stage sequence. The current English `prompt.md` defines implementation and acceptance. The recorded Stage 10A results remain inherited measurements.
+**Original scope, 2026-11-29, against `bf72c8d`.** The reference commit subject is `Stage 10E` and its accepted environment delivery is documented as Stage 10A. The Stage 10B prompt is preserved in `5e7dfc1`. The recorded Stage 10A results remain inherited measurements.
 
 Extend the shared text-editable surface recipes across the mounted harbor, corridor, Radar Hill and creek scenes. Distinguish asphalt, gravel, concrete, soil, outcrop, wet deposits and structural materials through scale, relief and roughness. Give wear a physical source and resolve obvious repetition, projection seams and fine-detail shimmer in the normal views.
 
@@ -1289,6 +1292,18 @@ Add Service courtyard and West Bluff Creek through the existing Environment deta
 **Complete, 2026-12-04.** The normal viewer includes refined surface finishes, wind-driven habitat cover, grounded service facilities and two new environment cameras. Both mapped additions fit within the maintenance apron. The convoy, creek, fuel and guided unloading comparisons run at native 1×.
 
 All 288 convoy and 512 LAV wheel samples match the reference. Median readiness measured 4.75 s and warm frame P95 stayed at or below 17.7 ms across six views. 831 tests passed with the reference manifests. Native graphics recovery passed. [Stage 10B acceptance and evidence](STAGE10B_ACCEPTANCE.md)
+
+# Stage 10C — Dawn Lighting, Atmosphere, and Water
+
+**Reference fixed on 2026-12-04 at `5e7dfc1`.** Stage 10B used the previous dawn setup to assess material changes. Stage 10C now aligns the sky, sun, shadows, haze and water response. Improve contact and recess depth around the service courtyard, roads and vehicles, and separate near and distant landforms in the original spectator views.
+
+Develop distinct offshore, harbor, beach and creek surfaces using the existing profiles and observation clocks. Refine the shore-break cycle, foam, wet-sand retreat and visible landing frontage. Fit visual wheel traces to existing LAV contacts and keep the map, routes and landing supports as the physical reference. Preserve all 51 events, 29 preset identities and framing, 11 guide cues, four Highlights and the human-visibility constraint.
+
+Verify in matched stills and native 1× footage, including the full guide and both landings. Measure readiness, warm playback, shadows, GPU cost and repeated resource use. Compare manifest audit results against the committed baseline with the same tools. Record final coverage and limitations in `STAGE10C_ACCEPTANCE.md`, curated outputs in `stage10c-evidence/` and optional local work in `stage10c-review.local/`.
+
+**Complete, 2026-12-05.** Stage 10C delivers 38 matched views, six native 1× clips and two full guide runs through T+190. The original buffers and mounted contacts match Stage 10B, including 468 convoy wheel samples, 832 LAV wheel samples and 26 ramp transforms. Both landing roads retain the finite traces at late observation.
+
+Median readiness measured 4.91 s and warm frame P95 peaked at 17.6 ms across six views. Native graphics recovery and the two pinned fixtures passed. The workspace suite reported the same six historical manifest failures as Stage 10B, with 830 passing tests. The separate run using the earlier accepted manifest bytes passed all 836. [Stage 10C acceptance and evidence](STAGE10C_ACCEPTANCE.md)
 
 # Stage Execution Rules
 

@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 
 import { withoutHarborServiceAdditions } from '@/test/stage10bMapReview'
 import { STAGE10B_REVIEWED_SOURCES } from '@/test/stage10bReviewedSources'
+import { beforeStage10cSource } from '@/test/stage10cReviewedSources'
 
 import { getLandingSupportHeight } from '../landing/landingTerrain'
 import { createTreeGeometry } from '../landscape/landscapeGeometry'
@@ -24,7 +25,7 @@ import { ACCOMMODATION, UTILITY_YARD } from './serviceLayout'
 describe('Stage 10B mounted environment inputs', () => {
   it('pins the reviewed inputs that supersede historical source hashes', () => {
     for (const [path, digest] of Object.entries(STAGE10B_REVIEWED_SOURCES)) {
-      expect(createHash('sha256').update(readFileSync(path)).digest('hex'), path).toBe(digest)
+      expect(createHash('sha256').update(beforeStage10cSource(path)).digest('hex'), path).toBe(digest)
     }
   })
 

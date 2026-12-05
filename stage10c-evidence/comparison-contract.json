@@ -1,0 +1,421 @@
+{
+  "reference": "5e7dfc1",
+  "viewport": [1280, 720],
+  "dpr": 1,
+  "poses": [
+    {
+      "id": "wasp",
+      "preset": "wasp",
+      "t": 0
+    },
+    {
+      "id": "offshore-sunward",
+      "preset": "wasp",
+      "t": 0,
+      "absolute": {
+        "eye": [-4477, 39, -2390],
+        "aim": [-4895, 16, -2738]
+      }
+    },
+    {
+      "id": "offshore-horizon",
+      "preset": "wasp",
+      "t": 0,
+      "absolute": {
+        "eye": [-5010, 36, -2530],
+        "aim": [-5520, 14, -2840]
+      }
+    },
+    {
+      "id": "offshore-opposite",
+      "preset": "wasp",
+      "t": 0,
+      "absolute": {
+        "eye": [-5275, 51, -3215],
+        "aim": [-4767, 24, -2700]
+      }
+    },
+    {
+      "id": "overview",
+      "preset": "overview",
+      "t": 25
+    },
+    {
+      "id": "harbor",
+      "preset": "harbor",
+      "t": 0
+    },
+    {
+      "id": "quay",
+      "preset": "harbor",
+      "t": 0,
+      "absolute": {
+        "eye": [-4160, 19, 3905],
+        "aim": [-3995, 5, 4158]
+      }
+    },
+    {
+      "id": "quay-water",
+      "preset": "harbor",
+      "t": 0,
+      "absolute": {
+        "eye": [-4180, 12, 3784],
+        "aim": [-3970, 2, 3870]
+      }
+    },
+    {
+      "id": "quay-damage",
+      "preset": "talwar",
+      "t": 52
+    },
+    {
+      "id": "service-access",
+      "preset": "harbor",
+      "t": 52,
+      "absolute": {
+        "eye": [-3054, 29, 4349],
+        "aim": [-3071, 14, 4435]
+      }
+    },
+    {
+      "id": "service-low",
+      "preset": "harbor",
+      "t": 52,
+      "absolute": {
+        "eye": [-3092, 17, 4380],
+        "aim": [-3080, 15.9, 4436]
+      }
+    },
+    {
+      "id": "radar",
+      "preset": "radar-hill",
+      "t": 25
+    },
+    {
+      "id": "foothills",
+      "preset": "radar-hill",
+      "t": 25,
+      "absolute": {
+        "eye": [4770, 415, 2080],
+        "aim": [3640, 158, 3740]
+      }
+    },
+    {
+      "id": "bay",
+      "preset": "inspection-bay",
+      "t": 58
+    },
+    {
+      "id": "creek-gauge",
+      "preset": "west-bluff-creek",
+      "t": 154
+    },
+    {
+      "id": "upper",
+      "preset": "beachhead",
+      "t": 154,
+      "absolute": {
+        "eye": [2900, 26, -2570],
+        "aim": [2819, 6, -2480]
+      }
+    },
+    {
+      "id": "outlet",
+      "preset": "beachhead",
+      "t": 154,
+      "absolute": {
+        "eye": [2890, 11, -3015],
+        "aim": [2840, 2, -2918]
+      }
+    },
+    {
+      "id": "landing-wide",
+      "preset": "beach-offshore",
+      "t": 159
+    },
+    {
+      "id": "east-swell",
+      "preset": "shore-break",
+      "t": 154.25,
+      "absolute": {
+        "eye": [5527, 9, -2975],
+        "aim": [5487, 0.3, -2925]
+      }
+    },
+    {
+      "id": "east-crest",
+      "preset": "shore-break",
+      "t": 156,
+      "absolute": {
+        "eye": [5527, 9, -2975],
+        "aim": [5487, 0.3, -2925]
+      }
+    },
+    {
+      "id": "east-wash",
+      "preset": "shore-break",
+      "t": 158,
+      "absolute": {
+        "eye": [5527, 9, -2975],
+        "aim": [5487, 0.3, -2925]
+      }
+    },
+    {
+      "id": "east-retreat",
+      "preset": "shore-break",
+      "t": 159.5,
+      "absolute": {
+        "eye": [5527, 9, -2975],
+        "aim": [5487, 0.3, -2925]
+      }
+    },
+    {
+      "id": "west-shore",
+      "preset": "lcac-west",
+      "t": 158,
+      "absolute": {
+        "eye": [4350, 9.5, -2980],
+        "aim": [4330, 0.4, -2908]
+      }
+    },
+    {
+      "id": "west-swell",
+      "preset": "lcac-west",
+      "t": 155.5,
+      "absolute": {
+        "eye": [4338, 5.8, -3142],
+        "aim": [4368, 0.35, -3091]
+      }
+    },
+    {
+      "id": "west-crest",
+      "preset": "lcac-west",
+      "t": 157,
+      "absolute": {
+        "eye": [4338, 5.8, -3142],
+        "aim": [4368, 0.35, -3091]
+      }
+    },
+    {
+      "id": "west-wash",
+      "preset": "lcac-west",
+      "t": 158.8,
+      "absolute": {
+        "eye": [4338, 5.8, -3142],
+        "aim": [4368, 0.35, -3091]
+      }
+    },
+    {
+      "id": "west-retreat",
+      "preset": "lcac-west",
+      "t": 160.6,
+      "absolute": {
+        "eye": [4338, 5.8, -3142],
+        "aim": [4368, 0.35, -3091]
+      }
+    },
+    {
+      "id": "west-transfer",
+      "preset": "lav-west",
+      "t": 163
+    },
+    {
+      "id": "east-transfer",
+      "preset": "lav-east",
+      "t": 171.4
+    },
+    {
+      "id": "west-egress",
+      "preset": "lav-west",
+      "t": 197
+    },
+    {
+      "id": "east-egress",
+      "preset": "lav-east",
+      "t": 197
+    },
+    {
+      "id": "west-tracks",
+      "preset": "lav-west",
+      "t": 197,
+      "absolute": {
+        "eye": [4307.548828125, 10.876504898071289, -2894.35009765625],
+        "aim": [4293.548828125, 4.326504898071289, -2869.35009765625]
+      }
+    },
+    {
+      "id": "east-tracks",
+      "preset": "lav-east",
+      "t": 197,
+      "absolute": {
+        "eye": [5487.27734375, 10.644598484039307, -2840.70751953125],
+        "aim": [5473.27734375, 4.094598484039307, -2815.70751953125]
+      }
+    },
+    {
+      "id": "late-tracks",
+      "preset": "lav-east",
+      "t": 7200,
+      "absolute": {
+        "eye": [5487.27734375, 10.644598484039307, -2840.70751953125],
+        "aim": [5473.27734375, 4.094598484039307, -2815.70751953125]
+      }
+    },
+    {
+      "id": "fuel-near",
+      "preset": "fuel-shock",
+      "t": 92.95
+    },
+    {
+      "id": "fuel-smoke",
+      "preset": "fuel-storage",
+      "t": 104
+    },
+    {
+      "id": "endpoint",
+      "preset": "lcac-east",
+      "t": 180
+    },
+    {
+      "id": "aftermath",
+      "preset": "lcac-east",
+      "t": 7200
+    }
+  ],
+  "pacing": [
+    {
+      "id": "pace-wasp",
+      "manual": true,
+      "presets": ["wasp"],
+      "start": 1,
+      "end": 5
+    },
+    {
+      "id": "pace-service-access",
+      "manual": true,
+      "presets": ["harbor"],
+      "start": 50,
+      "end": 54,
+      "absolute": {
+        "eye": [-3054, 29, 4349],
+        "aim": [-3071, 14, 4435]
+      }
+    },
+    {
+      "id": "pace-creek-gauge",
+      "manual": true,
+      "presets": ["west-bluff-creek"],
+      "start": 153,
+      "end": 157
+    },
+    {
+      "id": "pace-east-crest",
+      "manual": true,
+      "presets": ["shore-break"],
+      "start": 154,
+      "end": 158,
+      "absolute": {
+        "eye": [5527, 9, -2975],
+        "aim": [5487, 0.3, -2925]
+      }
+    },
+    {
+      "id": "pace-east-transfer",
+      "manual": true,
+      "presets": ["lav-east"],
+      "start": 167,
+      "end": 171
+    },
+    {
+      "id": "pace-fuel-near",
+      "manual": true,
+      "presets": ["fuel-shock"],
+      "start": 91,
+      "end": 95
+    }
+  ],
+  "clips": [
+    {
+      "id": "offshore",
+      "manual": true,
+      "presets": ["wasp"],
+      "start": 0,
+      "end": 8
+    },
+    {
+      "id": "harbor-orbit",
+      "manual": true,
+      "presets": ["harbor"],
+      "start": 0,
+      "end": 8,
+      "absolute": {
+        "eye": [-4180, 12, 3784],
+        "aim": [-3970, 2, 3870]
+      },
+      "orbit": true
+    },
+    {
+      "id": "creek-flow",
+      "manual": true,
+      "presets": ["west-bluff-creek"],
+      "start": 153,
+      "end": 161
+    },
+    {
+      "id": "guide-shore",
+      "presets": ["shore-break", "lav-east", "lcac-east"],
+      "start": 152,
+      "end": 188
+    },
+    {
+      "id": "west-frontage",
+      "manual": true,
+      "presets": ["lcac-west"],
+      "start": 155,
+      "end": 163,
+      "absolute": {
+        "eye": [4338, 5.8, -3142],
+        "aim": [4368, 0.35, -3091]
+      }
+    },
+    {
+      "id": "west-landing",
+      "manual": true,
+      "presets": ["lav-west"],
+      "start": 160,
+      "end": 173
+    }
+  ],
+  "budget": {
+    "frozenAfter": "Stage 10B 31-pose capture, six separate four-second warm windows and 45-frame GPU query windows, before integrating revised water, frontage or atmosphere into surface materials.",
+    "referenceReadyMs": 5679.6,
+    "referenceTraversalMs": 16710,
+    "referenceWarmP95Ms": 17.6,
+    "referenceGpuMs": {
+      "wasp": [4.63825, 5.64425],
+      "offshore-sunward": [5.313833, 5.853625],
+      "quay": [6.124583, 6.758666],
+      "service-low": [7.2215, 7.728124],
+      "creek-gauge": [8.512125, 11.136333],
+      "outlet": [10.495958, 12.609208],
+      "east-crest": [10.141375, 13.431041],
+      "east-transfer": [8.831374, 10.862625],
+      "fuel-near": [6.156749, 11.145708]
+    },
+    "limits": {
+      "readyMedianMs": 6850,
+      "traversalMs": 19750,
+      "warmP95Ms": 20,
+      "wholeGpuMedianGrowthMs": 2.5,
+      "drawsGrowth": 9,
+      "submittedTriangleGrowthPercent": 8,
+      "shadowDrawGrowth": 16,
+      "shadowTriangleGrowth": 12500,
+      "shadowOwnersGrowth": 0,
+      "texturesGrowth": 0,
+      "renderTargetsGrowth": 0,
+      "repeatCycleAllocationGrowth": 0
+    },
+    "gpuNote": "ANGLE Metal disjoint timer available. Per-draw water probes are separate and may serialize tile work. Whole-frame timers and independent warm intervals govern the practical timing budget."
+  }
+}

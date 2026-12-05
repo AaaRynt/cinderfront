@@ -11,6 +11,7 @@ import { createSignAtlas } from '../stage8a/signAtlas'
 import { fuelBlastAge } from '../stage8c/fuelBlast'
 import { FuelResponseVegetation } from '../stage8c/FuelResponseVegetation'
 import { ServiceEnvironment } from '../stage10a/ServiceEnvironment'
+import { LandingFrontage } from '../stage10c/LandingFrontage'
 import { EasternSurf } from './EasternSurf'
 import { localMotionTime, type MotionClock } from './motionClock'
 import { RoadsideDust } from './RoadsideDust'
@@ -38,6 +39,7 @@ export function LocalEnvironmentMotion({ materials }: { materials: Stage2Materia
       <RoadsideDetail clock={clocks.wind} signTexture={signTexture} />
       <ServiceEnvironment materials={materials} clock={clocks.wind} signTexture={signTexture} />
       <EasternSurf clock={clocks.wind} />
+      <LandingFrontage />
       <RoadsideDust clock={clocks.wind} />
       <FuelResponseVegetation windClock={clocks.wind} blastClock={clocks.blast} />
     </>

@@ -1,45 +1,60 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
-import { Color, DoubleSide, MeshStandardMaterial, ShaderMaterial } from 'three'
+import { DoubleSide, MeshStandardMaterial, ShaderMaterial } from 'three'
 
 import { simulationStore } from '@/simulation/store'
 
 import { coastalShaderTime } from '../../effects/aftermath/effectClocks'
+import { applyDawnHaze } from '../../lighting/dawn'
 import { createLandingFoamLayout } from '../landing/landingReservations'
 import { applyLandingSurface } from '../landing/landingTerrain'
-import { createCoastalWaterGeometry, createFoamGeometry, createWetShoreGeometry, FOAM_ALPHA_GLSL, FOAM_SHAPE_GLSL, WATER_NORMAL_GLSL, WETNESS_GLSL } from './coastalWater'
+import { COASTAL_RESPONSE_GLSL, WATER_LIGHT_GLSL } from '../stage10c/dawnWater'
+import { QUAY_WATER_GLSL } from '../stage10c/quayWater'
+import { createCoastalWaterGeometry, createFoamGeometry, createWetShoreGeometry, FOAM_ALPHA_GLSL, FOAM_SHAPE_GLSL, WETNESS_GLSL } from './coastalWater'
 import { createDistantSeaGeometry } from './distantSea'
 
 export function CoastalWater() {
   const timeRef = useRef<{ value: number } | null>(null)
   const resources = useMemo(() => {
     const time = { value: coastalShaderTime(simulationStore.getState().timeSeconds) }
-    const water = new MeshStandardMaterial({ color: '#ffffff', roughness: 0.68, metalness: 0.015, side: DoubleSide })
+    const water = new MeshStandardMaterial({ roughness: 0.56, metalness: 0.015, side: DoubleSide })
     water.onBeforeCompile = (shader) => {
       shader.uniforms.uCoastalTime = time
-      shader.uniforms.uDeepColor = { value: new Color('#294955') }
-      shader.uniforms.uShallowColor = { value: new Color('#52756d') }
-      shader.uniforms.uHarborColor = { value: new Color('#3b5860') }
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nattribute vec3 coastalRegion;\nattribute float coastalAttenuation;\nvarying vec3 vCoastalRegion;\nvarying vec2 vCoastalXZ;\nvarying float vCoastalAttenuation;')
+        .replace('#include <common>', '#include <common>\nattribute vec3 coastalRegion; attribute float coastalAttenuation; varying vec3 vCoastalRegion; varying vec2 vCoastalXZ; varying float vCoastalAttenuation;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCoastalXZ = position.xz; vCoastalRegion = coastalRegion; vCoastalAttenuation = coastalAttenuation;')
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform float uCoastalTime;\nuniform vec3 uDeepColor;\nuniform vec3 uShallowColor;\nuniform vec3 uHarborColor;\nvarying vec3 vCoastalRegion;\nvarying vec2 vCoastalXZ;\nvarying float vCoastalAttenuation;')
-        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(mix(uDeepColor, uHarborColor, vCoastalRegion.x), uShallowColor, vCoastalRegion.y * 0.75 + vCoastalRegion.z * 0.2);')
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = 0.68 + vCoastalRegion.x * 0.08 + vCoastalRegion.z * 0.04;')
+        .replace(
+          '#include <common>',
+          `#include <common>
+          uniform float uCoastalTime;
+          varying vec3 vCoastalRegion;
+          varying vec2 vCoastalXZ;
+          varying float vCoastalAttenuation;
+          ${COASTAL_RESPONSE_GLSL}
+          ${QUAY_WATER_GLSL}`,
+        )
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+          float waterShelter = vCoastalRegion.x;
+          float quay = waterShelter > .03 ? quayContact(vCoastalXZ) : 0.;
+          vec2 slope = coastalSlope(vCoastalXZ, uCoastalTime, vCoastalRegion, vCoastalAttenuation);
+          float resolveSurface = 1. - smoothstep(9.,62.,length(fwidth(vCoastalXZ)));
+          float waveTone = clamp(dot(slope, vec2(-1.35,.87)), -.15, .13) * resolveSurface;
+          diffuseColor.rgb = coastalBody(vCoastalRegion) * (1. - .34 * quay + waveTone);
+          float waterReflectance = 1. - .48 * quay;`,
+        )
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(.56,.40,waterShelter) + vCoastalRegion.z * .05 + quay * .03;')
         .replace(
           '#include <normal_fragment_maps>',
           `#include <normal_fragment_maps>
-          vec2 slope = vec2(0.0);
-          ${WATER_NORMAL_GLSL}
-          // Preserve the harmonic normal field close to shore; filter it at distance
-          // where broad grazing highlights otherwise form repetitive bands.
-          float distanceFilter = 1.0 - .88 * smoothstep(120.0, 3200.0, length(cameraPosition.xz-vCoastalXZ));
-          slope *= vCoastalAttenuation * distanceFilter;
-          normal = normalize(mat3(viewMatrix) * vec3(-slope.x, 1.0, -slope.y));`,
+          slope *= 1. - .74 * quay;
+          normal = normalize(mat3(viewMatrix) * vec3(-slope.x, 1., -slope.y));`,
         )
     }
-    water.customProgramCacheKey = () => 'stage6c-coastal-filter-v1'
+    water.customProgramCacheKey = () => 'dawn-coastal-water'
+    applyDawnHaze(water, WATER_LIGHT_GLSL)
     const foam = new ShaderMaterial({
       uniforms: { uCoastalTime: time },
       transparent: true,
@@ -57,6 +72,7 @@ export function CoastalWater() {
         .replace('#include <alphamap_fragment>', `#include <alphamap_fragment>\ndiffuseColor.a *= (1.0-smoothstep(0.15,1.0,vWetEdge)) * (${WETNESS_GLSL});`)
     }
     wet.customProgramCacheKey = () => 'stage4c-wet-shore-v1'
+    applyDawnHaze(wet)
     return { time, water, foam, wet, farGeometry: createDistantSeaGeometry(), oceanGeometry: createCoastalWaterGeometry(), foamGeometry: createFoamGeometry(createLandingFoamLayout()), wetGeometry: applyLandingSurface(createWetShoreGeometry(), 0.018) }
   }, [])
   useLayoutEffect(() => {
