@@ -25,6 +25,8 @@ import { SecondaryPantsir } from './vehicles/SecondaryPantsir'
 import { Su30MkkGroup } from './vehicles/Su30MkkGroup'
 import { SupportConvoyGroup } from './vehicles/SupportConvoyGroup'
 import { AAA_SITE, HARBOR_WAREHOUSE_POSITIONS, HarborNavalAssets, SAM_PAD_POSITIONS, WorldShell } from './world'
+import { WASP_FLAG_ATTACHMENT } from './world/stage10d/flagCloth'
+import { OwnershipFlag } from './world/stage10d/OwnershipFlag'
 
 const NEAR_HIT_POSITION: Vec3 = [3_115, 174, 3_330]
 const PANTSIR_IMPACT_POSITION: Vec3 = [3_050, 174, 3_375]
@@ -127,6 +129,7 @@ function WaspEntity({ world }: { world: SimulationWorldState }) {
   return (
     <group name="attacker_wasp_01" position={[pose.position.x, pose.position.y, pose.position.z]} rotation={[pose.rotation.x, pose.rotation.y, pose.rotation.z]}>
       <StableWaspModel wakeStrength={wakeStrength} />
+      <OwnershipFlag attachment={WASP_FLAG_ATTACHMENT} side="attacker" />
     </group>
   )
 }

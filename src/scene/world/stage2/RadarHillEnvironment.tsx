@@ -1,15 +1,13 @@
-import type { WorldPosition, XZPoint } from '../worldData.ts'
+import type { WorldPosition } from '../worldData.ts'
 import type { Stage2Materials } from './stage2Materials.ts'
 
 import { AAA_SITE, COMMUNICATIONS_MAST_SITE, RADAR_PAD_POLYGONS, RADAR_SEARCH_SITE, RADAR_SUPPORT_BUILDINGS, RADAR_SUPPORT_POLYGONS, RADAR_TRACKING_SITE, SAM_PAD_POSITIONS } from '../worldData.ts'
-import { DistrictEquipmentBatch, DistrictLightPoleBatch, RockCluster, SecurityFence, createEnvironmentResponseGroup, type DistrictGeneratorInstance, type DistrictLightPoleInstance, type DistrictTransformerBankInstance } from './environment/index.ts'
-import { SECURITY_FENCES } from './stage2Data.ts'
+import { DistrictEquipmentBatch, DistrictLightPoleBatch, RockCluster, createEnvironmentResponseGroup, type DistrictGeneratorInstance, type DistrictLightPoleInstance, type DistrictTransformerBankInstance } from './environment/index.ts'
 import { PolygonPrism } from './Stage2Meshes.tsx'
 import { CommunicationsMast } from './Stage2Structures.tsx'
 import { getTerrainHeight } from './terrainModel.ts'
 
 const RADAR_FIXTURES = createEnvironmentResponseGroup('radar-hill-fixtures', 'region_c_radar_hill', 'industrial_fixture')
-const RADAR_FENCE = createEnvironmentResponseGroup('radar-hill-fence', 'region_c_radar_hill', 'fence')
 const RADAR_ROCKS = createEnvironmentResponseGroup('radar-hill-rocks', 'region_c_radar_hill', 'rock')
 const RADAR_GENERATORS = [
   { headingDeg: 35, id: 'radar-hill-generator-west', position: [3710, getTerrainHeight(3710, 3570), 3570] },
@@ -36,10 +34,6 @@ const RADAR_LIGHTS = [
   position: [x!, getTerrainHeight(x!, z!), z!] as WorldPosition,
 })) satisfies readonly DistrictLightPoleInstance[]
 
-function terrainVertices(points: readonly XZPoint[]): WorldPosition[] {
-  return points.map(([x, z]) => [x, getTerrainHeight(x, z) + 0.25, z])
-}
-
 export function RadarHillEnvironment({ materials }: { materials: Stage2Materials }) {
   return (
     <group name="region-c-radar-hill">
@@ -58,7 +52,6 @@ export function RadarHillEnvironment({ materials }: { materials: Stage2Materials
       <CommunicationsMast heightM={COMMUNICATIONS_MAST_SITE.heightM} materials={materials} position={COMMUNICATIONS_MAST_SITE.position} />
 
       <DistrictEquipmentBatch generators={RADAR_GENERATORS} id="radar-hill-equipment" responseGroup={RADAR_FIXTURES} transformerBanks={RADAR_TRANSFORMERS} />
-      <SecurityFence id="radar-hill-security-perimeter" points={terrainVertices(SECURITY_FENCES[2])} responseGroup={RADAR_FENCE} rows={1} />
 
       <DistrictLightPoleBatch id="radar-hill-lights" instances={RADAR_LIGHTS} responseGroup={RADAR_FIXTURES} />
       {[

@@ -22,6 +22,8 @@ The scenario and map specifications should not be casually rewritten during impl
 
 ## Current Sequencing Decision
 
+**Stage 10D, Facility Boundaries, Entrances, and Coastal Remnants, is COMPLETE.** The normal viewer includes the connected harbor courtyard, the Radar Hill gate and raised cabin, all 11 mapped storage and radar openings, two wind-driven ownership flags, and both fitted coastal remnants. [Stage 10D acceptance and evidence](STAGE10D_ACCEPTANCE.md)
+
 **Stage 10C, Dawn Lighting, Atmosphere, and Water, is COMPLETE.** The normal viewer shares one dawn direction across sky, focused shadows and water. Refined sea, harbor, wash and creek shading and contact-driven LAV traces retain the existing support surfaces. [Stage 10C acceptance and evidence](STAGE10C_ACCEPTANCE.md)
 
 **Stage 10B, Procedural Materials, Vegetation, and Base Detail, is COMPLETE.** Shared finishes distinguish the convoy roads, Radar Hill and creek banks. The harbor courtyard adds quarters, a washroom and utilities. Service courtyard and West Bluff Creek are available in Environment details. [Stage 10B acceptance and evidence](STAGE10B_ACCEPTANCE.md)
@@ -86,6 +88,7 @@ The intended sequence is:
 16. shape the landforms and drainage and upgrade the environment along the main viewer routes in Stage 10A.
 17. refine the procedural materials, vegetation, service facilities and roadside detail in Stage 10B, with accessible environment views and matched live acceptance.
 18. refine dawn lighting, depth, coastal water and landing-frontage finishes in Stage 10C, with matched native playback and rendering measurements.
+19. detail the facility boundaries, entrances and coastal remnants in Stage 10D, with grounded additions and original flags checked in the existing viewer.
 
 This sequencing does not authorize generalized vehicle AI, pathfinding, emergent combat simulation, or nondeterministic outcomes. Movement and reactions remain authored and derived from absolute simulation time.
 
@@ -1295,7 +1298,7 @@ All 288 convoy and 512 LAV wheel samples match the reference. Median readiness m
 
 # Stage 10C — Dawn Lighting, Atmosphere, and Water
 
-**Reference fixed on 2026-12-04 at `5e7dfc1`.** Stage 10B used the previous dawn setup to assess material changes. Stage 10C now aligns the sky, sun, shadows, haze and water response. Improve contact and recess depth around the service courtyard, roads and vehicles, and separate near and distant landforms in the original spectator views.
+**Reference fixed on 2026-12-04 at `5e7dfc1`.** The Stage 10C prompt is preserved in `8389209`. Stage 10B used the previous dawn setup to assess material changes. Stage 10C aligns the sky, sun, shadows, haze and water response, improves contact and recess depth, and separates near and distant landforms in the original spectator views.
 
 Develop distinct offshore, harbor, beach and creek surfaces using the existing profiles and observation clocks. Refine the shore-break cycle, foam, wet-sand retreat and visible landing frontage. Fit visual wheel traces to existing LAV contacts and keep the map, routes and landing supports as the physical reference. Preserve all 51 events, 29 preset identities and framing, 11 guide cues, four Highlights and the human-visibility constraint.
 
@@ -1304,6 +1307,16 @@ Verify in matched stills and native 1× footage, including the full guide and bo
 **Complete, 2026-12-05.** Stage 10C delivers 38 matched views, six native 1× clips and two full guide runs through T+190. The original buffers and mounted contacts match Stage 10B, including 468 convoy wheel samples, 832 LAV wheel samples and 26 ramp transforms. Both landing roads retain the finite traces at late observation.
 
 Median readiness measured 4.91 s and warm frame P95 peaked at 17.6 ms across six views. Native graphics recovery and the two pinned fixtures passed. The workspace suite reported the same six historical manifest failures as Stage 10B, with 830 passing tests. The separate run using the earlier accepted manifest bytes passed all 836. [Stage 10C acceptance and evidence](STAGE10C_ACCEPTANCE.md)
+
+# Stage 10D — Facility Boundaries, Entrances, and Coastal Remnants
+
+**Original scope, 2026-12-05, against `8389209`.** Give the harbor service courtyard a continuous yard edge and entrance, and give Radar Hill a grounded observation cabin and a readable approach. Resolve the mapped road, rail and utility openings in the existing fuel, ammunition and radar boundaries. Develop their terrain-fitted fence sections, gate assemblies and short walls with the shared procedural finishes. Record any new permanent footprints in the map and diagram.
+
+Create original Attacker and Defender flags tied to existing ownership and move them with the observation clock and wind. Refine the two mapped coastal remnants with worn concrete, inert props and fitted sand transitions. Preserve the human-visibility constraint, authored behavior, original 29 presets and both landing groups' support, swept clearance and visibility.
+
+Accept the stage with matched live views and playback, mounted clearance and footing measurements, flag attachment and clock checks, rendering costs and reproducible camera instructions. Record the verified results in `STAGE10D_ACCEPTANCE.md`, curated evidence in `stage10d-evidence/` and optional raw work in `stage10d-review.local/`.
+
+**Complete, 2026-12-10.** The two-row storage fences and single radar fence fit their existing roads, rail bed and utility crossings. There are 46 matched camera pairs and seven native 1× clips. Mounted checks cover all 22 row and courtyard openings, all 44 gate footings and both landing reservations. Warm frame P95 stayed at or below 17.6 ms, and native graphics recovery retained its paused clock and later resumed. The full suite had 835 passes and the same six inherited manifest-hash failures as Stage 10C. [Stage 10D acceptance and evidence](STAGE10D_ACCEPTANCE.md)
 
 # Stage Execution Rules
 

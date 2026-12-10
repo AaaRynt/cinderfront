@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+
+import { beforeStage10dSource } from './stage10dReviewedSources'
 
 /** The dawn presentation pass can project reviewed bytes back to Stage 10B.
  * Changes outside this exact list keep flowing through the historical audit. */
@@ -20,7 +21,7 @@ export const STAGE10C_REVIEWED_SOURCES: Readonly<Record<string, string>> = {
 const referenceSources = new Map<string, Buffer>()
 
 export function beforeStage10cSource(path: string): Buffer {
-  const source = readFileSync(path)
+  const source = beforeStage10dSource(path)
   const approved = STAGE10C_REVIEWED_SOURCES[path]
   if (!approved || createHash('sha256').update(source).digest('hex') !== approved) return source
   let historical = referenceSources.get(path)

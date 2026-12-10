@@ -220,6 +220,7 @@
         <g id="jetty_harbor_support_01"><polygon points="-4104,3079 -3974,3439 -3926,3422 -4056,3061" class="facility-dark"/></g>
         <g id="jetty_harbor_support_02"><polygon points="-3764,3026 -3674,3376 -3626,3364 -3716,3014" class="facility-dark"/></g>
         <g id="harbor_maintenance_apron"><polygon points="-4300,4470 -3000,4540 -2870,4230 -4170,4110" class="facility"/></g>
+        <g id="harbor_service_entry_boundary"><polygon points="-3110,4400 -3017,4400 -3017,4477 -3110,4477" fill="none" stroke="#3b6460" stroke-width="2.4" stroke-dasharray="5 3"/></g>
         <g id="harbor_maintenance_accommodation"><polygon points="-3080.6,4459.3 -3055.4,4459.3 -3055.4,4472.9 -3080.6,4472.9" fill="#3a5c56" stroke="#283c37" stroke-width="2"/></g>
         <g id="harbor_maintenance_utilities"><polygon points="-3054,4456.5 -3044,4456.5 -3044,4467.5 -3054,4467.5" fill="#738570" stroke="#283c37" stroke-width="2"/></g>
         <g id="harbor_south_service_apron"><polygon points="-3150,2960 -2550,2980 -2450,2650 -3100,2620" fill="#c9c5b8" stroke="#515654" stroke-width="1.2" class="technical"/></g>
@@ -295,6 +296,7 @@
       </g>
 
       <g id="radar-and-air-defense-facilities">
+        <g id="radar_access_observation_cabin"><polygon points="2776,3691 2797,3691 2797,3710 2776,3710" fill="#7a8671" stroke="#313f34" stroke-width="2.1"/></g>
         <g id="radar_search_site">
           <polygon points="3330,4150 3394,4306 3550,4370 3706,4306 3770,4150 3706,3994 3550,3930 3394,3994" fill="#d8d1bd" stroke="#40365a" stroke-width="2.2" class="technical"/>
           <circle cx="3550" cy="4150" r="70" class="facility-dark"/>

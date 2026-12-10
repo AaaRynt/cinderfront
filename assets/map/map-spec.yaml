@@ -1304,6 +1304,15 @@ facilities:
       surface: reinforced_concrete
       diagram_visibility: prominent
       polygon_xz: [[-4300, 4470], [-3000, 4540], [-2870, 4230], [-4170, 4110]]
+    - id: harbor_service_entry_boundary
+      type: maintenance_yard_entry_and_boundary_returns
+      region_id: region_a_harbor_district
+      connected_feature_ids: [harbor_maintenance_apron, harbor_maintenance_accommodation, harbor_maintenance_utilities]
+      diagram_visibility: subtle
+      polygon_xz: [[-3110, 4400], [-3017, 4400], [-3017, 4477], [-3110, 4477]]
+      vehicle_entry_clear_width_m: 9.4
+      walk_entry_clear_width_m: 3.1
+      defender_flag_point_xz: [-3024.1, 4419.2]
     - id: harbor_maintenance_accommodation
       type: accommodation_and_washroom_block
       region_id: region_a_harbor_district
@@ -1579,6 +1588,13 @@ facilities:
       diagram_visibility: yaml_only
       polygon_xz: [[1080, 2200], [2550, 2200], [2550, 2000], [1080, 2000]]
   radar_and_air_defense:
+    - id: radar_access_observation_cabin
+      type: raised_observation_cabin
+      region_id: region_c_radar_hill
+      connected_feature_ids: [gate_radar_access, powerline_radar_feeder]
+      diagram_visibility: subtle
+      polygon_xz: [[2776, 3691], [2797, 3691], [2797, 3710], [2776, 3710]]
+      center_xz: [2789, 3701]
     - id: radar_search_site
       type: major_search_radar_pad
       region_id: region_c_radar_hill

@@ -151,7 +151,7 @@ export function stage7cHistoricalSource(path: string): Buffer {
   if (Object.hasOwn(STAGE7C_SOURCE_CHANGES, path)) return sourceAt('9c0208b', path)
   if (path === 'assets/map/map-spec.yaml' || path === 'assets/map/map-layout.svg') return Buffer.from(beforeTerrainAndServiceAdditions(path, readFileSync(path, 'utf8')))
   if (path === 'src/scene/world/stage2/ConvoyCorridor.tsx') return Buffer.from(readFileSync(path, 'utf8').replace('materials.dryWash', 'materials.gravel'))
-  if (path === 'src/scene/world/stage2/IndustrialDistrict.tsx') return Buffer.from(readFileSync(path, 'utf8').replace('materials.linedRunoff', 'materials.gravel'))
+  if (path === 'src/scene/world/stage2/IndustrialDistrict.tsx') return Buffer.from(beforeStage10bSource(path).toString('utf8').replace('materials.linedRunoff', 'materials.gravel'))
   const live = beforeStage10bSource(path)
   const reviewed = stage10aReviewedSources[path]
   if (reviewed && createHash('sha256').update(live).digest('hex') === reviewed) return sourceAt('9f62001', path)

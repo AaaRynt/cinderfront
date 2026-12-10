@@ -8,14 +8,13 @@ import { useSimulationStore, type SimulationStoreState } from '@/simulation'
 import type { WorldPosition, XZPoint } from '../worldData.ts'
 import type { Stage2Materials } from './stage2Materials.ts'
 
-import { DistrictEquipmentBatch, DistrictLightPoleBatch, PipelineRun, PipeRack, SecurityFence, createEnvironmentResponseGroup, type DistrictGeneratorInstance, type DistrictLightPoleInstance, type DistrictTransformerBankInstance } from './environment/index.ts'
-import { AMMUNITION_BUNKERS, FUEL_BUND_CELLS, FUEL_DISTRICT_DAMAGE_TIMES, FUEL_PIPE_DEFINITIONS, FUEL_TANKS, INDUSTRIAL_FEATURES, PIPELINE_HARBOR_FUEL_TRUNK, SECURITY_FENCES, getFuelDistrictDamagePhase } from './stage2Data.ts'
+import { DistrictEquipmentBatch, DistrictLightPoleBatch, PipelineRun, PipeRack, createEnvironmentResponseGroup, type DistrictGeneratorInstance, type DistrictLightPoleInstance, type DistrictTransformerBankInstance } from './environment/index.ts'
+import { AMMUNITION_BUNKERS, FUEL_BUND_CELLS, FUEL_DISTRICT_DAMAGE_TIMES, FUEL_PIPE_DEFINITIONS, FUEL_TANKS, INDUSTRIAL_FEATURES, PIPELINE_HARBOR_FUEL_TRUNK, getFuelDistrictDamagePhase } from './stage2Data.ts'
 import { PolygonPrism, PolygonSurface, TerrainPolygonSurface, TerrainRoad } from './Stage2Meshes.tsx'
 import { FuelTank } from './Stage2Structures.tsx'
 import { getTerrainHeight } from './terrainModel.ts'
 
 const STORAGE_FIXTURES = createEnvironmentResponseGroup('storage-industrial-fixtures', 'region_b_storage_district', 'industrial_fixture')
-const STORAGE_FENCE = createEnvironmentResponseGroup('storage-security-fence', 'region_b_storage_district', 'fence')
 const STORAGE_GENERATORS = [
   { id: 'fuel-pump-generator', position: [345, getTerrainHeight(345, 1610) + 0.2, 1610] },
   { headingDeg: 90, id: 'ammunition-yard-generator', position: [2050, getTerrainHeight(2050, 1460), 1460] },
@@ -501,8 +500,6 @@ export function IndustrialDistrict({ materials }: { materials: Stage2Materials }
       })}
       <TerrainPolygonSurface material={materials.hardstand} name="ammunition-loading-yard" points={INDUSTRIAL_FEATURES.ammunitionLoadingYard} yOffset={0.24} />
       <AmmunitionTransferPlatform materials={materials} />
-      <SecurityFence id="fuel-compound-security" points={terrainVertices(SECURITY_FENCES[0], 0.3)} responseGroup={STORAGE_FENCE} rows={1} />
-      <SecurityFence id="ammunition-compound-security" points={terrainVertices(SECURITY_FENCES[1], 0.3)} responseGroup={STORAGE_FENCE} rowSeparationM={8} rows={2} />
 
       <DistrictLightPoleBatch id="storage-industrial-lights" instances={STORAGE_LIGHTS} responseGroup={STORAGE_FIXTURES} />
 

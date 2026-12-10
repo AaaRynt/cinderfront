@@ -17,6 +17,7 @@ import { RegionalCover } from './stage4c/RegionalCover.tsx'
 import { ServiceEquipment } from './stage4c/ServiceEquipment.tsx'
 import { SurfaceHistory } from './stage4c/SurfaceHistory.tsx'
 import { LocalEnvironmentMotion } from './stage8b/LocalEnvironmentMotion'
+import { FacilityBoundaries } from './stage10d/FacilityBoundaries'
 
 export type WorldShellProps = Pick<ThreeElements['group'], 'visible'>
 
@@ -48,6 +49,7 @@ export function WorldShell({ visible = true }: WorldShellProps) {
         <ServiceEquipment />
         <SurfaceHistory />
         <LocalEnvironmentMotion materials={materials} />
+        <FacilityBoundaries materials={materials} />
       </group>
     </LegacyRockResourcesContext.Provider>
   )

@@ -1,0 +1,65 @@
+{
+  "opening": {
+    "frames": 300,
+    "fps": 30,
+    "duration": 10.0,
+    "sourceWindows": [["opening", 0, 10]],
+    "maxPairedDifferenceSeconds": 0,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 2239735
+  },
+  "wasp-mast-gust": {
+    "frames": 330,
+    "fps": 30,
+    "duration": 11.0,
+    "sourceWindows": [["wasp-mast-gust", 0, 11]],
+    "maxPairedDifferenceSeconds": 0.03333,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 1760535
+  },
+  "flag-gust": {
+    "frames": 330,
+    "fps": 30,
+    "duration": 11.0,
+    "sourceWindows": [["flag-gust", 48, 59]],
+    "maxPairedDifferenceSeconds": 0.03333,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 501335
+  },
+  "radar-orbit": {
+    "frames": 240,
+    "fps": 30,
+    "duration": 8.0,
+    "sourceWindows": [["radar-orbit", 24, 32]],
+    "maxPairedDifferenceSeconds": 0.03333,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 748765
+  },
+  "fuel": {
+    "frames": 270,
+    "fps": 30,
+    "duration": 9.0,
+    "sourceWindows": [["fuel", 90, 99]],
+    "maxPairedDifferenceSeconds": 0,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 1019060
+  },
+  "ammunition": {
+    "frames": 270,
+    "fps": 30,
+    "duration": 9.0,
+    "sourceWindows": [["ammunition", 128, 137]],
+    "maxPairedDifferenceSeconds": 0.03333,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 654247
+  },
+  "shore-unloading": {
+    "frames": 1080,
+    "fps": 30,
+    "duration": 36.0,
+    "sourceWindows": [["shore-unloading", 152, 188]],
+    "maxPairedDifferenceSeconds": 0.03333,
+    "maxOffsetFromTargetSeconds": 0.06667,
+    "bytes": 6158422
+  }
+}

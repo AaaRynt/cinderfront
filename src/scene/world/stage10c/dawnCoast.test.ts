@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
 import { Float32BufferAttribute, MathUtils, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 
@@ -9,6 +8,7 @@ import { LAV_IDS, LCAC_IDS } from '@/simulation/landingCraftData'
 import { deriveRuntimeLavPayload } from '@/simulation/lavAftermath'
 import { deriveLavNearKinematics } from '@/simulation/lavDeployment'
 import { STAGE10C_REVIEWED_SOURCES } from '@/test/stage10cReviewedSources'
+import { beforeStage10dSource } from '@/test/stage10dReviewedSources'
 
 import { LANDING_FOAM_RESERVATIONS } from '../landing/landingReservations'
 import { getLandingGroundHeight, getLandingSupportHeight } from '../landing/landingTerrain'
@@ -24,7 +24,7 @@ describe('Stage 10C dawn and landing frontage', () => {
     expect(Object.keys(STAGE10C_REVIEWED_SOURCES).length).toBeGreaterThan(0)
     for (const [path, digest] of Object.entries(STAGE10C_REVIEWED_SOURCES)) {
       expect(path).toMatch(/^src\/scene\//)
-      expect(createHash('sha256').update(readFileSync(path)).digest('hex'), path).toBe(digest)
+      expect(createHash('sha256').update(beforeStage10dSource(path)).digest('hex'), path).toBe(digest)
     }
   })
 

@@ -1,0 +1,530 @@
+{
+  "reference": "8389209",
+  "viewport": [1280, 720],
+  "dpr": 1,
+  "poses": [
+    {
+      "id": "wasp",
+      "preset": "wasp",
+      "t": 0
+    },
+    {
+      "id": "offshore-sunward",
+      "preset": "wasp",
+      "t": 0,
+      "absolute": {
+        "eye": [-4477, 39, -2390],
+        "aim": [-4895, 16, -2738]
+      }
+    },
+    {
+      "id": "wasp-flag",
+      "preset": "wasp",
+      "t": 2,
+      "close": {
+        "actor": "attacker_wasp_01",
+        "eye": [32, 43, 9],
+        "aim": [15, 39, -17]
+      }
+    },
+    {
+      "id": "wasp-flag-reverse",
+      "preset": "wasp",
+      "t": 8,
+      "close": {
+        "actor": "attacker_wasp_01",
+        "eye": [25, 40, -46],
+        "aim": [15, 39, -17]
+      }
+    },
+    {
+      "id": "wasp-first-lift",
+      "preset": "f35-01",
+      "t": 6
+    },
+    {
+      "id": "harbor",
+      "preset": "harbor",
+      "t": 52
+    },
+    {
+      "id": "courtyard",
+      "preset": "service-courtyard",
+      "t": 52
+    },
+    {
+      "id": "service-low",
+      "preset": "harbor",
+      "t": 52,
+      "absolute": {
+        "eye": [-3092, 17, 4380],
+        "aim": [-3080, 15.9, 4436]
+      }
+    },
+    {
+      "id": "harbor-gate",
+      "preset": "service-courtyard",
+      "t": 52,
+      "absolute": {
+        "eye": [-3024, 13.582028412161044, 4461],
+        "aim": [-3040, 10.860061785358402, 4432]
+      }
+    },
+    {
+      "id": "courtyard-inside",
+      "preset": "service-courtyard",
+      "t": 52,
+      "absolute": {
+        "eye": [-3060, 13.486591070531617, 4405],
+        "aim": [-3050, 11.380232410863938, 4450]
+      }
+    },
+    {
+      "id": "defender-flag-front",
+      "preset": "service-courtyard",
+      "t": 52,
+      "absolute": {
+        "eye": [-3040.8, 17.1, 4441.8],
+        "aim": [-3022.9, 16.3, 4420.7]
+      }
+    },
+    {
+      "id": "defender-flag-back",
+      "preset": "service-courtyard",
+      "t": 57,
+      "absolute": {
+        "eye": [-3006.6, 17.2, 4398.9],
+        "aim": [-3022.9, 16.3, 4420.7]
+      }
+    },
+    {
+      "id": "radar",
+      "preset": "radar-hill",
+      "t": 25
+    },
+    {
+      "id": "radar-entry",
+      "preset": "radar-hill",
+      "t": 25,
+      "absolute": {
+        "eye": [2694, 162.0825010388433, 3639],
+        "aim": [2774, 176.74744211271678, 3690]
+      }
+    },
+    {
+      "id": "radar-entry-close",
+      "preset": "radar-hill",
+      "t": 25,
+      "absolute": {
+        "eye": [2736, 168.09897666161194, 3663],
+        "aim": [2780, 176.81471809807758, 3686]
+      }
+    },
+    {
+      "id": "radar-feeder",
+      "preset": "radar-hill",
+      "t": 25,
+      "absolute": {
+        "eye": [3160, 169.65, 3055],
+        "aim": [3230, 159.98162944073158, 3086]
+      }
+    },
+    {
+      "id": "fuel-before",
+      "preset": "fuel-storage",
+      "t": 77
+    },
+    {
+      "id": "fuel-near",
+      "preset": "fuel-shock",
+      "t": 92.95
+    },
+    {
+      "id": "fuel-smoke",
+      "preset": "fuel-storage",
+      "t": 104
+    },
+    {
+      "id": "fuel-main-gate",
+      "preset": "fuel-storage",
+      "t": 77,
+      "absolute": {
+        "eye": [-1498, 43.26916598778743, 2800],
+        "aim": [-1441, 39.56339053833071, 2814]
+      }
+    },
+    {
+      "id": "fuel-main-gate-after",
+      "preset": "fuel-storage",
+      "t": 104,
+      "absolute": {
+        "eye": [-1498, 43.26916598778743, 2800],
+        "aim": [-1441, 39.56339053833071, 2814]
+      }
+    },
+    {
+      "id": "fuel-fork",
+      "preset": "fuel-storage",
+      "t": 89,
+      "absolute": {
+        "eye": [701, 60.806535667798876, 1340],
+        "aim": [648, 44.905898127706365, 1386]
+      }
+    },
+    {
+      "id": "fuel-ridge-gate",
+      "preset": "fuel-storage",
+      "t": 89,
+      "absolute": {
+        "eye": [692, 48.46184965438022, 2834],
+        "aim": [649, 44.11084179605581, 2824]
+      }
+    },
+    {
+      "id": "fuel-pipe-rack",
+      "preset": "fuel-storage",
+      "t": 77,
+      "absolute": {
+        "eye": [-1482, 49.0644587970835, 2460],
+        "aim": [-1434, 41.22211134312509, 2488]
+      }
+    },
+    {
+      "id": "fuel-pipe-after",
+      "preset": "fuel-storage",
+      "t": 89,
+      "absolute": {
+        "eye": [-1482, 49.0644587970835, 2460],
+        "aim": [-1434, 41.22211134312509, 2488]
+      }
+    },
+    {
+      "id": "fuel-firewater",
+      "preset": "fuel-storage",
+      "t": 89,
+      "absolute": {
+        "eye": [-1450, 44.25631612602142, 1906],
+        "aim": [-1420, 40.09200764438059, 1932]
+      }
+    },
+    {
+      "id": "fuel-feeder",
+      "preset": "fuel-storage",
+      "t": 89,
+      "absolute": {
+        "eye": [341, 44.00004815799904, 1204],
+        "aim": [371, 38.778055786069885, 1250]
+      }
+    },
+    {
+      "id": "ammo-before",
+      "preset": "ammunition",
+      "t": 112
+    },
+    {
+      "id": "ammo-after",
+      "preset": "ammunition",
+      "t": 136
+    },
+    {
+      "id": "ammo-gate",
+      "preset": "ammunition",
+      "t": 112,
+      "absolute": {
+        "eye": [848, 53.36217846815685, 1399],
+        "aim": [907, 49.80903206328801, 1432]
+      }
+    },
+    {
+      "id": "ammo-gate-after",
+      "preset": "ammunition",
+      "t": 136,
+      "absolute": {
+        "eye": [848, 53.36217846815685, 1399],
+        "aim": [907, 49.80903206328801, 1432]
+      }
+    },
+    {
+      "id": "ammo-rail",
+      "preset": "ammunition",
+      "t": 112,
+      "absolute": {
+        "eye": [1615, 54.06361170566112, 1207],
+        "aim": [1650, 49.795525355082475, 1253]
+      }
+    },
+    {
+      "id": "remnant-west-shore",
+      "preset": "lcac-west",
+      "t": 156,
+      "absolute": {
+        "eye": [3495, 19.99880253349567, -2905],
+        "aim": [3550, 6.357279939096856, -2683]
+      }
+    },
+    {
+      "id": "remnant-west-high",
+      "preset": "beachhead",
+      "t": 165,
+      "absolute": {
+        "eye": [3471, 91.1499951462735, -2820],
+        "aim": [3550, 5.857279939096856, -2683]
+      }
+    },
+    {
+      "id": "remnant-west-close",
+      "preset": "lcac-west",
+      "t": 156,
+      "absolute": {
+        "eye": [3522, 7.782126826589012, -2727],
+        "aim": [3551, 5.350668996336274, -2690]
+      }
+    },
+    {
+      "id": "remnant-east-shore",
+      "preset": "lcac-east",
+      "t": 159,
+      "absolute": {
+        "eye": [5930, 21.69661906963697, -3060],
+        "aim": [5996, 7.38803617168938, -2920]
+      }
+    },
+    {
+      "id": "remnant-east-high",
+      "preset": "beachhead",
+      "t": 171.4,
+      "absolute": {
+        "eye": [5910, 96.01773047629244, -3030],
+        "aim": [5996, 7.38803617168938, -2920]
+      }
+    },
+    {
+      "id": "remnant-east-close",
+      "preset": "lcac-east",
+      "t": 159,
+      "absolute": {
+        "eye": [5968, 8.252626217718081, -2954],
+        "aim": [5996, 6.58803617168938, -2920]
+      }
+    },
+    {
+      "id": "landing-wide",
+      "preset": "beach-offshore",
+      "t": 159
+    },
+    {
+      "id": "west-transfer",
+      "preset": "lav-west",
+      "t": 163
+    },
+    {
+      "id": "east-transfer",
+      "preset": "lav-east",
+      "t": 171.4
+    },
+    {
+      "id": "west-egress",
+      "preset": "lav-west",
+      "t": 197
+    },
+    {
+      "id": "east-egress",
+      "preset": "lav-east",
+      "t": 197
+    },
+    {
+      "id": "endpoint",
+      "preset": "lcac-east",
+      "t": 180
+    },
+    {
+      "id": "late-tracks",
+      "preset": "lav-east",
+      "t": 7200,
+      "absolute": {
+        "eye": [5487.27734375, 10.644598484039307, -2840.70751953125],
+        "aim": [5473.27734375, 4.094598484039307, -2815.70751953125]
+      }
+    },
+    {
+      "id": "aftermath",
+      "preset": "lcac-east",
+      "t": 7200
+    }
+  ],
+  "clips": [
+    {
+      "id": "opening",
+      "start": 0,
+      "end": 10,
+      "presets": ["wasp", "f35-01"]
+    },
+    {
+      "id": "wasp-mast-gust",
+      "start": 0,
+      "end": 11,
+      "presets": ["wasp"],
+      "manual": true,
+      "close": {
+        "actor": "attacker_wasp_01",
+        "eye": [32, 43, 9],
+        "aim": [15, 39, -17]
+      }
+    },
+    {
+      "id": "flag-gust",
+      "start": 48,
+      "end": 59,
+      "presets": ["service-courtyard"],
+      "manual": true,
+      "absolute": {
+        "eye": [-3040.8, 17.1, 4441.8],
+        "aim": [-3022.9, 16.3, 4420.7]
+      }
+    },
+    {
+      "id": "radar-orbit",
+      "start": 24,
+      "end": 32,
+      "presets": ["radar-hill"],
+      "manual": true,
+      "orbit": true,
+      "absolute": {
+        "eye": [2694, 162.0825010388433, 3639],
+        "aim": [2774, 176.74744211271678, 3690]
+      }
+    },
+    {
+      "id": "fuel",
+      "start": 90,
+      "end": 99,
+      "presets": ["fuel-shock"],
+      "manual": true
+    },
+    {
+      "id": "ammunition",
+      "start": 128,
+      "end": 137,
+      "presets": ["ammunition"],
+      "manual": true
+    },
+    {
+      "id": "shore-unloading",
+      "start": 152,
+      "end": 188,
+      "presets": ["shore-break", "lav-east", "lcac-east"]
+    }
+  ],
+  "pacing": [
+    {
+      "id": "pace-wasp",
+      "start": 0,
+      "end": 4,
+      "presets": ["wasp"],
+      "manual": true
+    },
+    {
+      "id": "pace-courtyard",
+      "start": 52,
+      "end": 56,
+      "presets": ["service-courtyard"],
+      "manual": true
+    },
+    {
+      "id": "pace-radar-entry",
+      "start": 25,
+      "end": 29,
+      "presets": ["radar-hill"],
+      "manual": true,
+      "absolute": {
+        "eye": [2694, 162.0825010388433, 3639],
+        "aim": [2774, 176.74744211271678, 3690]
+      }
+    },
+    {
+      "id": "pace-fuel-near",
+      "start": 92.95,
+      "end": 96.95,
+      "presets": ["fuel-shock"],
+      "manual": true
+    },
+    {
+      "id": "pace-ammo-before",
+      "start": 117,
+      "end": 121,
+      "presets": ["ammunition"],
+      "manual": true
+    },
+    {
+      "id": "pace-east-transfer",
+      "start": 171.4,
+      "end": 175.4,
+      "presets": ["lav-east"],
+      "manual": true
+    }
+  ],
+  "budget": {
+    "frozenBeforeLayout": true,
+    "referenceFreshReadyMs": 4932,
+    "referenceFirstTraversalMs": 23161.9,
+    "referenceWarmP95Ms": {
+      "pace-wasp": 16.9,
+      "pace-courtyard": 16.9,
+      "pace-radar-entry": 16.8,
+      "pace-fuel-near": 16.8,
+      "pace-ammo-before": 16.8,
+      "pace-east-transfer": 16.8
+    },
+    "referenceCounts": {
+      "wasp": {
+        "draws": 94,
+        "triangles": 259288,
+        "shadowDraws": 13,
+        "shadowTriangles": 2725
+      },
+      "courtyard": {
+        "draws": 56,
+        "triangles": 264945,
+        "shadowDraws": 15,
+        "shadowTriangles": 3208
+      },
+      "radar-entry": {
+        "draws": 97,
+        "triangles": 377491,
+        "shadowDraws": 3,
+        "shadowTriangles": 14472
+      },
+      "fuel-near": {
+        "draws": 607,
+        "triangles": 520902,
+        "shadowDraws": 70,
+        "shadowTriangles": 9976
+      },
+      "ammo-before": {
+        "draws": 428,
+        "triangles": 525790,
+        "shadowDraws": 191,
+        "shadowTriangles": 44516
+      },
+      "east-transfer": {
+        "draws": 253,
+        "triangles": 458407,
+        "shadowDraws": 48,
+        "shadowTriangles": 7402
+      }
+    },
+    "ceilings": {
+      "readyGrowthMs": 1400,
+      "firstTraversalGrowthMs": 3300,
+      "warmP95Ms": 20,
+      "normalDrawGrowth": 22,
+      "closeDrawGrowth": 28,
+      "triangleGrowthPercent": 8,
+      "shadowDrawGrowth": 16,
+      "shadowTriangleGrowth": 9000,
+      "additionalTextures": 1,
+      "additionalShadowMaps": 0,
+      "resourceGrowthAfterWarmTour": 0
+    }
+  }
+}
