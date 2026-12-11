@@ -12,6 +12,7 @@ import type { BlastArrival, ListenerSample } from './propagation'
 import { BLAST_SOUNDS } from './blastEvents'
 import { BLAST_VOICE_LIMIT, BlastMixer } from './blastMixer'
 import { BLAST_SAMPLE_RATE, BLAST_RECIPES } from './blastRecipes'
+import { LOOP_RECIPES } from './loopRecipes'
 import { ArrivalTracker, crossWave, spatialMix, SOUND_SPEED } from './propagation'
 import { ViewerAudio } from './viewerAudio'
 
@@ -162,11 +163,10 @@ class TestContext extends EventTarget {
     TestContext.instances.push(this)
   }
   createBuffer(channels: number, samples: number, sampleRate: number) {
-    expect(channels).toBe(1)
     expect(sampleRate).toBe(BLAST_SAMPLE_RATE)
-    const channel = new Float32Array(samples)
-    this.buffers.push(channel)
-    return { duration: samples / sampleRate, getChannelData: () => channel }
+    const data = Array.from({ length: channels }, () => new Float32Array(samples))
+    this.buffers.push(data[0]!)
+    return { duration: samples / sampleRate, getChannelData: (channel: number) => data[channel] }
   }
   createGain() {
     const node = new TestNode()
@@ -229,7 +229,7 @@ describe('browser audio ownership', () => {
     await audio.toggle()
     expect(audio.getSettings().status).toBe('enabled')
     const context = TestContext.instances[0]!
-    const count = Object.values(BLAST_RECIPES).reduce((sum, recipe) => sum + recipe.variants, 0)
+    const count = Object.values(BLAST_RECIPES).reduce((sum, recipe) => sum + recipe.variants, 0) + Object.keys(LOOP_RECIPES).length
     expect(context.buffers).toHaveLength(count)
     await audio.toggle()
     expect(audio.getSettings().status).toBe('muted')

@@ -22,6 +22,8 @@ The scenario and map specifications should not be casually rewritten during impl
 
 ## Current Sequencing Decision
 
+**Stage 11B, Procedural Ambience and Vehicle Audio, is COMPLETE.** The viewer mixes localized sea, quay, surf, creek, wind and fire with machinery that follows Wasp, both aircraft, the support convoy and both landing groups. Matched runs preserve the Stage 11A blast arrivals and the authored scene. [Stage 11B acceptance and recordings](STAGE11B_ACCEPTANCE.md)
+
 **Stage 11A, Procedural Blast Audio and Sound Propagation, is COMPLETE.** The viewer starts silent and can synthesize 36 existing blast sounds on demand. Arrival time, level, stereo direction and tonal rolloff follow the live camera and observation clock. [Stage 11A acceptance and recordings](STAGE11A_ACCEPTANCE.md)
 
 **Stage 10D, Facility Boundaries, Entrances, and Coastal Remnants, is COMPLETE.** The normal viewer includes the connected harbor courtyard, the Radar Hill gate and raised cabin, all 11 mapped storage and radar openings, two wind-driven ownership flags, and both fitted coastal remnants. [Stage 10D acceptance and evidence](STAGE10D_ACCEPTANCE.md)
@@ -92,6 +94,7 @@ The intended sequence is:
 18. refine dawn lighting, depth, coastal water and landing-frontage finishes in Stage 10C, with matched native playback and rendering measurements.
 19. detail the facility boundaries, entrances and coastal remnants in Stage 10D, with grounded additions and original flags checked in the existing viewer.
 20. introduce procedural blast audio and distance-based sound propagation in Stage 11A, with native playback and an accessible sound control.
+21. add localized procedural ambience and motion-driven vehicle audio in Stage 11B, with native audition and blast mix checks.
 
 This sequencing does not authorize generalized vehicle AI, pathfinding, emergent combat simulation, or nondeterministic outcomes. Movement and reactions remain authored and derived from absolute simulation time.
 
@@ -1323,13 +1326,23 @@ Accept the stage with matched live views and playback, mounted clearance and foo
 
 # Stage 11A — Procedural Blast Audio and Sound Propagation
 
-**Original scope, 2026-12-10, against `1e09cef`.** Introduce an optional viewer audio layer after the Stage 10 visual passes. Resolve the existing fuel cascade, ammunition cook-off and representative ship, bridge and armor impacts to stable sound events at their mounted origins and times. Synthesize original sound variants from text-editable recipes and share a bounded set of buffers and voices. Provide an explicit sound toggle and master volume.
+**Original scope, 2026-12-10, against `1e09cef`.** The Stage 11A prompt is preserved in `cf4c5ba`. Introduce an optional viewer audio layer after the Stage 10 visual passes. Resolve the existing fuel cascade, ammunition cook-off and representative ship, bridge and armor impacts to stable sound events at their mounted origins and times. Synthesize original sound variants from text-editable recipes and share a bounded set of buffers and voices. Provide an explicit sound toggle and master volume.
 
 Use the live camera as the listener. Model propagation in simulation time, with distance falloff, tonal rolloff and stereo direction. Preserve the authored map, scenario, visual effects and guide while handling pause, seek, restart, playback speeds, camera cuts and graphics recovery. Measure arrival, level, clipping, playback cost and resource use in the actual viewer.
 
 Accept the stage with reproducible near and far recordings, native sequence playback, regression checks and stable resources. Record results and listening links in `STAGE11A_ACCEPTANCE.md`, curated media and measured receipts in `stage11a-evidence/`, and optional raw work in `stage11a-review.local/`.
 
 **Complete, 2026-12-11.** Seven sound families generate 12 mono buffers on first enable. The 100 m, 343 m and 1,000 m takes match the calculated crossing times. The 1× full guide ran through T+190 with all 11 cuts, and the late armor wave arrived after the scripted endpoint. Render submissions match Stage 10D across 17 poses, as do all 29 world checkpoints. Warm frame P95 reached 16.9 ms with audio enabled. The full suite passed 846 tests and reproduced the six inherited manifest-hash failures. [Stage 11A acceptance and recordings](STAGE11A_ACCEPTANCE.md)
+
+# Stage 11B — Procedural Ambience and Vehicle Audio
+
+**Planned, 2026-12-11, against `cf4c5ba`.** Add geographically distinct offshore, harbor, surf, creek, wind and local fire layers. Align their spatial blend and motion with the active listener, existing shoreline phases and observed scene state. Generate the sound assets from original editable recipes.
+
+Give Wasp, both F-35Bs, the support convoy, both LCACs and the LAVs sound that follows their existing positions and mechanical phases. Share the Stage 11A session, listener, master controls and output, with bounded loop and voice ownership. Balance the new mix around the accepted blast propagation. Verify pause, seeks, cuts, speed changes and graphics recovery with the original scenario and guide.
+
+Accept the stage with labeled native recordings, a concise audition reel, near and far blast comparisons, and measured mix, playback and resource checks. Record results and limitations in `STAGE11B_ACCEPTANCE.md`, curated media and summaries in `stage11b-evidence/` and optional raw work in `stage11b-review.local/`.
+
+**Complete, 2026-12-11.** Seventeen shared loop buffers use the existing sound session and live camera. Both lead LAVs retain their voice through the steel-to-ground transfer. The uninterrupted guide reached T+190 with all 11 cues and 31 distinct blast arrivals. Matched fuel and ammunition attacks retain their timing and direction, and the measured mix peaked at −9.75 dBFS with zero clipped samples. Render submissions match Stage 11A at all 17 poses. [Stage 11B acceptance and recordings](STAGE11B_ACCEPTANCE.md)
 
 # Stage Execution Rules
 

@@ -1,0 +1,644 @@
+{
+  "method": "Chrome canvas capture aligned by audio and camera recording timestamps. Native 1× output at 72% master. Video scaled to 960 pixels wide. Stereo AAC with a 22 ms edge fade at each editorial cut. Levels are otherwise preserved.",
+  "clips": {
+    "offshore-opening.mp4": {
+      "bytes": 1925452,
+      "seconds": 21.482667,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedPeakDbfs": -12.8,
+      "video": [960, 588, 30],
+      "segments": [
+        {
+          "take": "opening",
+          "label": "Offshore opening",
+          "demonstration": "Wasp machinery, sea, aircraft lift and exhaust",
+          "observation": [0, 21.5],
+          "nativePreset": "wasp",
+          "nativeInitialCamera": {
+            "eye": [-4540, 130.00000000000003, -3020],
+            "aim": [-4800, 18, -2700],
+            "preset": "wasp"
+          },
+          "cameraCuts": [
+            {
+              "at": 3.0333333333333323,
+              "preset": "f35-01",
+              "cue": 3
+            },
+            {
+              "at": 11.033333333333305,
+              "preset": "f35-02",
+              "cue": 11
+            },
+            {
+              "at": 21.500000000000227,
+              "preset": "radar-hill",
+              "cue": 21.5
+            }
+          ],
+          "sourceWindow": [0, 21.5],
+          "maximumVideoSnapMs": 8.024,
+          "frames": 645
+        }
+      ]
+    },
+    "harbor-and-creek.mp4": {
+      "bytes": 1516914,
+      "seconds": 27.937333,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedPeakDbfs": -16.5,
+      "video": [960, 588, 30],
+      "segments": [
+        {
+          "take": "harbor-yard",
+          "label": "Harbor orbit to service courtyard",
+          "demonstration": "Near quay water gives way to the sheltered yard",
+          "observation": [25, 40],
+          "nativePreset": "harbor",
+          "nativeInitialCamera": {
+            "eye": [-4375, 85.00000000000003, 3765],
+            "aim": [-4110, 3, 3831],
+            "preset": "harbor"
+          },
+          "cameraCuts": [
+            {
+              "at": 34.000000000000234,
+              "preset": "service-courtyard",
+              "cue": null
+            }
+          ],
+          "sourceWindow": [25, 40],
+          "maximumVideoSnapMs": 8.769,
+          "frames": 450
+        },
+        {
+          "take": "creek",
+          "label": "West Bluff Creek crossing",
+          "demonstration": "Elevated channel texture falling away toward the road",
+          "observation": [45, 58],
+          "nativePreset": "west-bluff-creek",
+          "nativeInitialCamera": {
+            "eye": [2838, 12.600000000000003, -2587],
+            "aim": [2808, 4, -2548],
+            "preset": "west-bluff-creek"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [45, 58],
+          "maximumVideoSnapMs": 8.627,
+          "frames": 390
+        }
+      ]
+    },
+    "inspection-bay-convoy.mp4": {
+      "bytes": 2452791,
+      "seconds": 28.404,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedPeakDbfs": -14.2,
+      "video": [960, 588, 30],
+      "segments": [
+        {
+          "take": "convoy",
+          "label": "Inspection bay drive-by",
+          "demonstration": "Diesel load, tire movement and camera-relative pan",
+          "observation": [51, 64.5],
+          "nativePreset": "inspection-bay",
+          "nativeInitialCamera": {
+            "eye": [4397.230313581159, 49.36963547700951, 209.87631869817645],
+            "aim": [4358.34334929888, 45.76729691853704, 230.16927336004582],
+            "preset": "inspection-bay"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [51, 64.5],
+          "maximumVideoSnapMs": 8.672,
+          "frames": 405
+        },
+        {
+          "take": "convoy-acceleration",
+          "label": "Convoy picks up speed inland",
+          "demonstration": "The measured acceleration raises diesel load and pitch",
+          "observation": [74, 84],
+          "nativePreset": "support-convoy",
+          "nativeInitialCamera": {
+            "eye": [4076.0418946205195, 50.22003985840102, 83.86808880467431],
+            "aim": [4051.0418946205195, 46.22003985840102, 99.86808880467431],
+            "preset": "support-convoy"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [74, 84],
+          "maximumVideoSnapMs": 8.506,
+          "frames": 300
+        },
+        {
+          "take": "convoy-hold",
+          "label": "Convoy at rest",
+          "demonstration": "Stationary mechanical bed with the tire layer at zero",
+          "observation": [180, 185],
+          "nativePreset": "support-convoy",
+          "nativeInitialCamera": {
+            "eye": [3266.1862367208355, 53.39290878259821, -256.5531634859688],
+            "aim": [3241.1862367208355, 49.39290878259821, -240.5531634859688],
+            "preset": "support-convoy"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [180, 185],
+          "maximumVideoSnapMs": 8.565,
+          "frames": 150
+        }
+      ]
+    },
+    "both-surf-breaks.mp4": {
+      "bytes": 1555168,
+      "seconds": 21.953333,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedPeakDbfs": -16.3,
+      "video": [960, 588, 30],
+      "segments": [
+        {
+          "take": "west-surf",
+          "label": "West break",
+          "demonstration": "Swell, breaking foam and retreat on the mapped strip",
+          "observation": [142, 153],
+          "nativePreset": "beachhead",
+          "nativeInitialCamera": {
+            "eye": [4415.2, 11, -3137.62],
+            "aim": [4369.2, 0.3, -3093.62],
+            "preset": "beachhead"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [142, 153],
+          "maximumVideoSnapMs": 7.472,
+          "frames": 330
+        },
+        {
+          "take": "east-surf",
+          "label": "East break",
+          "demonstration": "Wave front and foam move together",
+          "observation": [149, 160],
+          "nativePreset": "shore-break",
+          "nativeInitialCamera": {
+            "eye": [5540, 12.499999999999995, -2987],
+            "aim": [5501, 0.3, -2925],
+            "preset": "shore-break"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [149, 160],
+          "maximumVideoSnapMs": 10.487,
+          "frames": 330
+        }
+      ]
+    },
+    "west-landing.mp4": {
+      "bytes": 3302101,
+      "seconds": 35.968,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedPeakDbfs": -17.5,
+      "video": [960, 588, 30],
+      "segments": [
+        {
+          "take": "west-landing",
+          "label": "West LCAC and LAVs",
+          "demonstration": "Fan and cushion, ramp stroke and tire support",
+          "observation": [145, 181],
+          "nativePreset": "lcac-west",
+          "nativeInitialCamera": {
+            "eye": [4355.820222543232, 27.745098952725666, -3034.5559499163724],
+            "aim": [4318.837333969795, 1.7450989527256673, -3061.8555094872636],
+            "preset": "lcac-west"
+          },
+          "cameraCuts": [
+            {
+              "at": 159.39999999999918,
+              "preset": "lav-west",
+              "cue": null
+            },
+            {
+              "at": 174.9999999999983,
+              "preset": "lcac-west",
+              "cue": null
+            }
+          ],
+          "sourceWindow": [145, 181],
+          "maximumVideoSnapMs": 10.85,
+          "frames": 1080
+        }
+      ]
+    },
+    "east-landing.mp4": {
+      "bytes": 3302511,
+      "seconds": 35.968,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedPeakDbfs": -11.9,
+      "video": [960, 588, 30],
+      "segments": [
+        {
+          "take": "east-landing",
+          "label": "East LCAC and LAVs",
+          "demonstration": "Fan and cushion, ramp stroke and tire support",
+          "observation": [152, 188],
+          "nativePreset": "lcac-east",
+          "nativeInitialCamera": {
+            "eye": [5452.329272461854, 26.08, -2914.766548703988],
+            "aim": [5411.143925847359, 0.08000000000000002, -2935.181426226127],
+            "preset": "lcac-east"
+          },
+          "cameraCuts": [
+            {
+              "at": 165.39999999999924,
+              "preset": "lav-east",
+              "cue": null
+            },
+            {
+              "at": 180.99999999999835,
+              "preset": "lcac-east",
+              "cue": null
+            }
+          ],
+          "sourceWindow": [152, 188],
+          "maximumVideoSnapMs": 8.245,
+          "frames": 1080
+        }
+      ]
+    },
+    "matched-blasts.mp4": {
+      "bytes": 1858205,
+      "seconds": 39.701333,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedPeakDbfs": -9.7,
+      "video": [960, 588, 30],
+      "segments": [
+        {
+          "take": "fuel-100m",
+          "label": "Fuel cascade · 100 m",
+          "demonstration": "Primary arrival at T+92.292",
+          "observation": [91.2, 98.4],
+          "nativePreset": "fuel-shock",
+          "nativeInitialCamera": {
+            "eye": [-641.6389978134513, 69.64555518921551, 2050],
+            "aim": [-545, 43.9375, 2050],
+            "emission": 92,
+            "source": [-545, 43.9375, 2050]
+          },
+          "cameraCuts": [],
+          "sourceWindow": [91.2, 98.4],
+          "maximumVideoSnapMs": 9.861,
+          "frames": 216
+        },
+        {
+          "take": "fuel-1000m",
+          "label": "Fuel cascade · 1,000 m",
+          "demonstration": "Primary arrival at T+94.915",
+          "observation": [91.2, 99],
+          "nativePreset": "fuel-shock",
+          "nativeInitialCamera": {
+            "eye": [-1511.389978134513, 301.01805189215514, 2050],
+            "aim": [-545, 43.9375, 2050],
+            "emission": 92,
+            "source": [-545, 43.9375, 2050]
+          },
+          "cameraCuts": [],
+          "sourceWindow": [91.2, 99],
+          "maximumVideoSnapMs": 6.937,
+          "frames": 234
+        },
+        {
+          "take": "ammo",
+          "label": "Ammunition compound",
+          "demonstration": "Cook-off and T+132 main detonation with the continuous mix",
+          "observation": [115.2, 140],
+          "nativePreset": "ammunition",
+          "nativeInitialCamera": {
+            "eye": [1648, 278, 1483],
+            "aim": [1780, 48, 2080]
+          },
+          "cameraCuts": [],
+          "sourceWindow": [115.2, 140],
+          "maximumVideoSnapMs": 8.4,
+          "frames": 744
+        }
+      ]
+    },
+    "quiet-aftermath.mp4": {
+      "bytes": 291714,
+      "seconds": 4.970667,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedPeakDbfs": -35.5,
+      "video": [960, 588, 30],
+      "segments": [
+        {
+          "take": "late-fire",
+          "label": "Fuel compound two hours later",
+          "demonstration": "Sustained local crackle and quiet inland wind",
+          "observation": [7200, 7205],
+          "nativePreset": "fuel-shock",
+          "nativeInitialCamera": {
+            "eye": [-570, 67, 1995],
+            "aim": [-545, 39, 2050],
+            "preset": "fuel-shock"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [7200, 7205],
+          "maximumVideoSnapMs": 7.452,
+          "frames": 150
+        }
+      ]
+    },
+    "audition-reel.mp4": {
+      "bytes": 4588141,
+      "seconds": 55.617333,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedPeakDbfs": -9.8,
+      "video": [960, 588, 30],
+      "segments": [
+        {
+          "take": "opening",
+          "label": "Offshore opening",
+          "demonstration": "Wasp machinery and the offshore sea",
+          "observation": [0, 2.7],
+          "nativePreset": "wasp",
+          "nativeInitialCamera": {
+            "eye": [-4540, 130.00000000000003, -3020],
+            "aim": [-4800, 18, -2700],
+            "preset": "wasp"
+          },
+          "cameraCuts": [
+            {
+              "at": 3.0333333333333323,
+              "preset": "f35-01",
+              "cue": 3
+            },
+            {
+              "at": 11.033333333333305,
+              "preset": "f35-02",
+              "cue": 11
+            },
+            {
+              "at": 21.500000000000227,
+              "preset": "radar-hill",
+              "cue": 21.5
+            }
+          ],
+          "sourceWindow": [0, 21.5],
+          "maximumVideoSnapMs": 8.024,
+          "frames": 81
+        },
+        {
+          "take": "opening",
+          "label": "Offshore opening",
+          "demonstration": "F-35B 01 · lift fan to transition",
+          "observation": [6.5, 10.5],
+          "nativePreset": "wasp",
+          "nativeInitialCamera": {
+            "eye": [-4540, 130.00000000000003, -3020],
+            "aim": [-4800, 18, -2700],
+            "preset": "wasp"
+          },
+          "cameraCuts": [
+            {
+              "at": 3.0333333333333323,
+              "preset": "f35-01",
+              "cue": 3
+            },
+            {
+              "at": 11.033333333333305,
+              "preset": "f35-02",
+              "cue": 11
+            },
+            {
+              "at": 21.500000000000227,
+              "preset": "radar-hill",
+              "cue": 21.5
+            }
+          ],
+          "sourceWindow": [0, 21.5],
+          "maximumVideoSnapMs": 7.97,
+          "frames": 120
+        },
+        {
+          "take": "opening",
+          "label": "Offshore opening",
+          "demonstration": "F-35B 02 · lift fan and exhaust",
+          "observation": [14.0, 19.3],
+          "nativePreset": "wasp",
+          "nativeInitialCamera": {
+            "eye": [-4540, 130.00000000000003, -3020],
+            "aim": [-4800, 18, -2700],
+            "preset": "wasp"
+          },
+          "cameraCuts": [
+            {
+              "at": 3.0333333333333323,
+              "preset": "f35-01",
+              "cue": 3
+            },
+            {
+              "at": 11.033333333333305,
+              "preset": "f35-02",
+              "cue": 11
+            },
+            {
+              "at": 21.500000000000227,
+              "preset": "radar-hill",
+              "cue": 21.5
+            }
+          ],
+          "sourceWindow": [0, 21.5],
+          "maximumVideoSnapMs": 7.916,
+          "frames": 159
+        },
+        {
+          "take": "harbor-yard",
+          "label": "Harbor orbit to service courtyard",
+          "demonstration": "Harbor orbit · quay wash fades at the courtyard cut",
+          "observation": [28.4, 36.2],
+          "nativePreset": "harbor",
+          "nativeInitialCamera": {
+            "eye": [-4375, 85.00000000000003, 3765],
+            "aim": [-4110, 3, 3831],
+            "preset": "harbor"
+          },
+          "cameraCuts": [
+            {
+              "at": 34.000000000000234,
+              "preset": "service-courtyard",
+              "cue": null
+            }
+          ],
+          "sourceWindow": [25, 40],
+          "maximumVideoSnapMs": 8.769,
+          "frames": 234
+        },
+        {
+          "take": "convoy",
+          "label": "Inspection bay drive-by",
+          "demonstration": "Six trucks · diesel, tire motion and moving stereo image",
+          "observation": [53, 59],
+          "nativePreset": "inspection-bay",
+          "nativeInitialCamera": {
+            "eye": [4397.230313581159, 49.36963547700951, 209.87631869817645],
+            "aim": [4358.34334929888, 45.76729691853704, 230.16927336004582],
+            "preset": "inspection-bay"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [51, 64.5],
+          "maximumVideoSnapMs": 8.629,
+          "frames": 180
+        },
+        {
+          "take": "creek",
+          "label": "West Bluff Creek crossing",
+          "demonstration": "West Bluff Creek · cross-channel flow falls away at the road",
+          "observation": [48.2, 56.6],
+          "nativePreset": "west-bluff-creek",
+          "nativeInitialCamera": {
+            "eye": [2838, 12.600000000000003, -2587],
+            "aim": [2808, 4, -2548],
+            "preset": "west-bluff-creek"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [45, 58],
+          "maximumVideoSnapMs": 8.627,
+          "frames": 252
+        },
+        {
+          "take": "west-surf",
+          "label": "West break",
+          "demonstration": "West foreshore · breaking crest and wash",
+          "observation": [148.2, 152],
+          "nativePreset": "beachhead",
+          "nativeInitialCamera": {
+            "eye": [4415.2, 11, -3137.62],
+            "aim": [4369.2, 0.3, -3093.62],
+            "preset": "beachhead"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [142, 153],
+          "maximumVideoSnapMs": 7.406,
+          "frames": 114
+        },
+        {
+          "take": "west-landing",
+          "label": "West LCAC and LAVs",
+          "demonstration": "West LCAC · the bow ramp moves and meets the beach",
+          "observation": [155.7, 159.3],
+          "nativePreset": "lcac-west",
+          "nativeInitialCamera": {
+            "eye": [4355.820222543232, 27.745098952725666, -3034.5559499163724],
+            "aim": [4318.837333969795, 1.7450989527256673, -3061.8555094872636],
+            "preset": "lcac-west"
+          },
+          "cameraCuts": [
+            {
+              "at": 159.39999999999918,
+              "preset": "lav-west",
+              "cue": null
+            },
+            {
+              "at": 174.9999999999983,
+              "preset": "lcac-west",
+              "cue": null
+            }
+          ],
+          "sourceWindow": [145, 181],
+          "maximumVideoSnapMs": 10.785,
+          "frames": 108
+        },
+        {
+          "take": "west-landing",
+          "label": "West LCAC and LAVs",
+          "demonstration": "West LAV · steel ramp becomes beach grit",
+          "observation": [164.7, 168.3],
+          "nativePreset": "lcac-west",
+          "nativeInitialCamera": {
+            "eye": [4355.820222543232, 27.745098952725666, -3034.5559499163724],
+            "aim": [4318.837333969795, 1.7450989527256673, -3061.8555094872636],
+            "preset": "lcac-west"
+          },
+          "cameraCuts": [
+            {
+              "at": 159.39999999999918,
+              "preset": "lav-west",
+              "cue": null
+            },
+            {
+              "at": 174.9999999999983,
+              "preset": "lcac-west",
+              "cue": null
+            }
+          ],
+          "sourceWindow": [145, 181],
+          "maximumVideoSnapMs": 10.687,
+          "frames": 108
+        },
+        {
+          "take": "east-landing",
+          "label": "East LCAC and LAVs",
+          "demonstration": "East LAV · ramp, mixed wheels and ground support",
+          "observation": [172.2, 176.2],
+          "nativePreset": "lcac-east",
+          "nativeInitialCamera": {
+            "eye": [5452.329272461854, 26.08, -2914.766548703988],
+            "aim": [5411.143925847359, 0.08000000000000002, -2935.181426226127],
+            "preset": "lcac-east"
+          },
+          "cameraCuts": [
+            {
+              "at": 165.39999999999924,
+              "preset": "lav-east",
+              "cue": null
+            },
+            {
+              "at": 180.99999999999835,
+              "preset": "lcac-east",
+              "cue": null
+            }
+          ],
+          "sourceWindow": [152, 188],
+          "maximumVideoSnapMs": 8.052,
+          "frames": 120
+        },
+        {
+          "take": "fuel-100m",
+          "label": "Fuel cascade · 100 m",
+          "demonstration": "Fuel · local fire around the matched blast",
+          "observation": [91.8, 95],
+          "nativePreset": "fuel-shock",
+          "nativeInitialCamera": {
+            "eye": [-641.6389978134513, 69.64555518921551, 2050],
+            "aim": [-545, 43.9375, 2050],
+            "emission": 92,
+            "source": [-545, 43.9375, 2050]
+          },
+          "cameraCuts": [],
+          "sourceWindow": [91.2, 98.4],
+          "maximumVideoSnapMs": 6.837,
+          "frames": 96
+        },
+        {
+          "take": "late-fire",
+          "label": "Fuel compound two hours later",
+          "demonstration": "Quiet fuel compound at T+7200",
+          "observation": [7200.4, 7204],
+          "nativePreset": "fuel-shock",
+          "nativeInitialCamera": {
+            "eye": [-570, 67, 1995],
+            "aim": [-545, 39, 2050],
+            "preset": "fuel-shock"
+          },
+          "cameraCuts": [],
+          "sourceWindow": [7200, 7205],
+          "maximumVideoSnapMs": 7.447,
+          "frames": 108
+        }
+      ]
+    }
+  }
+}

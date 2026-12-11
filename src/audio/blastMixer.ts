@@ -67,6 +67,10 @@ export class BlastMixer {
     this.compressor.connect(this.guard).connect(this.master).connect(context.destination)
   }
 
+  connectSoundscape(input: AudioNode) {
+    input.connect(this.compressor)
+  }
+
   volume(level: number) {
     ramp(this.master.gain, level * 0.84, this.context.currentTime, 0.045)
   }

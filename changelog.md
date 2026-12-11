@@ -433,3 +433,9 @@ The 46 matched views and seven native 1× clips document the entrances, flags, e
 Added opt-in sound and master volume to the viewer. A shared procedural library covers 36 existing blast sources, including fuel, ammunition, ship, bridge and armor hits. Direct waves reach the moving camera on the observation clock. The mixer applies distance loss, tonal rolloff and stereo direction at arrival.
 
 The recordings compare the fuel cascade at the same master volume and cover the native ammunition and impact sequences. The full guide reached T+190, a pending wave arrived after the scripted endpoint, and graphics recovery retained the paused clock and pending sound. Render submissions matched Stage 10D in 17 poses. The busiest measured window had a 16.9 ms warm frame P95 with sound enabled. The full suite passed 846 tests and reproduced the six historical manifest-hash failures. [Stage 11A acceptance and recordings](STAGE11A_ACCEPTANCE.md)
+
+## Stage 11B — Procedural Ambience and Vehicle Audio (2026-12-11)
+
+Added localized offshore sea, quay water, beach surf, creek flow, wind and sustained fire to the viewer's optional sound session. Wasp machinery, both F-35Bs, the six support trucks, both LCACs and eight LAVs use their existing motion and contact states. Shared buffers and short audio-clock fades carry the mix through orbits, cuts and ramp transfers.
+
+Matched fuel and ammunition takes preserve Stage 11A arrival timing and stereo direction. The native 1× guide reached T+190 with all 11 cues, and the captured mix peaked at −9.75 dBFS with zero clipped samples. The acceptance report includes the audition reel, both landings, resource counts and browser checks. [Stage 11B acceptance and recordings](STAGE11B_ACCEPTANCE.md)
