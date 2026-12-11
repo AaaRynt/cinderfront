@@ -1,0 +1,123 @@
+{
+  "reference": "1e09cef",
+  "viewport": [1280, 720],
+  "dpr": 1,
+  "poses": [
+    {
+      "id": "wasp",
+      "preset": "wasp",
+      "t": 0
+    },
+    {
+      "id": "wasp-first-lift",
+      "preset": "f35-01",
+      "t": 6
+    },
+    {
+      "id": "harbor",
+      "preset": "harbor",
+      "t": 52
+    },
+    {
+      "id": "courtyard",
+      "preset": "service-courtyard",
+      "t": 52
+    },
+    {
+      "id": "radar",
+      "preset": "radar-hill",
+      "t": 25
+    },
+    {
+      "id": "radar-entry",
+      "preset": "radar-hill",
+      "t": 25,
+      "absolute": {
+        "eye": [2694, 162.0825010388433, 3639],
+        "aim": [2774, 176.74744211271678, 3690]
+      }
+    },
+    {
+      "id": "fuel-near",
+      "preset": "fuel-shock",
+      "t": 92.95
+    },
+    {
+      "id": "fuel-smoke",
+      "preset": "fuel-storage",
+      "t": 104
+    },
+    {
+      "id": "ammo-before",
+      "preset": "ammunition",
+      "t": 112
+    },
+    {
+      "id": "ammo-after",
+      "preset": "ammunition",
+      "t": 136
+    },
+    {
+      "id": "west-transfer",
+      "preset": "lav-west",
+      "t": 163
+    },
+    {
+      "id": "east-transfer",
+      "preset": "lav-east",
+      "t": 171.4
+    },
+    {
+      "id": "endpoint",
+      "preset": "lcac-east",
+      "t": 180
+    },
+    {
+      "id": "aftermath",
+      "preset": "lcac-east",
+      "t": 7200
+    },
+    {
+      "id": "talwar",
+      "t": 115,
+      "preset": "talwar"
+    },
+    {
+      "id": "bridge",
+      "t": 125.5,
+      "preset": "support-convoy"
+    },
+    {
+      "id": "armor",
+      "t": 158.5,
+      "preset": "t72"
+    }
+  ],
+  "clips": [],
+  "pacing": [
+    {
+      "id": "pace-dense",
+      "start": 123,
+      "end": 137,
+      "presets": ["ammunition"],
+      "manual": true
+    },
+    {
+      "id": "pace-fuel",
+      "start": 90,
+      "end": 101,
+      "presets": ["fuel-shock"],
+      "manual": true
+    }
+  ],
+  "budget": {
+    "mutedReadyGrowthMs": 650,
+    "mutedTraversalGrowthMs": 340,
+    "warmP95Ms": 20,
+    "matchedDrawDelta": 0,
+    "matchedTriangleDelta": 0,
+    "assetPayloadBytes": 0,
+    "decodedLibraryBytes": 2150000,
+    "voiceLimit": 4
+  }
+}

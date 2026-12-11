@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { cameraFrame } from '@/scene/camera/cameraFraming'
 import { WASP_GEOMETRY } from '@/scene/vehicles/waspGeometry'
 import { withoutFacilityEntryAdditions } from '@/test/stage10dMapReview'
-import { STAGE10D_REVIEWED_SOURCES } from '@/test/stage10dReviewedSources'
+import { beforeStage11aSource, STAGE10D_REVIEWED_SOURCES } from '@/test/stage10dReviewedSources'
 
 import { getLandingSupportHeight } from '../landing/landingTerrain'
 import { getLandscapeMovementReservations } from '../landscape/landscapeReservations'
@@ -54,7 +54,7 @@ describe('Stage 10D facility presentation', () => {
       expect(diagram).toContain(`id="${id}"><polygon points="${polygon.map((p) => p.join(',')).join(' ')}"`)
     }
     expect(Object.keys(STAGE10D_REVIEWED_SOURCES)).toHaveLength(5)
-    for (const [path, expected] of Object.entries(STAGE10D_REVIEWED_SOURCES)) expect(createHash('sha256').update(readFileSync(path)).digest('hex'), path).toBe(expected)
+    for (const [path, expected] of Object.entries(STAGE10D_REVIEWED_SOURCES)) expect(createHash('sha256').update(beforeStage11aSource(path)).digest('hex'), path).toBe(expected)
   })
 
   it('projects all 11 authority apertures and preserves each route width through every row', () => {

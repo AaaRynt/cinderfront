@@ -1,0 +1,89 @@
+{
+  "fuel-near-far.mp4": {
+    "bytes": 1838247,
+    "seconds": 14.953333,
+    "channels": 2,
+    "sampleRate": 48000,
+    "segments": [
+      {
+        "name": "fuel-100m",
+        "renderedFrames": 216,
+        "emission": 92,
+        "schedulerArrival": 92.29154519041373,
+        "maxVideoSnapMillis": 9.746,
+        "originalWindow": [91.2, 98.4]
+      },
+      {
+        "name": "fuel-1000m",
+        "renderedFrames": 234,
+        "emission": 92,
+        "schedulerArrival": 94.91545189619043,
+        "maxVideoSnapMillis": 8.985,
+        "originalWindow": [91.2, 99]
+      }
+    ]
+  },
+  "ammunition.mp4": {
+    "bytes": 1008661,
+    "seconds": 24.768,
+    "channels": 2,
+    "sampleRate": 48000,
+    "segments": [
+      {
+        "name": "ammo",
+        "renderedFrames": 744,
+        "emission": 132,
+        "schedulerArrival": 133.51774764259554,
+        "maxVideoSnapMillis": 11.752,
+        "originalWindow": [115.2, 140]
+      }
+    ]
+  },
+  "ship-bridge-armor.mp4": {
+    "bytes": 1688605,
+    "seconds": 16.281333,
+    "channels": 2,
+    "sampleRate": 48000,
+    "segments": [
+      {
+        "name": "ship-first",
+        "renderedFrames": 120,
+        "emission": 72,
+        "schedulerArrival": 72.5306122461954,
+        "maxVideoSnapMillis": 23.654,
+        "originalWindow": [71.3, 75.3]
+      },
+      {
+        "name": "ship-second",
+        "renderedFrames": 132,
+        "emission": 115,
+        "schedulerArrival": 115.56559766928349,
+        "maxVideoSnapMillis": 7.206,
+        "originalWindow": [114.4, 118.8]
+      },
+      {
+        "name": "bridge",
+        "renderedFrames": 114,
+        "emission": 125,
+        "schedulerArrival": 125.45189504424725,
+        "maxVideoSnapMillis": 8.054,
+        "originalWindow": [124.4, 128.2]
+      },
+      {
+        "name": "armor",
+        "renderedFrames": 126,
+        "emission": 158,
+        "schedulerArrival": 158.44608920216555,
+        "maxVideoSnapMillis": 7.818,
+        "originalWindow": [157.3, 161.5]
+      }
+    ]
+  },
+  "stereo-left-right.m4a": {
+    "bytes": 105150,
+    "seconds": 8.1,
+    "channels": 2,
+    "sampleRate": 48000,
+    "segments": ["fuel-left", "0.5 seconds silence", "fuel-right"]
+  }
+}

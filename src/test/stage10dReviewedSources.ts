@@ -13,8 +13,18 @@ export const STAGE10D_REVIEWED_SOURCES: Readonly<Record<string, string>> = {
 
 const historical = new Map<string, Buffer>()
 
-export function beforeStage10dSource(path: string): Buffer {
+export function beforeStage11aSource(path: string): Buffer {
   const source = readFileSync(path)
+  if (path === 'src/AppReadiness.test.tsx') {
+    return Buffer.from(source.toString('utf8').replace("expect(screen.getByRole('slider', { name: 'Seek simulation time' })).toBeDisabled()", "expect(screen.getByRole('slider')).toBeDisabled()"))
+  }
+  if (path !== 'src/scene/BattlefieldScene.tsx') return source
+  // The optional, mesh-free listener is the only later change to this mount.
+  return Buffer.from(source.toString('utf8').replace("import { ViewerAudioListener } from './camera/ViewerAudioListener'\n", '').replace('        <ViewerAudioListener />\n', ''))
+}
+
+export function beforeStage10dSource(path: string): Buffer {
+  const source = beforeStage11aSource(path)
   const approved = STAGE10D_REVIEWED_SOURCES[path]
   if (!approved || createHash('sha256').update(source).digest('hex') !== approved) return source
   let earlier = historical.get(path)

@@ -9,6 +9,7 @@ import { deriveAircraftState, deriveRuntimeWorldState, simulationStore, useSimul
 import type { Vec3 } from './effects/BattleEffects'
 
 import { CameraRig } from './camera/CameraRig'
+import { ViewerAudioListener } from './camera/ViewerAudioListener'
 import { periodicAngle } from './effects/aftermath/effectClocks'
 import { ImpactEffect, MissileFlight, StovlExhaust, TracerBurst } from './effects/BattleEffects'
 import { Stage3BattleEffects } from './effects/Stage3BattleEffects'
@@ -228,6 +229,7 @@ export function BattlefieldScene() {
         <WorldShell />
         <HarborNavalAssets />
         <DynamicBattlefield />
+        <ViewerAudioListener />
         <SceneReadiness />
       </Canvas>
     </div>

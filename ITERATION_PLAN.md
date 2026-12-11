@@ -22,6 +22,8 @@ The scenario and map specifications should not be casually rewritten during impl
 
 ## Current Sequencing Decision
 
+**Stage 11A, Procedural Blast Audio and Sound Propagation, is COMPLETE.** The viewer starts silent and can synthesize 36 existing blast sounds on demand. Arrival time, level, stereo direction and tonal rolloff follow the live camera and observation clock. [Stage 11A acceptance and recordings](STAGE11A_ACCEPTANCE.md)
+
 **Stage 10D, Facility Boundaries, Entrances, and Coastal Remnants, is COMPLETE.** The normal viewer includes the connected harbor courtyard, the Radar Hill gate and raised cabin, all 11 mapped storage and radar openings, two wind-driven ownership flags, and both fitted coastal remnants. [Stage 10D acceptance and evidence](STAGE10D_ACCEPTANCE.md)
 
 **Stage 10C, Dawn Lighting, Atmosphere, and Water, is COMPLETE.** The normal viewer shares one dawn direction across sky, focused shadows and water. Refined sea, harbor, wash and creek shading and contact-driven LAV traces retain the existing support surfaces. [Stage 10C acceptance and evidence](STAGE10C_ACCEPTANCE.md)
@@ -89,6 +91,7 @@ The intended sequence is:
 17. refine the procedural materials, vegetation, service facilities and roadside detail in Stage 10B, with accessible environment views and matched live acceptance.
 18. refine dawn lighting, depth, coastal water and landing-frontage finishes in Stage 10C, with matched native playback and rendering measurements.
 19. detail the facility boundaries, entrances and coastal remnants in Stage 10D, with grounded additions and original flags checked in the existing viewer.
+20. introduce procedural blast audio and distance-based sound propagation in Stage 11A, with native playback and an accessible sound control.
 
 This sequencing does not authorize generalized vehicle AI, pathfinding, emergent combat simulation, or nondeterministic outcomes. Movement and reactions remain authored and derived from absolute simulation time.
 
@@ -988,7 +991,7 @@ The existing accepted images identify concrete presentation priorities: Beach in
 
 Create `STAGE6C_ACCEPTANCE.md` only during verified implementation, with actual paired-view references, changes, measurements, checks and limitations. The Stage 6C implementation contract is preserved in commit `1bc6bdc`. This preparation update does not claim visual fixes, optimization or new test results.
 
-After all required visual, rendering-cost and integration acceptance passes, mark Stage 6C and parent Stage 6 COMPLETE for the agreed visual/scripted/aftermath scope. Keep status truthful if a required item remains unmet. Audio stays outside the current core plan; no production-build or deployment claim is implied by permitted development/no-emit checks.
+After all required visual, rendering-cost and integration acceptance passes, mark Stage 6C and parent Stage 6 COMPLETE for the agreed visual/scripted/aftermath scope. Keep status truthful if a required item remains unmet. Audio was outside the Stage 6 scope. The permitted development and no-emit checks apply to that historical delivery.
 
 ## Aftermath Contract — Stage 6B
 
@@ -1310,13 +1313,23 @@ Median readiness measured 4.91 s and warm frame P95 peaked at 17.6 ms across six
 
 # Stage 10D — Facility Boundaries, Entrances, and Coastal Remnants
 
-**Original scope, 2026-12-05, against `8389209`.** Give the harbor service courtyard a continuous yard edge and entrance, and give Radar Hill a grounded observation cabin and a readable approach. Resolve the mapped road, rail and utility openings in the existing fuel, ammunition and radar boundaries. Develop their terrain-fitted fence sections, gate assemblies and short walls with the shared procedural finishes. Record any new permanent footprints in the map and diagram.
+**Original scope, 2026-12-05, against `8389209`.** The Stage 10D prompt is preserved in `1e09cef`. Give the harbor service courtyard a continuous yard edge and entrance, and give Radar Hill a grounded observation cabin and a readable approach. Resolve the mapped road, rail and utility openings in the existing fuel, ammunition and radar boundaries. Develop their terrain-fitted fence sections, gate assemblies and short walls with the shared procedural finishes. Record any new permanent footprints in the map and diagram.
 
 Create original Attacker and Defender flags tied to existing ownership and move them with the observation clock and wind. Refine the two mapped coastal remnants with worn concrete, inert props and fitted sand transitions. Preserve the human-visibility constraint, authored behavior, original 29 presets and both landing groups' support, swept clearance and visibility.
 
 Accept the stage with matched live views and playback, mounted clearance and footing measurements, flag attachment and clock checks, rendering costs and reproducible camera instructions. Record the verified results in `STAGE10D_ACCEPTANCE.md`, curated evidence in `stage10d-evidence/` and optional raw work in `stage10d-review.local/`.
 
 **Complete, 2026-12-10.** The two-row storage fences and single radar fence fit their existing roads, rail bed and utility crossings. There are 46 matched camera pairs and seven native 1× clips. Mounted checks cover all 22 row and courtyard openings, all 44 gate footings and both landing reservations. Warm frame P95 stayed at or below 17.6 ms, and native graphics recovery retained its paused clock and later resumed. The full suite had 835 passes and the same six inherited manifest-hash failures as Stage 10C. [Stage 10D acceptance and evidence](STAGE10D_ACCEPTANCE.md)
+
+# Stage 11A — Procedural Blast Audio and Sound Propagation
+
+**Original scope, 2026-12-10, against `1e09cef`.** Introduce an optional viewer audio layer after the Stage 10 visual passes. Resolve the existing fuel cascade, ammunition cook-off and representative ship, bridge and armor impacts to stable sound events at their mounted origins and times. Synthesize original sound variants from text-editable recipes and share a bounded set of buffers and voices. Provide an explicit sound toggle and master volume.
+
+Use the live camera as the listener. Model propagation in simulation time, with distance falloff, tonal rolloff and stereo direction. Preserve the authored map, scenario, visual effects and guide while handling pause, seek, restart, playback speeds, camera cuts and graphics recovery. Measure arrival, level, clipping, playback cost and resource use in the actual viewer.
+
+Accept the stage with reproducible near and far recordings, native sequence playback, regression checks and stable resources. Record results and listening links in `STAGE11A_ACCEPTANCE.md`, curated media and measured receipts in `stage11a-evidence/`, and optional raw work in `stage11a-review.local/`.
+
+**Complete, 2026-12-11.** Seven sound families generate 12 mono buffers on first enable. The 100 m, 343 m and 1,000 m takes match the calculated crossing times. The 1× full guide ran through T+190 with all 11 cuts, and the late armor wave arrived after the scripted endpoint. Render submissions match Stage 10D across 17 poses, as do all 29 world checkpoints. Warm frame P95 reached 16.9 ms with audio enabled. The full suite passed 846 tests and reproduced the six inherited manifest-hash failures. [Stage 11A acceptance and recordings](STAGE11A_ACCEPTANCE.md)
 
 # Stage Execution Rules
 

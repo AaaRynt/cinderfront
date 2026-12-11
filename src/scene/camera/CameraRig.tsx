@@ -5,6 +5,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { PerspectiveCamera, Vector3 } from 'three'
 
+import { mountedCameraRequests } from '@/audio/viewerAudio'
 import { simulationStore } from '@/simulation'
 
 import { cameraFrame, followYawDelta, viewportFov, type CameraFrame } from './cameraFraming'
@@ -79,6 +80,7 @@ export function CameraRig() {
     lastHeight.current = size.height
     settle.current = initial ? 0 : 0.22
     orbit.update()
+    mountedCameraRequests.set(camera, requestId)
   }, [get, preset, requestId])
 
   useFrame(({ camera, size }, delta) => {

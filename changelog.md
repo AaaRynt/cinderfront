@@ -427,3 +427,9 @@ The 38 matched views, six native 1× clips and full guide runs cover both shore 
 Opened the fitted harbor, fuel, ammunition and Radar Hill boundaries at their existing approaches. The harbor gate office now opens into a continuous service yard, and a raised cabin and gravel walk mark the Radar Hill road entrance. The two coastal remnants use fractured concrete, weathered crossed steel and settled sand. Original flags at the harbor and on Wasp move with the observation clock and wind.
 
 The 46 matched views and seven native 1× clips document the entrances, flags, event windows and both landings. All 22 mounted gaps and 44 gate footings passed inspection. Warm frame P95 reached 17.6 ms and all measured rendering costs fit the frozen budget. Native context recovery retained the observation time and resumed normal playback. The full suite passed 835 tests and reproduced the six historical manifest-hash failures. [Stage 10D acceptance and evidence](STAGE10D_ACCEPTANCE.md)
+
+## Stage 11A — Procedural Blast Audio and Sound Propagation (2026-12-11)
+
+Added opt-in sound and master volume to the viewer. A shared procedural library covers 36 existing blast sources, including fuel, ammunition, ship, bridge and armor hits. Direct waves reach the moving camera on the observation clock. The mixer applies distance loss, tonal rolloff and stereo direction at arrival.
+
+The recordings compare the fuel cascade at the same master volume and cover the native ammunition and impact sequences. The full guide reached T+190, a pending wave arrived after the scripted endpoint, and graphics recovery retained the paused clock and pending sound. Render submissions matched Stage 10D in 17 poses. The busiest measured window had a 16.9 ms warm frame P95 with sound enabled. The full suite passed 846 tests and reproduced the six historical manifest-hash failures. [Stage 11A acceptance and recordings](STAGE11A_ACCEPTANCE.md)

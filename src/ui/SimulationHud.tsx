@@ -11,6 +11,8 @@ import { ENVIRONMENT_DETAILS } from '@/scene/camera/environmentDetails'
 import { HIGHLIGHT_CUES } from '@/scene/camera/observationCues'
 import { formatRuntimeTime, quantizeRuntimeTime, SIMULATION_EVENTS } from '@/simulation'
 
+import { ViewerSoundControls } from './ViewerSoundControls'
+
 interface TimelineEventView {
   code: SimulationEvent['id']
   label: string
@@ -199,7 +201,7 @@ const ObservationControls = memo(function ObservationControls({ guided, ready, o
 
 const OperationalStatus = memo(function OperationalStatus(battlefieldStatus: BattlefieldStatus) {
   return (
-    <aside className="absolute top-[82px] right-3 w-[300px] max-[900px]:top-[126px] max-[760px]:w-[260px]" aria-label="Operational status">
+    <aside className="absolute top-0 right-0 w-[300px] max-[760px]:w-[260px]" aria-label="Operational status">
       <p className="hud-panel m-0 mb-2 px-3 py-2 font-mono text-[11px] leading-4 text-(--ink)" aria-label="Deployment summary">
         {battlefieldStatus.embarkedPayload}
       </p>
@@ -273,25 +275,37 @@ export function SimulationHud({ readiness, battlefieldStatus, duration, latestEv
 
   return (
     <div className="hud-shell">
-      <header className="hud-panel absolute top-3 right-3 left-3 z-20 flex min-h-[58px] items-center justify-between gap-4 px-3 py-2 max-[900px]:flex-wrap max-[900px]:gap-2">
-        <div className="flex shrink-0 items-center gap-3">
-          <div aria-hidden="true" className="grid size-9 place-items-center border border-[#e9a94d70] bg-[#e9a94d12] font-mono text-[11px] font-bold text-(--amber-bright) max-[380px]:hidden">
-            CF
+      <div className="absolute inset-x-3 top-3">
+        <header className="hud-panel relative z-20 flex min-h-[58px] items-center justify-between gap-4 px-3 py-2 max-[900px]:flex-wrap max-[900px]:gap-2">
+          <div className="flex shrink-0 items-center gap-3">
+            <div aria-hidden="true" className="grid size-9 place-items-center border border-[#e9a94d70] bg-[#e9a94d12] font-mono text-[11px] font-bold text-(--amber-bright) max-[380px]:hidden">
+              CF
+            </div>
+            <div>
+              <p className="m-0 font-mono text-[9px] leading-[1.2] font-semibold tracking-[0.17em] text-(--muted) uppercase">Cinderfront</p>
+              <h1 className="m-0 mt-1 text-[15px] leading-none font-semibold tracking-wider uppercase">Ash Harbor</h1>
+            </div>
           </div>
-          <div>
-            <p className="m-0 font-mono text-[9px] leading-[1.2] font-semibold tracking-[0.17em] text-(--muted) uppercase">Cinderfront</p>
-            <h1 className="m-0 mt-1 text-[15px] leading-none font-semibold tracking-wider uppercase">Ash Harbor</h1>
+          <ObservationControls guided={guidedCue !== null} ready={readiness.phase === 'ready'} onToggleGuide={onToggleGuide} onPreviewHighlight={onPreviewHighlight} />
+          <CameraMenu />
+          <ViewerSoundControls ready={readiness.phase === 'ready'} />
+          <div className="flex shrink-0 flex-col border-l border-(--hud-edge) pl-4 text-right font-mono max-[760px]:hidden" data-testid="mission-clock">
+            <span className="text-[17px] text-(--amber-bright)">{relativeTime}</span>
+            <strong className="text-[10px] font-normal text-(--muted)">{localTime}</strong>
+          </div>
+        </header>
+        <div className="relative mt-3">
+          <OperationalStatus {...battlefieldStatus} />
+          <div className="pointer-events-none absolute top-0 left-0 max-w-[calc(100%-316px)] font-mono text-[10px] leading-4 text-[#c2d1c0] max-[760px]:max-w-[calc(100%-266px)]">
+            <p className="m-0 text-(--amber-bright)">{time >= duration ? 'AFTERMATH OBSERVATION' : 'SCRIPTED OPERATION'}</p>
+            <p className="m-0">{time >= duration ? `Elapsed ${formatRuntimeTime(time - duration).slice(2)} · 51 events complete` : '51 events · 0–180 s'}</p>
+            <p aria-live="polite" aria-atomic="true" className="m-0 mt-1 text-(--amber-bright)" data-testid="observation-mode">
+              {guidedCue ? `Guided view · ${guidedCue.title}` : 'Manual view'}
+            </p>
+            <p className="m-0 mt-1 text-[#9daea9]">Orbit · right-drag pan · scroll zoom</p>
           </div>
         </div>
-        <ObservationControls guided={guidedCue !== null} ready={readiness.phase === 'ready'} onToggleGuide={onToggleGuide} onPreviewHighlight={onPreviewHighlight} />
-        <CameraMenu />
-        <div className="flex shrink-0 flex-col border-l border-(--hud-edge) pl-4 text-right font-mono max-[760px]:hidden" data-testid="mission-clock">
-          <span className="text-[17px] text-(--amber-bright)">{relativeTime}</span>
-          <strong className="text-[10px] font-normal text-(--muted)">{localTime}</strong>
-        </div>
-      </header>
-
-      <OperationalStatus {...battlefieldStatus} />
+      </div>
 
       <section className="hud-panel absolute right-3 bottom-3 left-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-2 px-3 py-2 max-[900px]:grid-cols-1" aria-label="Simulation timeline">
         <div aria-atomic="true" aria-live="polite" className="flex min-w-0 items-start justify-between gap-3">
@@ -392,15 +406,6 @@ export function SimulationHud({ readiness, battlefieldStatus, duration, latestEv
           </div>
         </div>
       </section>
-
-      <div className="pointer-events-none absolute top-[82px] left-3 max-w-[calc(100%-340px)] font-mono text-[10px] leading-4 text-[#c2d1c0] max-[900px]:top-[126px] max-[760px]:max-w-[calc(100%-290px)]">
-        <p className="m-0 text-(--amber-bright)">{time >= duration ? 'AFTERMATH OBSERVATION' : 'SCRIPTED OPERATION'}</p>
-        <p className="m-0">{time >= duration ? `Elapsed ${formatRuntimeTime(time - duration).slice(2)} · 51 events complete` : '51 events · 0–180 s'}</p>
-        <p aria-live="polite" aria-atomic="true" className="m-0 mt-1 text-(--amber-bright)" data-testid="observation-mode">
-          {guidedCue ? `Guided view · ${guidedCue.title}` : 'Manual view'}
-        </p>
-        <p className="m-0 mt-1 text-[#9daea9]">Orbit · right-drag pan · scroll zoom</p>
-      </div>
     </div>
   )
 }

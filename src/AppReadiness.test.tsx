@@ -31,7 +31,7 @@ describe('readiness interface integration', () => {
     fireEvent.keyDown(window, { code: 'Enter' })
     fireEvent.keyDown(window, { code: 'End' })
     expect(simulationStore.getState()).toMatchObject({ timeSeconds: 0, isPlaying: false })
-    expect(screen.getByRole('slider')).toBeDisabled()
+    expect(screen.getByRole('slider', { name: 'Seek simulation time' })).toBeDisabled()
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'lcac-east' } })
     const request = useCameraStore.getState().requestId
     fireEvent.click(screen.getByRole('button', { name: 'Recenter selected camera' }))

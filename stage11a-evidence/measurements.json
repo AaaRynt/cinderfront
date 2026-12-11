@@ -1,0 +1,3639 @@
+{
+  "reference": "1e09cef",
+  "settings": {
+    "before": {
+      "viewer": {
+        "viewport": [1280, 720],
+        "buffer": [1280, 720],
+        "dpr": 1,
+        "aa": true,
+        "shadows": [true, 1],
+        "tone": [4, 1.1],
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "visible": "visible",
+        "focus": true,
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "source": "700671f409cb667df5e6342ead7f5db90cb0d193d0dd5547497bf2cf259b1c90",
+      "manifests": [
+        ["package.json", "f09ef009f82284ab08cf5f1ed6579857f00989dbcbcc8874621cce89ecd9966f"],
+        ["pnpm-lock.yaml", "ddbe5e9cb06039619a6847552e272acc4fdeccc7876a5dea907cef210e8e6b8f"]
+      ]
+    },
+    "after": {
+      "viewer": {
+        "viewport": [1280, 720],
+        "buffer": [1280, 720],
+        "dpr": 1,
+        "aa": true,
+        "shadows": [true, 1],
+        "tone": [4, 1.1],
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "visible": "visible",
+        "focus": true,
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "source": "34cd2a32ec8d2fd419aeaaf2cdc89ab24b814d388ac6530ab8e087de391af726",
+      "manifests": [
+        ["package.json", "f09ef009f82284ab08cf5f1ed6579857f00989dbcbcc8874621cce89ecd9966f"],
+        ["pnpm-lock.yaml", "ddbe5e9cb06039619a6847552e272acc4fdeccc7876a5dea907cef210e8e6b8f"]
+      ]
+    }
+  },
+  "authorities": {
+    "assets/map/map-spec.yaml": "3ed9b3b706cbaaf11edb7dc861f5e3a64a1c4a5eaa6199971a65180ec54f12ef",
+    "assets/map/map-layout.svg": "734ecf86ce95f146e5b1325f2b2cf15c69b9d55ae1e921bca099193319c59fe1",
+    "assets/scenario/scenario-spec.yaml": "963e49965fcd7d4aec3d20cabc86dad8f0be6c8f3e3d09911adb63c5f7af5a82",
+    "assets/scenario/scenario-timeline.md": "14d4c008f11b56e44fb5d5598f41868471615d5744070e7dc8965bf96ef85aa2"
+  },
+  "pins": {
+    "src/simulation/fixtures/stage7cConstructionPreservation.json": "8fd42db977266f73474c3b5170e7eac8a4d1343cf043de1e9702631d42aef7f8",
+    "src/simulation/fixtures/stage7cPresentationPreservation.json": "b9b2edaa99a7a2ad8cea44e9e643be0e478c8edeb7d034cadc7aa2caed1e0df3"
+  },
+  "catalog": [
+    {
+      "id": "radar_hill_near_hit",
+      "atSeconds": 36,
+      "position": [3115, 174, 3330],
+      "family": "ground",
+      "salience": 0.53
+    },
+    {
+      "id": "pantsir_01_destroyed",
+      "atSeconds": 42,
+      "position": [3050, 174, 3375],
+      "family": "armor",
+      "salience": 0.74
+    },
+    {
+      "id": "primary_radar_disabled",
+      "atSeconds": 45,
+      "position": [3550, 216, 4150],
+      "family": "ground",
+      "salience": 0.74
+    },
+    {
+      "id": "harbor_first_hit",
+      "atSeconds": 48,
+      "position": [-3650, 32, 4330],
+      "family": "ground",
+      "salience": 0.74
+    },
+    {
+      "id": "talwar_first_hit",
+      "atSeconds": 72,
+      "position": [-3769.6142863341706, 7.4, 3850.221324928446],
+      "family": "ship",
+      "salience": 0.77
+    },
+    {
+      "id": "industrial_pipeline_hit",
+      "atSeconds": 78,
+      "position": [-1450, 43.038076223739225, 2500],
+      "family": "fuel-burst",
+      "salience": 0.43142857142857144
+    },
+    {
+      "id": "trunk-header-sympathetic-rupture",
+      "atSeconds": 81.2,
+      "position": [-1200, 39.78356063386259, 2300],
+      "family": "fuel-burst",
+      "salience": 0.3933333333333333
+    },
+    {
+      "id": "fuel_tank_initial_hit",
+      "atSeconds": 86,
+      "position": [-550, 57.9375, 2050],
+      "family": "fuel-burst",
+      "salience": 0.5838095238095238
+    },
+    {
+      "id": "tank-05-feed-line-rupture",
+      "atSeconds": 88.6,
+      "position": [-670, 38.3375, 2050],
+      "family": "fuel-burst",
+      "salience": 0.4123809523809524
+    },
+    {
+      "id": "central-bund-spill-ignition",
+      "atSeconds": 90.7,
+      "position": [-760, 36.4375, 2185],
+      "family": "fuel-burst",
+      "salience": 0.46952380952380957
+    },
+    {
+      "id": "fuel_storage_cascade",
+      "atSeconds": 92,
+      "position": [-545, 43.9375, 2050],
+      "family": "fuel-cascade",
+      "salience": 1
+    },
+    {
+      "id": "tank-04-shell-flashover",
+      "atSeconds": 95.2,
+      "position": [-1050, 53.9375, 2050],
+      "family": "fuel-burst",
+      "salience": 0.6980952380952381
+    },
+    {
+      "id": "transfer-manifold-burst",
+      "atSeconds": 97.6,
+      "position": [400, 44.45625, 2025],
+      "family": "fuel-burst",
+      "salience": 0.5647619047619048
+    },
+    {
+      "id": "tank-06-rim-seal-ignition",
+      "atSeconds": 101.4,
+      "position": [-50, 53.9375, 2050],
+      "family": "fuel-burst",
+      "salience": 0.621904761904762
+    },
+    {
+      "id": "north-pipe-header-rupture",
+      "atSeconds": 105.6,
+      "position": [-300, 39.14736611966043, 2300],
+      "family": "fuel-burst",
+      "salience": 0.46952380952380957
+    },
+    {
+      "id": "tank-02-vent-flashover",
+      "atSeconds": 109.8,
+      "position": [-550, 55.9375, 2550],
+      "family": "fuel-burst",
+      "salience": 0.5838095238095238
+    },
+    {
+      "id": "talwar_second_hit",
+      "atSeconds": 115,
+      "position": [-3728.577305385536, 5.1, 3853.5986307513435],
+      "family": "ship",
+      "salience": 0.77
+    },
+    {
+      "id": "ammo-cookoff-01",
+      "atSeconds": 116.35,
+      "position": [1800, 58.819377361790366, 2350],
+      "family": "cookoff",
+      "salience": 0.4682
+    },
+    {
+      "id": "ammo-cookoff-02",
+      "atSeconds": 117.25,
+      "position": [1800, 57.769922886990074, 1800],
+      "family": "cookoff",
+      "salience": 0.5144
+    },
+    {
+      "id": "ammo-cookoff-03",
+      "atSeconds": 118.95,
+      "position": [1300, 58.21191176230259, 2350],
+      "family": "cookoff",
+      "salience": 0.44179999999999997
+    },
+    {
+      "id": "ammo-cookoff-04",
+      "atSeconds": 120.15,
+      "position": [2300, 57.60100908424683, 1800],
+      "family": "cookoff",
+      "salience": 0.5408
+    },
+    {
+      "id": "pantsir_02_destroyed",
+      "atSeconds": 121,
+      "position": [5433.131562933775, 47.648851134854965, -1750.136712216702],
+      "family": "armor",
+      "salience": 0.7
+    },
+    {
+      "id": "ammo-cookoff-05",
+      "atSeconds": 121.95,
+      "position": [2300, 63.43502786523798, 2350],
+      "family": "cookoff",
+      "salience": 0.48139999999999994
+    },
+    {
+      "id": "ammo-cookoff-06",
+      "atSeconds": 123.45,
+      "position": [1800, 58.02192288699007, 1800],
+      "family": "cookoff",
+      "salience": 0.5606
+    },
+    {
+      "id": "rescue_route_secondary_hit",
+      "atSeconds": 125,
+      "position": [3112, 42.90134392909633, -295],
+      "family": "ground",
+      "salience": 0.73
+    },
+    {
+      "id": "ammo-cookoff-07",
+      "atSeconds": 125.2,
+      "position": [1300, 58.51791176230259, 2350],
+      "family": "cookoff",
+      "salience": 0.4979
+    },
+    {
+      "id": "ammo-cookoff-08",
+      "atSeconds": 126.75,
+      "position": [2300, 63.66902786523798, 2350],
+      "family": "cookoff",
+      "salience": 0.5243
+    },
+    {
+      "id": "molniya_fragment_damage",
+      "atSeconds": 128,
+      "position": [-4878.849377957699, 4.263782005214844, 3426.966435889866],
+      "family": "ship",
+      "salience": 0.46
+    },
+    {
+      "id": "ammo-cookoff-09",
+      "atSeconds": 128.5,
+      "position": [1300, 59.11776522366955, 1800],
+      "family": "cookoff",
+      "salience": 0.587
+    },
+    {
+      "id": "ammunition_storage_primary_detonation",
+      "atSeconds": 132,
+      "position": [1300, 55.69776522366955, 1800],
+      "family": "ammo-main",
+      "salience": 1
+    },
+    {
+      "id": "btr_01_disabled",
+      "atSeconds": 133,
+      "position": [720.2228896545057, 46.20554291828404, 1330.8906185041203],
+      "family": "armor",
+      "salience": 0.59
+    },
+    {
+      "id": "ammo-afterburst-1",
+      "atSeconds": 136.2,
+      "position": [1800, 59.64737736179037, 2350],
+      "family": "cookoff",
+      "salience": 0.64
+    },
+    {
+      "id": "su30_01_damaged",
+      "atSeconds": 137,
+      "position": [1804.8509759098258, 900.411424798948, -1524.300626143417],
+      "family": "armor",
+      "salience": 0.43
+    },
+    {
+      "id": "ammo-afterburst-2",
+      "atSeconds": 143.7,
+      "position": [2300, 64.79102786523798, 2350],
+      "family": "cookoff",
+      "salience": 0.5800000000000001
+    },
+    {
+      "id": "ammo-afterburst-3",
+      "atSeconds": 156.4,
+      "position": [1300, 60.497765223669546, 1800],
+      "family": "cookoff",
+      "salience": 0.52
+    },
+    {
+      "id": "t72_lead_destroyed",
+      "atSeconds": 158,
+      "position": [6075.248954445139, 48.69943153405549, 250.1215104625532],
+      "family": "armor",
+      "salience": 0.74
+    }
+  ],
+  "recordings": {
+    "fuel-100m": {
+      "event": "fuel_storage_cascade",
+      "emissionSeconds": 92,
+      "distanceMeters": 99.99999999999996,
+      "expectedForDistanceSeconds": 92.29154518950438,
+      "schedulerSeconds": 92.29154519041373,
+      "dispatchObservationSeconds": 92.29999999999994,
+      "recorderOnsetObservationSeconds": 92.34266666666667,
+      "graphOnsetAfterScheduledMs": 6.000000000000227,
+      "scheduleLeadMs": 5.999999999999783,
+      "normalizedThresholdDbfs": -46.85262611119917,
+      "beforeOnsetRmsDbfs": -58.72743992239745,
+      "reportedCutoffHz": 6831.635100293931,
+      "pan": -1.906767056523346e-16,
+      "attackRmsDbfs": -17.178252971078216,
+      "leftMinusRightDb": -0.00008113494157768741,
+      "attackPeakDbfs": -9.77518682476393,
+      "roomRmsDbfs": -24.469114964561417,
+      "peakDbfs": -9.77518682476393,
+      "clipSamples": 0,
+      "compressorReductionDb": -0.8568402528762817,
+      "nativeCaptureFps": 59.861111111111086,
+      "voices": {
+        "maxActive": 2,
+        "maxReleasing": 0,
+        "attacks": 3
+      },
+      "camera": {
+        "pos": [-641.6389978134513, 69.64555518921551, 2050],
+        "aim": [-545, 43.9375, 2050],
+        "preset": "fuel-shock",
+        "start": 91.2,
+        "end": 98.4
+      },
+      "highToMidDb": -10.020631398304635,
+      "lowToMidDb": 7.564973703383275
+    },
+    "fuel-343m": {
+      "event": "fuel_storage_cascade",
+      "emissionSeconds": 92,
+      "distanceMeters": 343.00000000000006,
+      "expectedForDistanceSeconds": 93,
+      "schedulerSeconds": 93.00000000198672,
+      "dispatchObservationSeconds": 93.03333333333323,
+      "recorderOnsetObservationSeconds": 93.05199999999999,
+      "graphOnsetAfterScheduledMs": 6.000000000000227,
+      "scheduleLeadMs": 6.000000000000227,
+      "normalizedThresholdDbfs": -51.9480951900167,
+      "beforeOnsetRmsDbfs": -89.93404940624116,
+      "reportedCutoffHz": 4319.067983607458,
+      "pan": -1.906767056523346e-16,
+      "attackRmsDbfs": -22.43801935920425,
+      "leftMinusRightDb": 0,
+      "attackPeakDbfs": -14.870655903581468,
+      "roomRmsDbfs": -30.332987199453992,
+      "peakDbfs": -12.217626995446098,
+      "clipSamples": 0,
+      "compressorReductionDb": -0.07953373342752457,
+      "nativeCaptureFps": 0,
+      "voices": {
+        "maxActive": 2,
+        "maxReleasing": 0,
+        "attacks": 3
+      },
+      "camera": {
+        "pos": [-876.4717625001381, 132.1161292990092, 2050],
+        "aim": [-545, 43.9375, 2050],
+        "preset": "fuel-shock",
+        "start": 91.2,
+        "end": 98.4
+      },
+      "highToMidDb": -11.53195969888797,
+      "lowToMidDb": 7.544870505355384
+    },
+    "fuel-1000m": {
+      "event": "fuel_storage_cascade",
+      "emissionSeconds": 92,
+      "distanceMeters": 999.9999999999998,
+      "expectedForDistanceSeconds": 94.91545189504373,
+      "schedulerSeconds": 94.91545189619043,
+      "dispatchObservationSeconds": 94.93333333333312,
+      "recorderOnsetObservationSeconds": 94.95066666666668,
+      "graphOnsetAfterScheduledMs": 6.000000000000227,
+      "scheduleLeadMs": 6.000000000000227,
+      "normalizedThresholdDbfs": -59.90180362082221,
+      "beforeOnsetRmsDbfs": -240,
+      "reportedCutoffHz": 2144.982076455245,
+      "pan": -1.906767056523346e-16,
+      "attackRmsDbfs": -30.02320670972881,
+      "leftMinusRightDb": 0,
+      "attackPeakDbfs": -22.82436433438697,
+      "roomRmsDbfs": -37.877967827041495,
+      "peakDbfs": -19.802199228563683,
+      "clipSamples": 0,
+      "compressorReductionDb": -0.0001342038594884798,
+      "nativeCaptureFps": 59.8717948717949,
+      "voices": {
+        "maxActive": 2,
+        "maxReleasing": 0,
+        "attacks": 3
+      },
+      "camera": {
+        "pos": [-1511.389978134513, 301.01805189215514, 2050],
+        "aim": [-545, 43.9375, 2050],
+        "preset": "fuel-shock",
+        "start": 91.2,
+        "end": 99
+      },
+      "highToMidDb": -17.487186621162113,
+      "lowToMidDb": 7.537328038161311
+    },
+    "fuel-left": {
+      "event": "fuel_storage_cascade",
+      "emissionSeconds": 92,
+      "distanceMeters": 343.00000000000006,
+      "expectedForDistanceSeconds": 93,
+      "schedulerSeconds": 93.00000000198675,
+      "dispatchObservationSeconds": 93.03333333333326,
+      "recorderOnsetObservationSeconds": 93.072,
+      "graphOnsetAfterScheduledMs": 6.000000000000227,
+      "scheduleLeadMs": 6.000000000000227,
+      "normalizedThresholdDbfs": -49.15888340877822,
+      "beforeOnsetRmsDbfs": -240,
+      "reportedCutoffHz": 4319.067983607458,
+      "pan": -0.7837149107529143,
+      "attackRmsDbfs": -24.235458457923254,
+      "leftMinusRightDb": 15.3135570936494,
+      "attackPeakDbfs": -12.081444122342987,
+      "roomRmsDbfs": -30.332986702775745,
+      "peakDbfs": -12.081444122342987,
+      "clipSamples": 0,
+      "compressorReductionDb": -0.09428036957979202,
+      "nativeCaptureFps": 0,
+      "voices": {
+        "maxActive": 1,
+        "maxReleasing": 0,
+        "attacks": 1
+      },
+      "camera": {
+        "pos": [-876.4717625001381, 132.1161292990092, 2050],
+        "aim": [-786.4717625001381, 94.1161292990092, 2305],
+        "preset": "fuel-shock",
+        "start": 91.7,
+        "end": 95.5
+      },
+      "highToMidDb": -11.52773363224907,
+      "lowToMidDb": 7.550134906790983
+    },
+    "fuel-right": {
+      "event": "fuel_storage_cascade",
+      "emissionSeconds": 92,
+      "distanceMeters": 343.00000000000006,
+      "expectedForDistanceSeconds": 93,
+      "schedulerSeconds": 93.00000000198675,
+      "dispatchObservationSeconds": 93.03333333333326,
+      "recorderOnsetObservationSeconds": 93.072,
+      "graphOnsetAfterScheduledMs": 5.999999999993122,
+      "scheduleLeadMs": 6.000000000000227,
+      "normalizedThresholdDbfs": -49.15888340877822,
+      "beforeOnsetRmsDbfs": -240,
+      "reportedCutoffHz": 4319.067983607458,
+      "pan": 0.7837149107529142,
+      "attackRmsDbfs": -24.235458457923254,
+      "leftMinusRightDb": -15.3135570936494,
+      "attackPeakDbfs": -12.081444122342987,
+      "roomRmsDbfs": -30.332986702775745,
+      "peakDbfs": -12.081444122342987,
+      "clipSamples": 0,
+      "compressorReductionDb": -0.09559512138366699,
+      "nativeCaptureFps": 0,
+      "voices": {
+        "maxActive": 1,
+        "maxReleasing": 0,
+        "attacks": 1
+      },
+      "camera": {
+        "pos": [-876.4717625001381, 132.1161292990092, 2050],
+        "aim": [-786.4717625001381, 94.1161292990092, 1795],
+        "preset": "fuel-shock",
+        "start": 91.7,
+        "end": 95.5
+      },
+      "highToMidDb": -11.52773363224907,
+      "lowToMidDb": 7.550134906790983
+    },
+    "ammo": {
+      "event": "ammunition_storage_primary_detonation",
+      "emissionSeconds": 132,
+      "distanceMeters": 520.5874408651737,
+      "expectedForDistanceSeconds": 133.51774764100634,
+      "schedulerSeconds": 133.51774764259554,
+      "dispatchObservationSeconds": 133.5333333333323,
+      "recorderOnsetObservationSeconds": 133.57466666666667,
+      "graphOnsetAfterScheduledMs": 6.000000000000227,
+      "scheduleLeadMs": 6.000000000000227,
+      "normalizedThresholdDbfs": -51.86192452486419,
+      "beforeOnsetRmsDbfs": -85.50997703077036,
+      "reportedCutoffHz": 3342.2419245385845,
+      "pan": 0.67438907737721,
+      "attackRmsDbfs": -28.93998275839216,
+      "leftMinusRightDb": -11.651636812711516,
+      "attackPeakDbfs": -14.784485238428955,
+      "roomRmsDbfs": -47.36010758245552,
+      "peakDbfs": -14.784485238428955,
+      "clipSamples": 0,
+      "compressorReductionDb": -0.0001387033989885822,
+      "nativeCaptureFps": 60.282258064516135,
+      "voices": {
+        "maxActive": 3,
+        "maxReleasing": 0,
+        "attacks": 16
+      },
+      "camera": {
+        "pos": [1648, 278, 1483],
+        "aim": [1780, 48, 2080],
+        "preset": "ammunition",
+        "start": 115.2,
+        "end": 140
+      },
+      "highToMidDb": -5.193449161623508,
+      "lowToMidDb": 4.831988066386621
+    },
+    "ship-first": {
+      "event": "talwar_first_hit",
+      "emissionSeconds": 72,
+      "distanceMeters": 182,
+      "expectedForDistanceSeconds": 72.53061224489795,
+      "schedulerSeconds": 72.5306122461954,
+      "dispatchObservationSeconds": 72.53333333333326,
+      "recorderOnsetObservationSeconds": 72.57066666666668,
+      "graphOnsetAfterScheduledMs": 6.000000000000227,
+      "scheduleLeadMs": 5.999999999993122,
+      "normalizedThresholdDbfs": -49.83605063768894,
+      "beforeOnsetRmsDbfs": -240,
+      "reportedCutoffHz": 5791.169695306401,
+      "pan": -6.715019261029519e-17,
+      "attackRmsDbfs": -23.701030662002957,
+      "leftMinusRightDb": 0,
+      "attackPeakDbfs": -12.758611351253698,
+      "roomRmsDbfs": -45.819826134250896,
+      "peakDbfs": -12.758611351253698,
+      "clipSamples": 0,
+      "compressorReductionDb": -0.03308715671300888,
+      "nativeCaptureFps": 61.75,
+      "voices": {
+        "maxActive": 1,
+        "maxReleasing": 0,
+        "attacks": 1
+      },
+      "camera": {
+        "pos": [-3898.305902112758, 54.18866044437223, 3970.109978612261],
+        "aim": [-3769.6142863341706, 7.4, 3850.221324928446],
+        "preset": "talwar",
+        "start": 71.3,
+        "end": 75.3
+      },
+      "highToMidDb": -10.52691638938109,
+      "lowToMidDb": 0.7180184425821543
+    },
+    "ship-second": {
+      "event": "talwar_second_hit",
+      "emissionSeconds": 115,
+      "distanceMeters": 194,
+      "expectedForDistanceSeconds": 115.56559766763849,
+      "schedulerSeconds": 115.56559766928349,
+      "dispatchObservationSeconds": 115.5666666666666,
+      "recorderOnsetObservationSeconds": 115.59066666666666,
+      "graphOnsetAfterScheduledMs": 6.000000000000227,
+      "scheduleLeadMs": 6.000000000000227,
+      "normalizedThresholdDbfs": -50.136565005072,
+      "beforeOnsetRmsDbfs": -240,
+      "reportedCutoffHz": 5655.450180107942,
+      "pan": -1.2599314489766724e-16,
+      "attackRmsDbfs": -24.01024916553159,
+      "leftMinusRightDb": 0,
+      "attackPeakDbfs": -13.05912571863676,
+      "roomRmsDbfs": -46.12824644390078,
+      "peakDbfs": -13.05912571863676,
+      "clipSamples": 0,
+      "compressorReductionDb": -0.015325567685067654,
+      "nativeCaptureFps": 62.954545454545574,
+      "voices": {
+        "maxActive": 2,
+        "maxReleasing": 0,
+        "attacks": 2
+      },
+      "camera": {
+        "pos": [-3867.025136564336, 54.97362706707809, 3980.013896305233],
+        "aim": [-3728.577305385536, 5.1, 3853.5986307513435],
+        "preset": "talwar",
+        "start": 114.4,
+        "end": 118.8
+      },
+      "highToMidDb": -10.614624825384546,
+      "lowToMidDb": 0.717550681755105
+    },
+    "bridge": {
+      "event": "rescue_route_secondary_hit",
+      "emissionSeconds": 125,
+      "distanceMeters": 155.00000000000003,
+      "expectedForDistanceSeconds": 125.45189504373178,
+      "schedulerSeconds": 125.45189504424725,
+      "dispatchObservationSeconds": 125.46666666666661,
+      "recorderOnsetObservationSeconds": 125.50533333333335,
+      "graphOnsetAfterScheduledMs": 6.000000000000227,
+      "scheduleLeadMs": 6.000000000000227,
+      "normalizedThresholdDbfs": -49.16563151340852,
+      "beforeOnsetRmsDbfs": -107.17813793973752,
+      "reportedCutoffHz": 6112.970643235933,
+      "pan": 0,
+      "attackRmsDbfs": -21.942858119676867,
+      "leftMinusRightDb": 3.213465049611841e-9,
+      "attackPeakDbfs": -12.088192226973277,
+      "roomRmsDbfs": -47.16176770907927,
+      "peakDbfs": -12.088192226973277,
+      "clipSamples": 0,
+      "compressorReductionDb": -0.09740370512008667,
+      "nativeCaptureFps": 62.36842105263186,
+      "voices": {
+        "maxActive": 2,
+        "maxReleasing": 0,
+        "attacks": 4
+      },
+      "camera": {
+        "pos": [3013.140829822255, 82.74882947238038, -182.46537258405556],
+        "aim": [3112, 42.90134392909633, -295],
+        "preset": "corridor",
+        "start": 124.4,
+        "end": 128.2
+      },
+      "highToMidDb": -3.3620980344511198,
+      "lowToMidDb": 9.081300851351498
+    },
+    "armor": {
+      "event": "t72_lead_destroyed",
+      "emissionSeconds": 158,
+      "distanceMeters": 153.00859610327433,
+      "expectedForDistanceSeconds": 158.44608920146726,
+      "schedulerSeconds": 158.44608920216555,
+      "dispatchObservationSeconds": 158.4666666666666,
+      "recorderOnsetObservationSeconds": 158.4906666666667,
+      "graphOnsetAfterScheduledMs": 6.000000000000227,
+      "scheduleLeadMs": 6.000000000000227,
+      "normalizedThresholdDbfs": -48.70150161429046,
+      "beforeOnsetRmsDbfs": -240,
+      "reportedCutoffHz": 6137.588058641495,
+      "pan": -0.039546869419860346,
+      "attackRmsDbfs": -22.669438985868094,
+      "leftMinusRightDb": 0.5399158421229195,
+      "attackPeakDbfs": -11.624062327855222,
+      "roomRmsDbfs": -53.954232698090934,
+      "peakDbfs": -11.624062327855222,
+      "clipSamples": 0,
+      "compressorReductionDb": -0.17169825732707977,
+      "nativeCaptureFps": 62.14285714285731,
+      "voices": {
+        "maxActive": 1,
+        "maxReleasing": 0,
+        "attacks": 2
+      },
+      "camera": {
+        "pos": [5982.746507031864, 89.31815873301599, 371.6016167486881],
+        "aim": [6075.248954445139, 48.69943153405549, 250.1215104625532],
+        "preset": "t72",
+        "start": 157.3,
+        "end": 161.5
+      },
+      "highToMidDb": -3.9277973888151485,
+      "lowToMidDb": 3.9888640099610244
+    }
+  },
+  "guide": {
+    "tInitial": 0,
+    "tFinal": 190.03333333332512,
+    "frames": 11305,
+    "durationMs": 190032.7,
+    "cues": [
+      {
+        "time": 0,
+        "preset": "wasp",
+        "cue": 0
+      },
+      {
+        "time": 3.0333333333333323,
+        "preset": "f35-01",
+        "cue": 3
+      },
+      {
+        "time": 11.033333333333305,
+        "preset": "f35-02",
+        "cue": 11
+      },
+      {
+        "time": 21.500000000000227,
+        "preset": "radar-hill",
+        "cue": 21.5
+      },
+      {
+        "time": 53.033333333332884,
+        "preset": "inspection-bay",
+        "cue": 53
+      },
+      {
+        "time": 64.03333333333227,
+        "preset": "support-convoy",
+        "cue": 64
+      },
+      {
+        "time": 90.03333333333079,
+        "preset": "fuel-shock",
+        "cue": 90
+      },
+      {
+        "time": 115.03333333332937,
+        "preset": "ammunition",
+        "cue": 115
+      },
+      {
+        "time": 152.03333333332728,
+        "preset": "shore-break",
+        "cue": 152
+      },
+      {
+        "time": 164.0333333333266,
+        "preset": "lav-east",
+        "cue": 164
+      },
+      {
+        "time": 173.03333333332608,
+        "preset": "lcac-east",
+        "cue": 173
+      }
+    ],
+    "ids": [
+      "radar_hill_near_hit",
+      "pantsir_01_destroyed",
+      "primary_radar_disabled",
+      "harbor_first_hit",
+      "central-bund-spill-ignition",
+      "fuel_storage_cascade",
+      "tank-04-shell-flashover",
+      "transfer-manifold-burst",
+      "tank-06-rim-seal-ignition",
+      "north-pipe-header-rupture",
+      "tank-02-vent-flashover",
+      "ammo-cookoff-02",
+      "ammo-cookoff-01",
+      "ammo-cookoff-03",
+      "ammo-cookoff-04",
+      "ammo-cookoff-05",
+      "ammo-cookoff-06",
+      "ammo-cookoff-07",
+      "rescue_route_secondary_hit",
+      "ammo-cookoff-08",
+      "ammo-cookoff-09",
+      "talwar_second_hit",
+      "pantsir_02_destroyed",
+      "ammunition_storage_primary_detonation",
+      "btr_01_disabled",
+      "ammo-afterburst-1",
+      "su30_01_damaged",
+      "ammo-afterburst-2",
+      "molniya_fragment_damage",
+      "t72_lead_destroyed",
+      "ammo-afterburst-3"
+    ],
+    "maxActive": 2,
+    "sameConditions": true
+  },
+  "controls": {
+    "keyboard, unavailable and retry": {
+      "activation": {
+        "elapsedMs": 224,
+        "contextRate": 48000,
+        "contextState": "running",
+        "baseLatency": 0.005333333333333333,
+        "outputLatency": 0.024,
+        "clock": 0.05333333333333334,
+        "listener": 0,
+        "volume": 0.72,
+        "buffers": [
+          {
+            "channels": 1,
+            "length": 110400,
+            "rate": 24000,
+            "duration": 4.6
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 61200,
+            "rate": 24000,
+            "duration": 2.55
+          },
+          {
+            "channels": 1,
+            "length": 22080,
+            "rate": 24000,
+            "duration": 0.92
+          },
+          {
+            "channels": 1,
+            "length": 22080,
+            "rate": 24000,
+            "duration": 0.92
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 30240,
+            "rate": 24000,
+            "duration": 1.26
+          },
+          {
+            "channels": 1,
+            "length": 30240,
+            "rate": 24000,
+            "duration": 1.26
+          },
+          {
+            "channels": 1,
+            "length": 30480,
+            "rate": 24000,
+            "duration": 1.27
+          },
+          {
+            "channels": 1,
+            "length": 30480,
+            "rate": 24000,
+            "duration": 1.27
+          }
+        ]
+      },
+      "ariaPressed": "true",
+      "videoTimingWhileUnavailable": true
+    },
+    "pause and pending arrival, seek forward and backward": {
+      "onsets": [93.03333333333327, 93.0333333333333],
+      "pausedAt": 92.6333333333333,
+      "pausedMoveBehindFrontSilent": true
+    },
+    "natural rate at three speeds and during a speed change": {
+      "speeds": [
+        {
+          "speed": 0.5,
+          "observed": 93.01666666666664,
+          "arrival": 93.00000000099338,
+          "duration": 4.6,
+          "rate": 1
+        },
+        {
+          "speed": 1,
+          "observed": 93.0333333333333,
+          "arrival": 93.00000000198679,
+          "duration": 4.6,
+          "rate": 1
+        },
+        {
+          "speed": 2,
+          "observed": 93.06666666666663,
+          "arrival": 93.00000000397361,
+          "duration": 4.6,
+          "rate": 1
+        }
+      ],
+      "changed": {
+        "ended": true,
+        "disconnected": true,
+        "when": 16.214,
+        "wall": 22070.30000001192,
+        "audioClock": 16.208,
+        "duration": 4.6,
+        "rate": 1,
+        "observed": 93.01666666666662,
+        "id": "fuel_storage_cascade"
+      }
+    },
+    "manual cuts, guided cuts and no repeats": [
+      {
+        "guided": false,
+        "front": "ahead",
+        "played": 1
+      },
+      {
+        "guided": false,
+        "front": "passed",
+        "played": 0
+      },
+      {
+        "guided": true,
+        "front": "ahead",
+        "played": 1
+      },
+      {
+        "guided": true,
+        "front": "passed",
+        "played": 0
+      }
+    ],
+    "native listener movement": {
+      "initialDistance": 630,
+      "event": {
+        "id": "fuel_storage_cascade",
+        "atSeconds": 92,
+        "position": [-545, 43.9375, 2050],
+        "family": "fuel-cascade",
+        "salience": 1
+      },
+      "time": 93.75837497512491,
+      "distance": 603.1226158895298,
+      "gain": 0.2038499319629089,
+      "cutoff": 3029.0977939618942,
+      "pan": -1.906767056523346e-16,
+      "from": {
+        "position": [-1127.851651581913, 198.98859495152064, 2050],
+        "right": [-2.220446049250313e-16, 2.7755575615628914e-17, 1.0000000000000002],
+        "time": 93.73333333333325,
+        "cameraRequest": 18
+      },
+      "to": {
+        "position": [-1127.851651581913, 198.98859495152064, 2050],
+        "right": [-2.220446049250313e-16, 2.7755575615628914e-17, 1.0000000000000002],
+        "time": 93.76666666666658,
+        "cameraRequest": 18
+      },
+      "wall": 50453.39999997616,
+      "compressor": -0.0001342038594884798
+    },
+    "mute and native context suspension": {
+      "muteMissesSilent": true,
+      "mutePendingPlayed": true,
+      "suspendedPendingPlayed": true,
+      "contexts": 1,
+      "onsets": [93.03333333333329, 93.03333333333329]
+    },
+    "highlights, repeated scrubbing and restart": {
+      "labels": ["T+00:53\nInspection bay pass\nSix convoy trucks pass the roadside bay", "T+01:30\nFuel shock\nThe T+92 front reaches two groups of trees", "T+02:32\nShore break\nThe crest breaks beside the east landing craft", "T+02:44\nLAV deployment\nThe lead east LAV rolls down the bow ramp"],
+      "ownership": [
+        {
+          "contexts": 1,
+          "buffers": 12,
+          "library": 7,
+          "active": 0,
+          "releasing": 0,
+          "ui": 1,
+          "subscriptions": {
+            "playback": 10,
+            "readiness": 2
+          },
+          "allDisconnected": true
+        },
+        {
+          "contexts": 1,
+          "buffers": 12,
+          "library": 7,
+          "active": 0,
+          "releasing": 0,
+          "ui": 1,
+          "subscriptions": {
+            "playback": 10,
+            "readiness": 2
+          },
+          "allDisconnected": true
+        },
+        {
+          "contexts": 1,
+          "buffers": 12,
+          "library": 7,
+          "active": 0,
+          "releasing": 0,
+          "ui": 1,
+          "subscriptions": {
+            "playback": 10,
+            "readiness": 2
+          },
+          "allDisconnected": true
+        }
+      ]
+    },
+    "pending arrival across the scripted endpoint": {
+      "at": 182.0333333333332,
+      "distance": 8232,
+      "emission": 158,
+      "checkpoint": {
+        "time": 180.63333333333327,
+        "sources": 0
+      }
+    },
+    "native graphics recovery and teardown": {
+      "lost": 92.49999999999999,
+      "restored": {
+        "time": 92.49999999999999,
+        "playing": false,
+        "preset": "fuel-storage"
+      },
+      "arrival": 93.03333333333329,
+      "beforeDispose": {
+        "playback": 10,
+        "readiness": 3
+      },
+      "afterDispose": {
+        "subscriptions": {
+          "playback": 9,
+          "readiness": 2
+        },
+        "library": 0,
+        "active": 0,
+        "releasing": 0,
+        "disconnected": true
+      }
+    }
+  },
+  "continuity": {
+    "motion": {
+      "initialDistance": 630,
+      "movement": 0.8112968847512025,
+      "crossing": {
+        "event": {
+          "id": "fuel_storage_cascade",
+          "atSeconds": 92,
+          "position": [-545, 43.9375, 2050],
+          "family": "fuel-cascade",
+          "salience": 1
+        },
+        "time": 93.84788015286118,
+        "distance": 633.8228921922946,
+        "gain": 0.19568294623846158,
+        "cutoff": 2928.6123185227684,
+        "pan": 0.083702051973341,
+        "from": {
+          "position": [-1145.6331679333684, 236.69469461967012, 1988.625527268138],
+          "right": [0, 0, 1],
+          "time": 93.83333333333324,
+          "cameraRequest": 1
+        },
+        "to": {
+          "position": [-1145.5370560994543, 237.0559880445947, 1987.905504899253],
+          "right": [3.3306690738754696e-16, -2.7755575615628914e-17, 0.9999999999999999],
+          "time": 93.86666666666657,
+          "cameraRequest": 1
+        },
+        "wall": 9717.199999988079,
+        "compressor": -0.12359628081321716
+      }
+    },
+    "pcmPause": {
+      "audio": 5.0986666666666665,
+      "simulation": 92.69999999999996,
+      "timeAfterPause": 92.69999999999996,
+      "peakBefore": 0.22255761921405792,
+      "peak40To100msAfter": 0,
+      "peak100To200msAfter": 0
+    },
+    "logs": [
+      ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)", "http://127.0.0.1:5357/favicon.ico"],
+      ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", "http://127.0.0.1:5357/@fs/tmp/cinderfront-stage7d-primary-stage11a-candidate-cache/deps/three.module-PesBWD-3.js?v=84f2d297"]
+    ]
+  },
+  "plain": {
+    "options": 29,
+    "probe": false,
+    "review": false,
+    "viewport": [412, 760],
+    "canvas": [412, 760],
+    "horizontalOverflow": 0,
+    "audioGroupInside": true,
+    "summaryBelowHeader": 12,
+    "assetRequestsAfterEnable": ["/src/audio/blastPlayback.ts", "/src/audio/blastEvents.ts", "/src/audio/blastMixer.ts", "/src/audio/blastRecipes.ts"],
+    "errors": []
+  },
+  "clipDelivery": {
+    "changedFilesAfterAudioCapture": ["src/audio/viewerAudio.ts", "src/scene/camera/CameraRig.tsx", "src/scene/camera/ViewerAudioListener.tsx", "src/ui/SimulationHud.tsx", "src/ui/ViewerSoundControls.tsx"],
+    "desktopBeforeAndAfterResponsiveChange": {
+      "wasp": {
+        "frame": {
+          "changedPixels": 11628,
+          "maxChannelDelta": 229,
+          "changedBounds": [917, 36, 1280, 236]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "wasp-first-lift": {
+        "frame": {
+          "changedPixels": 10109,
+          "maxChannelDelta": 238,
+          "changedBounds": [929, 30, 1280, 236]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "harbor": {
+        "frame": {
+          "changedPixels": 10940,
+          "maxChannelDelta": 233,
+          "changedBounds": [122, 21, 1280, 568]
+        },
+        "scene": {
+          "changedPixels": 4,
+          "maxChannelDelta": 1,
+          "changedBounds": [122, 261, 275, 318]
+        }
+      },
+      "courtyard": {
+        "frame": {
+          "changedPixels": 12568,
+          "maxChannelDelta": 226,
+          "changedBounds": [12, 30, 1280, 236]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "radar": {
+        "frame": {
+          "changedPixels": 10975,
+          "maxChannelDelta": 232,
+          "changedBounds": [929, 35, 1280, 236]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "radar-entry": {
+        "frame": {
+          "changedPixels": 12320,
+          "maxChannelDelta": 228,
+          "changedBounds": [751, 12, 1280, 246]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "fuel-near": {
+        "frame": {
+          "changedPixels": 12321,
+          "maxChannelDelta": 227,
+          "changedBounds": [917, 32, 1280, 246]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "fuel-smoke": {
+        "frame": {
+          "changedPixels": 11526,
+          "maxChannelDelta": 229,
+          "changedBounds": [122, 12, 1280, 568]
+        },
+        "scene": {
+          "changedPixels": 4,
+          "maxChannelDelta": 1,
+          "changedBounds": [122, 261, 275, 318]
+        }
+      },
+      "ammo-before": {
+        "frame": {
+          "changedPixels": 10574,
+          "maxChannelDelta": 232,
+          "changedBounds": [12, 29, 1280, 236]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "ammo-after": {
+        "frame": {
+          "changedPixels": 10323,
+          "maxChannelDelta": 232,
+          "changedBounds": [751, 12, 1280, 236]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "west-transfer": {
+        "frame": {
+          "changedPixels": 10836,
+          "maxChannelDelta": 231,
+          "changedBounds": [751, 12, 1280, 236]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "east-transfer": {
+        "frame": {
+          "changedPixels": 11774,
+          "maxChannelDelta": 225,
+          "changedBounds": [191, 12, 1280, 556]
+        },
+        "scene": {
+          "changedPixels": 1,
+          "maxChannelDelta": 1,
+          "changedBounds": [191, 305, 192, 306]
+        }
+      },
+      "endpoint": {
+        "frame": {
+          "changedPixels": 12258,
+          "maxChannelDelta": 233,
+          "changedBounds": [12, 12, 1280, 246]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "aftermath": {
+        "frame": {
+          "changedPixels": 12156,
+          "maxChannelDelta": 228,
+          "changedBounds": [751, 12, 1280, 246]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "talwar": {
+        "frame": {
+          "changedPixels": 10316,
+          "maxChannelDelta": 231,
+          "changedBounds": [751, 12, 1280, 236]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "bridge": {
+        "frame": {
+          "changedPixels": 10268,
+          "maxChannelDelta": 232,
+          "changedBounds": [929, 33, 1280, 236]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      },
+      "armor": {
+        "frame": {
+          "changedPixels": 10809,
+          "maxChannelDelta": 232,
+          "changedBounds": [751, 12, 1280, 236]
+        },
+        "scene": {
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "changedBounds": null
+        }
+      }
+    },
+    "verifiedEncodedPeaks": {
+      "ammunition.mp4": {
+        "decodedPeakDbfs": -14.7
+      },
+      "fuel-near-far.mp4": {
+        "decodedPeakDbfs": -9.9
+      },
+      "ship-bridge-armor.mp4": {
+        "decodedPeakDbfs": -12
+      },
+      "stereo-left-right.m4a": {
+        "decodedPeakDbfs": -12.2
+      }
+    }
+  },
+  "runtime": {
+    "world": [
+      {
+        "t": 0,
+        "sha256": "be23c56614f4356a231b5ff3ed062cff5e2ff8186dbec7fe1997335f607b315a"
+      },
+      {
+        "t": 6,
+        "sha256": "91804a3f8f04fb522a38bc7c93b9356ebf20e82549f5f5b6b23baf1013dc7de0"
+      },
+      {
+        "t": 36,
+        "sha256": "eab80ecf6be5a2e11b32565a2bbf5c5c105fcab53e48081cf2041f9ae0931000"
+      },
+      {
+        "t": 42,
+        "sha256": "aae7855517e0446e82451fe5941df3b79ada6fc22b389b19c5aae50147accb4c"
+      },
+      {
+        "t": 45,
+        "sha256": "0e8817abab8b93225d956e54276ab317182e88653622b66cb626501f26410b9a"
+      },
+      {
+        "t": 48,
+        "sha256": "65f3133b069121359beffbf8cb9a5ddb7fe5a317288e1561641b90e3b17d3ffd"
+      },
+      {
+        "t": 72,
+        "sha256": "d4c240907b9c33bf03b69c16efade0d348e7a8fff46201da8ced0b0292bf1967"
+      },
+      {
+        "t": 78,
+        "sha256": "bfd4d5c82424b511f6a10e06ff3e4c9db76b94abca3c16ade0bbbc779b74a95b"
+      },
+      {
+        "t": 86,
+        "sha256": "ddf6d380ab190c7c741266a13fa15f19189fe3dce3ae28fa73abd5bdd5013761"
+      },
+      {
+        "t": 92,
+        "sha256": "43c345c7dc37189bcccef9b3b170b731bc4ccbde6c33fd62ff886da5e04fe568"
+      },
+      {
+        "t": 92.95,
+        "sha256": "13cbc2f712cd47808b17ea9f5b3d70dc5a496c32cb98f2211408c75f3b3593e0"
+      },
+      {
+        "t": 109.8,
+        "sha256": "1b7b82576e474aaedec62ad7735046c3c48cbeacaaeb35a19fb2fb952b2fe136"
+      },
+      {
+        "t": 115,
+        "sha256": "b380f31e170c19a1a7976f454b6385b5adaf4226dc9cc5271319f966891512fc"
+      },
+      {
+        "t": 118.95,
+        "sha256": "9514b18e9b23a08b953b1a1dd5e5c395098361cdb6b9e9242e3e32c4485db249"
+      },
+      {
+        "t": 121,
+        "sha256": "cb35c0ea15595066b53f2c7504db607d0635297620557037758cdece9306c34a"
+      },
+      {
+        "t": 125,
+        "sha256": "ee616dc04f9aea874a5a596a086689d221e6d80ba1abeddd40de88dc72e8f647"
+      },
+      {
+        "t": 128,
+        "sha256": "ed10ec66b43d54372d0d4e8440f774e2a3a0ece60f3de02518076d307046a005"
+      },
+      {
+        "t": 132,
+        "sha256": "9dfe61adb5b5614a3ed4ed34bde264c97f59086d4baf23fdb8c70a5975b86a2f"
+      },
+      {
+        "t": 133,
+        "sha256": "a7255f67769fef8fa2120bc65c764145dbe032c64635ec06095d4f28e8151689"
+      },
+      {
+        "t": 137,
+        "sha256": "8936efb4360810fc06c3504925986b4997b4689bef8bf1ab79430997866edcb5"
+      },
+      {
+        "t": 156.4,
+        "sha256": "a18aacca650a50f8b97372fbe92edc9175e98a41b22a8bb19a66cb4c813973b0"
+      },
+      {
+        "t": 158,
+        "sha256": "d5b76fda0153504bbf7b7db5335a81732f5a6a01c41f7574e18544d064391805"
+      },
+      {
+        "t": 163,
+        "sha256": "8053af5d30a40da1f92b5e33241b36c0f7b855990acb470d8af2ceb90a35831a"
+      },
+      {
+        "t": 171.4,
+        "sha256": "ed20b6cac1be80359ffb5ca8699eb09c4488596288b463907f4caf81bb77f83e"
+      },
+      {
+        "t": 180,
+        "sha256": "f8f26c8ebdf08bbfe8136b2852d0515adadce0488ac52663073c3664ebb6794e"
+      },
+      {
+        "t": 182,
+        "sha256": "f463a1e713d4a7f4e32509b7fe063e39c72a912d905d4d2209607d8d9ad1b2d8"
+      },
+      {
+        "t": 190,
+        "sha256": "df03751339bbd3e238176452a65c83d5f7003b7dc0b18e1ae1e6e0848006f9d9"
+      },
+      {
+        "t": 197,
+        "sha256": "2ec6471b64b4e08504659ca3660d755037911c777d9bc9e1133a526c207c2c21"
+      },
+      {
+        "t": 7200,
+        "sha256": "646a409084308fe0068d2f33f734ba4ab54ea7d9487f8d7137bc4643017097c4"
+      }
+    ],
+    "events": {
+      "count": 51,
+      "sha256": "a335a1d385306a713839f43230ff4f7535ffa4bb8883f98aa6c4580aaff5e84e"
+    },
+    "guide": [
+      {
+        "atSeconds": 0,
+        "preset": "wasp",
+        "title": "Offshore opening",
+        "subject": "Wasp underway with both aircraft on deck"
+      },
+      {
+        "atSeconds": 3,
+        "preset": "f35-01",
+        "title": "First aircraft departs",
+        "subject": "F-35B 01 prepares and lifts from the deck"
+      },
+      {
+        "atSeconds": 11,
+        "preset": "f35-02",
+        "title": "Second aircraft departs",
+        "subject": "F-35B 02 lifting from the deck"
+      },
+      {
+        "atSeconds": 21.5,
+        "preset": "radar-hill",
+        "title": "Radar Hill engagement",
+        "subject": "Air-defense sites and missile launch"
+      },
+      {
+        "atSeconds": 53,
+        "preset": "inspection-bay",
+        "title": "Inspection bay pass",
+        "subject": "Six convoy trucks pass the roadside bay",
+        "highlight": true
+      },
+      {
+        "atSeconds": 64,
+        "preset": "support-convoy",
+        "title": "Convoy continues inland",
+        "subject": "The support convoy leaves the bay"
+      },
+      {
+        "atSeconds": 90,
+        "preset": "fuel-shock",
+        "title": "Fuel shock",
+        "subject": "The T+92 front reaches two groups of trees",
+        "highlight": true
+      },
+      {
+        "atSeconds": 115,
+        "preset": "ammunition",
+        "title": "Ammunition cook-off",
+        "subject": "Magazine fires and the T+132 main detonation"
+      },
+      {
+        "atSeconds": 152,
+        "preset": "shore-break",
+        "title": "Shore break",
+        "subject": "The crest breaks beside the east landing craft",
+        "highlight": true
+      },
+      {
+        "atSeconds": 164,
+        "preset": "lav-east",
+        "title": "LAV deployment",
+        "subject": "The lead east LAV rolls down the bow ramp",
+        "highlight": true
+      },
+      {
+        "atSeconds": 173,
+        "preset": "lcac-east",
+        "title": "Final ramp transfers",
+        "subject": "LCAC 02 and the remaining LAVs ashore"
+      }
+    ],
+    "highlightCount": 4,
+    "options": [
+      ["overview", "Overview"],
+      ["harbor", "Harbor"],
+      ["industrial", "Industrial"],
+      ["radar-hill", "Radar Hill"],
+      ["corridor", "Convoy corridor"],
+      ["beachhead", "Beach inland"],
+      ["beach-offshore", "Beach offshore"],
+      ["wasp", "Wasp"],
+      ["talwar", "Talwar"],
+      ["molniya", "Molniya"],
+      ["fuel-storage", "Fuel storage"],
+      ["ammunition", "Ammunition"],
+      ["search-radar", "Search radar"],
+      ["btr", "BTR focus"],
+      ["t72", "T-72 focus"],
+      ["support-convoy", "Support convoy"],
+      ["secondary-pantsir", "Pantsir 02"],
+      ["lcac-west", "LCAC 01"],
+      ["lcac-east", "LCAC 02"],
+      ["lav-west", "LAV west"],
+      ["lav-east", "LAV east"],
+      ["f35-01", "F-35B 01"],
+      ["f35-02", "F-35B 02"],
+      ["su30", "Air reinforcement"],
+      ["inspection-bay", "Inspection bay"],
+      ["shore-break", "Shore break"],
+      ["fuel-shock", "Fuel shock (T+92)"],
+      ["service-courtyard", "Service courtyard"],
+      ["west-bluff-creek", "West Bluff Creek"]
+    ],
+    "camera": {
+      "overview": "5fc9655ccaaa4e5db16f9e1963a19bf75aeb4d6216c8bddbdd6417b3e60d58c9",
+      "harbor": "641d43f70f0356c93d4cac45c06da7b2b4de605a8c48fe955303481de5b9a5e4",
+      "industrial": "aa2eeb3cc0fd60561bb4ab07070541e4cce7937f0e69fdd97f29a706470274dc",
+      "radar-hill": "7c888c3cbcc682ba8c39edbb7e948487bdfd5d8b6e8180475b51ab576c0a804b",
+      "corridor": "053f1a98c6b3053cdb0038d0c33a148ddd08d0e352360f201f50ef2724614679",
+      "beachhead": "2882dc82684a1818e64f8946867c7e3e2422e1cbd8e4a1c990e460c75006dd73",
+      "beach-offshore": "68f122396820247ba026f31c5ee30b0542906790c2755a6f33090e11ef088773",
+      "wasp": "d971bf02964c7202434566586f7474808e8ba828d7f29c96dbb1ce05ff754a5d",
+      "talwar": "6cd3c17cc6caafafee0359f34b0f1655193d2b5e32f15dc8abca205e43778f55",
+      "molniya": "c925020d22fe206b0890aaeb607be6aacbad5690209badba6bc36c35df073090",
+      "fuel-storage": "891c9fd3273aee670af033d87c3a440532cb2a2bb671e9375984c485e6018bf1",
+      "ammunition": "017374d01124a2fc1ba7d74cdbdf12fcaac5908b86463bf226696ac23883efb0",
+      "search-radar": "27798683b1441a38d63582da3da96a54a8e0d6bad1af52314863581ad03392a7",
+      "btr": "252db753d2cc69e4318617bbebff471e08ea7bce0360c4e18550cebe50e21f93",
+      "t72": "6192a19d8beddb7896a701a1cf9ddbc793b5517d4d1ff7985968d817ec330d38",
+      "support-convoy": "a5c9e4838087b3f05f70ec8330435448b2e1d5a402f8d2180eb2f671535f268f",
+      "secondary-pantsir": "3c522d23aef6c96473cf4f885e0f767d7264ec7c2e7d32dd04679dd1c62adc4c",
+      "lcac-west": "58aaea05293840226ec28b72963ebb2022758659deefb7e5444bae693a0676cf",
+      "lcac-east": "a933e016a2affb51717ddea825a16e01d12d576a7b49154df553fa9faaeb2c07",
+      "lav-west": "2cfc3c82264417bdb119b52477d5665c6dbb05744f2ac87578509581407742a1",
+      "lav-east": "7885f6bcf53b9f52edb433dfbb1ab19bd7ac7fe6fac14885247160af6547e24a",
+      "f35-01": "c2d07519b0d58d34f9d00f12022aedf9b70505803077c77975a6296f4f8939aa",
+      "f35-02": "852ed29d189a49f57546458d93ab539506c8f8ca59dae27daf7486507c40d623",
+      "su30": "a6dd41fefdc8140f7d82d7ecd1254876cd84cdad484d62face5dece272f7d679",
+      "inspection-bay": "705f730cb148e1399e4e484cb71d73008b5e22d3a96ec508b28ff1f2ada2b193",
+      "shore-break": "2f949f5c02fd0ca3129b9f40ae4b0b92de7346c71039aa3e9af894f7e35516f9",
+      "fuel-shock": "3e439640dcdc992307487df4a5156c2f0c06395ae5b7c0a2770b8ba0b9b3c1cb",
+      "service-courtyard": "b9ce420bdd1fdb3fb26ca1554bbcb42bf34b336cba2aea04da9fea064bc9ec32",
+      "west-bluff-creek": "463a019aad51028f54c324588bdab674622872383b7a3ca1d107fdd688253b96"
+    },
+    "assets": []
+  },
+  "renderedPoses": {
+    "wasp": {
+      "pose": {
+        "time": 0,
+        "preset": "wasp",
+        "cue": null,
+        "position": [-4540, 130.00000000000003, -3020],
+        "target": [-4800, 18, -2700],
+        "quaternion": [-0.04424183734598555, 0.9340927095287734, 0.12461063382924935, 0.33164085962094386],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [97, 260100, 0, 0],
+        "shadow": [14, 3121, 0, 0],
+        "gpu": {
+          "geometries": 1032,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [97, 260100, 0, 0],
+        "shadow": [14, 3121, 0, 0],
+        "gpu": {
+          "geometries": 1032,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "wasp-first-lift": {
+      "pose": {
+        "time": 6,
+        "preset": "f35-01",
+        "cue": null,
+        "position": [-4759.46594375673, 43.82663675015709, -2760.5162517166314],
+        "target": [-4679.4147101622375, 14.826636750157078, -2765.8828148626308],
+        "quaternion": [-0.12602896099914132, -0.6728029690350955, -0.11786297693274314, 0.7194172534180626],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [1216, 645048, 0, 0],
+        "shadow": [9, 2207, 0, 0],
+        "gpu": {
+          "geometries": 1033,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [1216, 645048, 0, 0],
+        "shadow": [9, 2207, 0, 0],
+        "gpu": {
+          "geometries": 1033,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 2,
+        "maxChannelDelta": 1,
+        "changedBounds": [191, 305, 275, 316]
+      }
+    },
+    "harbor": {
+      "pose": {
+        "time": 52,
+        "preset": "harbor",
+        "cue": null,
+        "position": [-4650, 650, 2700],
+        "target": [-3890, 40, 3560],
+        "quaternion": [0.08561906921189041, 0.9074729359863275, 0.22618004596543792, -0.34351831428137336],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [431, 364915, 0, 0],
+        "shadow": [129, 5688, 0, 0],
+        "gpu": {
+          "geometries": 1032,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [431, 364915, 0, 0],
+        "shadow": [129, 5688, 0, 0],
+        "gpu": {
+          "geometries": 1032,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "courtyard": {
+      "pose": {
+        "time": 52,
+        "preset": "service-courtyard",
+        "cue": null,
+        "position": [-3054, 29.000000000000007, 4349],
+        "target": [-3071, 14, 4435],
+        "quaternion": [-0.008245212217255202, 0.9916722792587174, 0.08422927182450686, 0.09707490300394937],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [71, 268731, 0, 0],
+        "shadow": [20, 4132, 0, 0],
+        "gpu": {
+          "geometries": 1032,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [71, 268731, 0, 0],
+        "shadow": [20, 4132, 0, 0],
+        "gpu": {
+          "geometries": 1032,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "radar": {
+      "pose": {
+        "time": 25,
+        "preset": "radar-hill",
+        "cue": null,
+        "position": [3800, 1500, 2050],
+        "target": [3800, 165, 3750],
+        "quaternion": [0, 0.9451134450288439, 0.3267423694988308, 0],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [274, 476545, 0, 0],
+        "shadow": [80, 38034, 0, 0],
+        "gpu": {
+          "geometries": 1033,
+          "textures": 10,
+          "programs": 556
+        }
+      },
+      "after": {
+        "submitted": [274, 476545, 0, 0],
+        "shadow": [80, 38034, 0, 0],
+        "gpu": {
+          "geometries": 1033,
+          "textures": 10,
+          "programs": 556
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "radar-entry": {
+      "pose": {
+        "time": 25,
+        "preset": "radar-hill",
+        "cue": null,
+        "position": [2693.139788004, 181.26967622344742, 3638.45161485255],
+        "target": [2774, 176.74744211271678, 3690],
+        "quaternion": [0.011328825809567027, 0.8765568716038799, 0.020657207574875703, -0.48072132085544567],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [117, 379053, 0, 0],
+        "shadow": [12, 15660, 0, 0],
+        "gpu": {
+          "geometries": 1033,
+          "textures": 10,
+          "programs": 556
+        }
+      },
+      "after": {
+        "submitted": [117, 379053, 0, 0],
+        "shadow": [12, 15660, 0, 0],
+        "gpu": {
+          "geometries": 1033,
+          "textures": 10,
+          "programs": 556
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "fuel-near": {
+      "pose": {
+        "time": 92.95,
+        "preset": "fuel-shock",
+        "cue": null,
+        "position": [-549, 58.000000000000014, 1709],
+        "target": [-399, 35.5, 1819],
+        "quaternion": [0.027189480267125976, 0.8903947893218636, 0.05365585673747974, -0.45119718566170697],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [616, 538592, 0, 0],
+        "shadow": [74, 11656, 0, 0],
+        "gpu": {
+          "geometries": 1122,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [616, 538592, 0, 0],
+        "shadow": [74, 11656, 0, 0],
+        "gpu": {
+          "geometries": 1122,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "fuel-smoke": {
+      "pose": {
+        "time": 104,
+        "preset": "fuel-storage",
+        "cue": null,
+        "position": [-2000.0000000000002, 899.9999999999999, 900.0000000000002],
+        "target": [-550, 120, 1950],
+        "quaternion": [0.09275912426705211, 0.8719182656577279, 0.18169602111312527, -0.445130136914238],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [1588, 569582, 0, 0],
+        "shadow": [474, 21214, 0, 0],
+        "gpu": {
+          "geometries": 1107,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [1588, 569582, 0, 0],
+        "shadow": [474, 21214, 0, 0],
+        "gpu": {
+          "geometries": 1107,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "ammo-before": {
+      "pose": {
+        "time": 112,
+        "preset": "ammunition",
+        "cue": null,
+        "position": [1800.0000000000002, 1000, 949.9999999999998],
+        "target": [1800, 85, 2100],
+        "quaternion": [-3.259877751232533e-17, 0.9440671864859412, 0.32975316131997734, 9.332870698115635e-17],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [443, 543252, 0, 0],
+        "shadow": [199, 46700, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [443, 543252, 0, 0],
+        "shadow": [199, 46700, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "ammo-after": {
+      "pose": {
+        "time": 136,
+        "preset": "ammunition",
+        "cue": null,
+        "position": [1800.0000000000002, 1000, 949.9999999999998],
+        "target": [1800, 85, 2100],
+        "quaternion": [-3.259877751232533e-17, 0.9440671864859412, 0.32975316131997734, 9.332870698115635e-17],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [446, 543714, 0, 0],
+        "shadow": [199, 46700, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [446, 543714, 0, 0],
+        "shadow": [199, 46700, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "west-transfer": {
+      "pose": {
+        "time": 163,
+        "preset": "lav-west",
+        "cue": null,
+        "position": [4315.057364291343, 18.97036708195167, -2887.877706319955],
+        "target": [4299.987183509476, 5.970367081951668, -2911.812819672555],
+        "quaternion": [-0.20536901369379007, 0.2708694486417729, 0.05926818531207771, 0.9385843554080556],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [225, 358671, 0, 0],
+        "shadow": [48, 7402, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [225, 358671, 0, 0],
+        "shadow": [48, 7402, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "east-transfer": {
+      "pose": {
+        "time": 171.4,
+        "preset": "lav-east",
+        "cue": null,
+        "position": [5484.917444509657, 18.06466004381933, -2841.816520811418],
+        "target": [5457.769167151214, 5.064660043819332, -2849.7519500039075],
+        "quaternion": [-0.17103755109837301, 0.5859051113184628, 0.12820025620106384, 0.7816815534187516],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [252, 457651, 0, 0],
+        "shadow": [48, 7402, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [252, 457651, 0, 0],
+        "shadow": [48, 7402, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "endpoint": {
+      "pose": {
+        "time": 180,
+        "preset": "lcac-east",
+        "cue": null,
+        "position": [5494.387763909727, 29.64084591358545, -2848.0531838930056],
+        "target": [5450, 3.640845913585453, -2860],
+        "quaternion": [-0.2020309711326738, 0.5882807900385958, 0.15484464418799618, 0.7675495651363807],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [222, 423483, 0, 0],
+        "shadow": [48, 7402, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [222, 423483, 0, 0],
+        "shadow": [48, 7402, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 1,
+        "maxChannelDelta": 1,
+        "changedBounds": [191, 305, 192, 306]
+      }
+    },
+    "aftermath": {
+      "pose": {
+        "time": 7200,
+        "preset": "lcac-east",
+        "cue": null,
+        "position": [5494.387763909727, 29.64084591358545, -2848.0531838930056],
+        "target": [5450, 3.640845913585453, -2860],
+        "quaternion": [-0.2020309711326738, 0.5882807900385958, 0.15484464418799618, 0.7675495651363807],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [109, 403963, 0, 0],
+        "shadow": [8, 4362, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [109, 403963, 0, 0],
+        "shadow": [8, 4362, 0, 0],
+        "gpu": {
+          "geometries": 1068,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 2,
+        "maxChannelDelta": 1,
+        "changedBounds": [122, 261, 192, 306]
+      }
+    },
+    "talwar": {
+      "pose": {
+        "time": 115,
+        "preset": "talwar",
+        "cue": null,
+        "position": [-3950, 142, 3640],
+        "target": [-3766, 43, 3847],
+        "quaternion": [0.06070234426607031, 0.9209851130828145, 0.1596592647536161, -0.3501579158876372],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [270, 309707, 0, 0],
+        "shadow": [39, 720, 0, 0],
+        "gpu": {
+          "geometries": 1080,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [270, 309707, 0, 0],
+        "shadow": [39, 720, 0, 0],
+        "gpu": {
+          "geometries": 1080,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    },
+    "bridge": {
+      "pose": {
+        "time": 125.5,
+        "preset": "support-convoy",
+        "cue": null,
+        "position": [3319.2994553163544, 255.15456684564865, 145.51316043280684],
+        "target": [3224.189109958343, 45.90456684564867, -247.7098484385965],
+        "quaternion": [-0.2347450091292938, 0.11502415234632843, 0.027985838386502978, 0.9648217544788783],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [535, 470093, 0, 0],
+        "shadow": [142, 12642, 0, 0],
+        "gpu": {
+          "geometries": 1071,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [535, 470093, 0, 0],
+        "shadow": [142, 12642, 0, 0],
+        "gpu": {
+          "geometries": 1071,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 3,
+        "maxChannelDelta": 1,
+        "changedBounds": [122, 261, 275, 316]
+      }
+    },
+    "armor": {
+      "pose": {
+        "time": 158.5,
+        "preset": "t72",
+        "cue": null,
+        "position": [5941.5, 84.09405114532458, 204.33333333333331],
+        "target": [6048.5, 48.09405114532458, 250.33333333333331],
+        "quaternion": [-0.0821342432167713, -0.8257871319300873, -0.12471269628126541, 0.5438532175285403],
+        "projection": [1.427989441311173, 0, 0, 0, 0, 2.5386478956643073, 0, 0, 0, 0, -1.000080003200128, -1, 0, 0, -2.000080003200128, 0],
+        "fov": 43
+      },
+      "before": {
+        "submitted": [529, 349983, 0, 0],
+        "shadow": [69, 5748, 0, 0],
+        "gpu": {
+          "geometries": 1071,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "after": {
+        "submitted": [529, 349983, 0, 0],
+        "shadow": [69, 5748, 0, 0],
+        "gpu": {
+          "geometries": 1071,
+          "textures": 10,
+          "programs": 555
+        }
+      },
+      "pixels": {
+        "viewport": [1280, 720],
+        "region": [0, 250, 1280, 605],
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedBounds": null
+      }
+    }
+  },
+  "startup": {
+    "method": "Fresh Chrome process and browser data for every trial on an already running development server. Ordering alternated. Times start at navigation.",
+    "trials": {
+      "before": [
+        {
+          "order": "reference first",
+          "firstUiMs": 2378.599999964237,
+          "firstDrawMs": 3866.5,
+          "readyMs": 5464,
+          "tasksBeforeReady": [
+            {
+              "start": 2294.699999988079,
+              "duration": 68,
+              "name": "self"
+            },
+            {
+              "start": 2438.7999999523163,
+              "duration": 904,
+              "name": "self"
+            },
+            {
+              "start": 3342.899999976158,
+              "duration": 529,
+              "name": "self"
+            },
+            {
+              "start": 3976.2999999523163,
+              "duration": 118,
+              "name": "self"
+            },
+            {
+              "start": 4171,
+              "duration": 130,
+              "name": "self"
+            },
+            {
+              "start": 4392.799999952316,
+              "duration": 113,
+              "name": "self"
+            },
+            {
+              "start": 4591.5,
+              "duration": 114,
+              "name": "self"
+            },
+            {
+              "start": 4802,
+              "duration": 113,
+              "name": "self"
+            },
+            {
+              "start": 5008,
+              "duration": 106,
+              "name": "self"
+            },
+            {
+              "start": 5220.099999964237,
+              "duration": 113,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1160,
+            "textures": 9,
+            "programs": 549
+          },
+          "navigationMs": [92.29999995231628],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)", "http://127.0.0.1:5356/favicon.ico"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", "http://127.0.0.1:5356/@fs/tmp/cinderfront-stage7d-primary-stage11a-reference-cache/deps/three.module-PesBWD-3.js?v=722d7155"]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3873.5,
+              "end": 3927.099999964237
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3936.2999999523163,
+              "end": 4120.899999976158
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 4130.599999964237,
+              "end": 4335.699999988079
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 4352.5,
+              "end": 4547
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 4555.599999964237,
+              "end": 4746.599999964237
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4759.599999964237,
+              "end": 4953.099999964237
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4960.5,
+              "end": 5163.399999976158
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 5176.799999952316,
+              "end": 5374.799999952316
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 5382.299999952316,
+              "end": 5460.699999988079
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2440.699999988079, 3.5],
+            ["2d", 2736.899999976158, 0.10000002384185791],
+            ["2d", 2739.399999976158, 0],
+            ["2d", 3117.599999964237, 0],
+            ["2d", 3136.399999976158, 0]
+          ]
+        },
+        {
+          "order": "candidate first",
+          "firstUiMs": 2291.599999964237,
+          "firstDrawMs": 3708.7999999523163,
+          "readyMs": 5245.699999988079,
+          "tasksBeforeReady": [
+            {
+              "start": 2213.599999964237,
+              "duration": 64,
+              "name": "self"
+            },
+            {
+              "start": 2353.5,
+              "duration": 884,
+              "name": "self"
+            },
+            {
+              "start": 3238,
+              "duration": 476,
+              "name": "self"
+            },
+            {
+              "start": 3810.099999964237,
+              "duration": 102,
+              "name": "self"
+            },
+            {
+              "start": 3994.599999964237,
+              "duration": 106,
+              "name": "self"
+            },
+            {
+              "start": 4142.299999952316,
+              "duration": 51,
+              "name": "self"
+            },
+            {
+              "start": 4194.099999964237,
+              "duration": 103,
+              "name": "self"
+            },
+            {
+              "start": 4385.399999976158,
+              "duration": 115,
+              "name": "self"
+            },
+            {
+              "start": 4587.5,
+              "duration": 121,
+              "name": "self"
+            },
+            {
+              "start": 4799.5,
+              "duration": 119,
+              "name": "self"
+            },
+            {
+              "start": 5004.899999976158,
+              "duration": 119,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1160,
+            "textures": 9,
+            "programs": 549
+          },
+          "navigationMs": [54.799999952316284],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)", "http://127.0.0.1:5356/favicon.ico"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", "http://127.0.0.1:5356/@fs/tmp/cinderfront-stage7d-primary-stage11a-reference-cache/deps/three.module-PesBWD-3.js?v=722d7155"]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3715.7999999523163,
+              "end": 3761.599999964237
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3770.599999964237,
+              "end": 3949
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3958.199999988079,
+              "end": 4126.899999976158
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 4142.299999952316,
+              "end": 4340.5
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 4349.299999952316,
+              "end": 4541
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4548.899999976158,
+              "end": 4741.899999976158
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4755.299999952316,
+              "end": 4958.099999964237
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4965.799999952316,
+              "end": 5167.299999952316
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 5180.699999988079,
+              "end": 5242.299999952316
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2355.099999964237, 3.600000023841858],
+            ["2d", 2651.699999988079, 0],
+            ["2d", 2654.399999976158, 0],
+            ["2d", 3015.399999976158, 0.10000002384185791],
+            ["2d", 3033.199999988079, 0]
+          ]
+        },
+        {
+          "order": "reference first",
+          "firstUiMs": 2322.599999964237,
+          "firstDrawMs": 3739.599999964237,
+          "readyMs": 5269.699999988079,
+          "tasksBeforeReady": [
+            {
+              "start": 2243.399999976158,
+              "duration": 64,
+              "name": "self"
+            },
+            {
+              "start": 2382.5,
+              "duration": 880,
+              "name": "self"
+            },
+            {
+              "start": 3262.599999964237,
+              "duration": 482,
+              "name": "self"
+            },
+            {
+              "start": 3839.399999976158,
+              "duration": 100,
+              "name": "self"
+            },
+            {
+              "start": 4012.800000011921,
+              "duration": 106,
+              "name": "self"
+            },
+            {
+              "start": 4200.899999976158,
+              "duration": 104,
+              "name": "self"
+            },
+            {
+              "start": 4409,
+              "duration": 106,
+              "name": "self"
+            },
+            {
+              "start": 4606.300000011921,
+              "duration": 105,
+              "name": "self"
+            },
+            {
+              "start": 4767.099999964237,
+              "duration": 54,
+              "name": "self"
+            },
+            {
+              "start": 4821.300000011921,
+              "duration": 108,
+              "name": "self"
+            },
+            {
+              "start": 5018.899999976158,
+              "duration": 108,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1160,
+            "textures": 9,
+            "programs": 549
+          },
+          "navigationMs": [70.39999997615814],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)", "http://127.0.0.1:5356/favicon.ico"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", "http://127.0.0.1:5356/@fs/tmp/cinderfront-stage7d-primary-stage11a-reference-cache/deps/three.module-PesBWD-3.js?v=722d7155"]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3746.399999976158,
+              "end": 3793.899999976158
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3803,
+              "end": 3965.899999976158
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 3974.800000011921,
+              "end": 4153.300000011921
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 4162.599999964237,
+              "end": 4346.899999976158
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 4360.599999964237,
+              "end": 4559.699999988079
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4567.5,
+              "end": 4754.199999988079
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4767.099999964237,
+              "end": 4971.699999988079
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4980,
+              "end": 5173.899999976158
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 5187.599999964237,
+              "end": 5266.399999976158
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2384.300000011921, 3.699999988079071],
+            ["2d", 2673.199999988079, 0.10000002384185791],
+            ["2d", 2675.599999964237, 0],
+            ["2d", 3038.800000011921, 0],
+            ["2d", 3056.800000011921, 0]
+          ]
+        }
+      ],
+      "after": [
+        {
+          "order": "reference first",
+          "firstUiMs": 3004.400000035763,
+          "firstDrawMs": 4417.300000011921,
+          "readyMs": 5976.900000035763,
+          "tasksBeforeReady": [
+            {
+              "start": 2924.600000023842,
+              "duration": 65,
+              "name": "self"
+            },
+            {
+              "start": 3064.7000000476837,
+              "duration": 880,
+              "name": "self"
+            },
+            {
+              "start": 3945,
+              "duration": 478,
+              "name": "self"
+            },
+            {
+              "start": 4521.700000047684,
+              "duration": 103,
+              "name": "self"
+            },
+            {
+              "start": 4696.600000023842,
+              "duration": 107,
+              "name": "self"
+            },
+            {
+              "start": 4893.900000035763,
+              "duration": 107,
+              "name": "self"
+            },
+            {
+              "start": 5054.600000023842,
+              "duration": 51,
+              "name": "self"
+            },
+            {
+              "start": 5105.900000035763,
+              "duration": 104,
+              "name": "self"
+            },
+            {
+              "start": 5299.400000035763,
+              "duration": 105,
+              "name": "self"
+            },
+            {
+              "start": 5503.400000035763,
+              "duration": 105,
+              "name": "self"
+            },
+            {
+              "start": 5706,
+              "duration": 106,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1160,
+            "textures": 9,
+            "programs": 549
+          },
+          "navigationMs": [277.10000002384186],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)", "http://127.0.0.1:5357/favicon.ico"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", "http://127.0.0.1:5357/@fs/tmp/cinderfront-stage7d-primary-stage11a-candidate-cache/deps/three.module-PesBWD-3.js?v=84f2d297"]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 4424.400000035763,
+              "end": 4477.300000011921
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 4486.300000011921,
+              "end": 4650.400000035763
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 4659.300000011921,
+              "end": 4837.800000011921
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 4853.400000035763,
+              "end": 5041.100000023842
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 5054.600000023842,
+              "end": 5254.800000011921
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 5262.800000011921,
+              "end": 5443.900000035763
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 5456.400000035763,
+              "end": 5652.800000011921
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 5665.800000011921,
+              "end": 5855.400000035763
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 5869.600000023842,
+              "end": 5973.100000023842
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 3066.400000035763, 4],
+            ["2d", 3357.800000011921, 0.10000002384185791],
+            ["2d", 3360.100000023842, 0],
+            ["2d", 3721.400000035763, 0],
+            ["2d", 3739.900000035763, 0]
+          ]
+        },
+        {
+          "order": "candidate first",
+          "firstUiMs": 2393.5,
+          "firstDrawMs": 3804.400000035763,
+          "readyMs": 5345.900000035763,
+          "tasksBeforeReady": [
+            {
+              "start": 2313.100000023842,
+              "duration": 65,
+              "name": "self"
+            },
+            {
+              "start": 2453.900000035763,
+              "duration": 880,
+              "name": "self"
+            },
+            {
+              "start": 3337,
+              "duration": 473,
+              "name": "self"
+            },
+            {
+              "start": 3905.7000000476837,
+              "duration": 104,
+              "name": "self"
+            },
+            {
+              "start": 4089.600000023842,
+              "duration": 105,
+              "name": "self"
+            },
+            {
+              "start": 4237.400000035763,
+              "duration": 50,
+              "name": "self"
+            },
+            {
+              "start": 4288.100000023842,
+              "duration": 104,
+              "name": "self"
+            },
+            {
+              "start": 4494.400000035763,
+              "duration": 110,
+              "name": "self"
+            },
+            {
+              "start": 4710.600000023842,
+              "duration": 106,
+              "name": "self"
+            },
+            {
+              "start": 4917.100000023842,
+              "duration": 108,
+              "name": "self"
+            },
+            {
+              "start": 5110.800000011921,
+              "duration": 123,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1160,
+            "textures": 9,
+            "programs": 549
+          },
+          "navigationMs": [77.10000002384186],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)", "http://127.0.0.1:5357/favicon.ico"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", "http://127.0.0.1:5357/@fs/tmp/cinderfront-stage7d-primary-stage11a-candidate-cache/deps/three.module-PesBWD-3.js?v=84f2d297"]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3811.400000035763,
+              "end": 3857.300000011921
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3866.400000035763,
+              "end": 4042.5
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 4051.900000035763,
+              "end": 4221.700000047684
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 4237.400000035763,
+              "end": 4434.300000011921
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 4448,
+              "end": 4647.700000047684
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4661.100000023842,
+              "end": 4860.800000011921
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4874.100000023842,
+              "end": 5062
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 5071.200000047684,
+              "end": 5277.800000011921
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 5286,
+              "end": 5341.800000011921
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2455.7000000476837, 3.699999988079071],
+            ["2d", 2745.2000000476837, 0.09999996423721313],
+            ["2d", 2747.600000023842, 0],
+            ["2d", 3110.800000011921, 0],
+            ["2d", 3129.5, 0]
+          ]
+        },
+        {
+          "order": "reference first",
+          "firstUiMs": 2314.5,
+          "firstDrawMs": 3766.300000011921,
+          "readyMs": 5264.300000011921,
+          "tasksBeforeReady": [
+            {
+              "start": 2234.800000011921,
+              "duration": 64,
+              "name": "self"
+            },
+            {
+              "start": 2377.899999976158,
+              "duration": 904,
+              "name": "self"
+            },
+            {
+              "start": 3282.600000023842,
+              "duration": 489,
+              "name": "self"
+            },
+            {
+              "start": 3863.699999988079,
+              "duration": 103,
+              "name": "self"
+            },
+            {
+              "start": 4038.800000011921,
+              "duration": 106,
+              "name": "self"
+            },
+            {
+              "start": 4234.100000023842,
+              "duration": 97,
+              "name": "self"
+            },
+            {
+              "start": 4415.600000023842,
+              "duration": 109,
+              "name": "self"
+            },
+            {
+              "start": 4610.899999976158,
+              "duration": 107,
+              "name": "self"
+            },
+            {
+              "start": 4823.899999976158,
+              "duration": 106,
+              "name": "self"
+            },
+            {
+              "start": 5031.399999976158,
+              "duration": 109,
+              "name": "self"
+            }
+          ],
+          "compileCalls": 0,
+          "compileMs": 0,
+          "reflectionMs": 0,
+          "quality": {
+            "antialias": true,
+            "dpr": 1,
+            "viewport": [1280, 720]
+          },
+          "r3f": {
+            "geometries": 1160,
+            "textures": 9,
+            "programs": 549
+          },
+          "navigationMs": [77.39999997615814],
+          "logs": [
+            ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)", "http://127.0.0.1:5357/favicon.ico"],
+            ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", "http://127.0.0.1:5357/@fs/tmp/cinderfront-stage7d-primary-stage11a-candidate-cache/deps/three.module-PesBWD-3.js?v=84f2d297"]
+          ],
+          "graphicsJobs": [
+            {
+              "count": 0,
+              "fading": false,
+              "start": 3773.300000011921,
+              "end": 3819.199999988079
+            },
+            {
+              "count": 1,
+              "fading": false,
+              "start": 3828.5,
+              "end": 3991.399999976158
+            },
+            {
+              "count": 2,
+              "fading": false,
+              "start": 4000.300000011921,
+              "end": 4176.699999988079
+            },
+            {
+              "count": 3,
+              "fading": false,
+              "start": 4192,
+              "end": 4368.899999976158
+            },
+            {
+              "count": 4,
+              "fading": false,
+              "start": 4376.899999976158,
+              "end": 4567.300000011921
+            },
+            {
+              "count": 5,
+              "fading": false,
+              "start": 4575.300000011921,
+              "end": 4757.399999976158
+            },
+            {
+              "count": 6,
+              "fading": false,
+              "start": 4775.100000023842,
+              "end": 4981.399999976158
+            },
+            {
+              "count": 7,
+              "fading": false,
+              "start": 4989.800000011921,
+              "end": 5186.100000023842
+            },
+            {
+              "count": 6,
+              "fading": true,
+              "start": 5194.399999976158,
+              "end": 5260.699999988079
+            }
+          ],
+          "nativeContext": [
+            ["webgl2", 2379.600000023842, 3.5],
+            ["2d", 2674, 0],
+            ["2d", 2676.5, 0],
+            ["2d", 3053, 0],
+            ["2d", 3071.899999976158, 0.10000002384185791]
+          ]
+        }
+      ]
+    },
+    "medians": {
+      "before": {
+        "firstUiMs": 2322.599999964237,
+        "firstDrawMs": 3739.599999964237,
+        "readyMs": 5269.699999988079,
+        "compileMs": 0,
+        "reflectionMs": 0
+      },
+      "after": {
+        "firstUiMs": 2393.5,
+        "firstDrawMs": 3804.400000035763,
+        "readyMs": 5345.900000035763,
+        "compileMs": 0,
+        "reflectionMs": 0
+      }
+    }
+  },
+  "traversal": {
+    "before": 8891.5,
+    "after": 8910.2
+  },
+  "pacing": {
+    "pace-dense": {
+      "reference": {
+        "medianMs": 16.7,
+        "p95Ms": 17.6,
+        "intervalsOver50": 0,
+        "samples": 837
+      },
+      "muted": {
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "intervalsOver50": 0,
+        "samples": 835
+      },
+      "enabled": {
+        "medianMs": 16.7,
+        "p95Ms": 16.9,
+        "intervalsOver50": 0,
+        "samples": 834
+      }
+    },
+    "pace-fuel": {
+      "reference": {
+        "medianMs": 16.7,
+        "p95Ms": 17.6,
+        "intervalsOver50": 0,
+        "samples": 656
+      },
+      "muted": {
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "intervalsOver50": 0,
+        "samples": 656
+      },
+      "enabled": {
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "intervalsOver50": 0,
+        "samples": 655
+      }
+    }
+  },
+  "budgets": {
+    "mutedReadyGrowthMs": {
+      "observed": 76.2,
+      "ceiling": 650,
+      "pass": true
+    },
+    "mutedTraversalGrowthMs": {
+      "observed": 18.7,
+      "ceiling": 340,
+      "pass": true
+    },
+    "warmP95Ms": {
+      "observed": 16.9,
+      "ceiling": 20,
+      "pass": true
+    },
+    "matchedDrawDelta": {
+      "observed": 0,
+      "ceiling": 0,
+      "pass": true
+    },
+    "matchedTriangleDelta": {
+      "observed": 0,
+      "ceiling": 0,
+      "pass": true
+    },
+    "assetPayloadBytes": {
+      "observed": 0,
+      "ceiling": 0,
+      "pass": true
+    },
+    "decodedLibraryBytes": {
+      "observed": 2001600,
+      "ceiling": 2150000,
+      "pass": true
+    },
+    "voiceLimit": {
+      "observed": 3,
+      "ceiling": 4,
+      "pass": true
+    }
+  },
+  "audioLibrary": {
+    "buffers": 12,
+    "rate": 24000,
+    "totalSeconds": 20.85,
+    "bytes": 2001600,
+    "assetPayloadBytes": 0,
+    "firstEnableMedianMs": 217.0999999642372,
+    "trials": [
+      {
+        "ms": 217.0999999642372,
+        "firstReady": 5393.900000035763,
+        "buffers": [
+          {
+            "channels": 1,
+            "length": 110400,
+            "rate": 24000,
+            "duration": 4.6
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 61200,
+            "rate": 24000,
+            "duration": 2.55
+          },
+          {
+            "channels": 1,
+            "length": 22080,
+            "rate": 24000,
+            "duration": 0.92
+          },
+          {
+            "channels": 1,
+            "length": 22080,
+            "rate": 24000,
+            "duration": 0.92
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 30240,
+            "rate": 24000,
+            "duration": 1.26
+          },
+          {
+            "channels": 1,
+            "length": 30240,
+            "rate": 24000,
+            "duration": 1.26
+          },
+          {
+            "channels": 1,
+            "length": 30480,
+            "rate": 24000,
+            "duration": 1.27
+          },
+          {
+            "channels": 1,
+            "length": 30480,
+            "rate": 24000,
+            "duration": 1.27
+          }
+        ],
+        "contextRate": 48000,
+        "baseLatency": 0.005333333333333333,
+        "outputLatency": 0.024,
+        "contexts": 1,
+        "files": [
+          {
+            "path": "/src/audio/blastPlayback.ts",
+            "wireBytes": 6787,
+            "encodedBytes": 6487
+          },
+          {
+            "path": "/src/audio/blastEvents.ts",
+            "wireBytes": 17581,
+            "encodedBytes": 17281
+          },
+          {
+            "path": "/src/audio/blastMixer.ts",
+            "wireBytes": 17040,
+            "encodedBytes": 16740
+          },
+          {
+            "path": "/src/audio/propagation.ts",
+            "wireBytes": 13949,
+            "encodedBytes": 13649
+          },
+          {
+            "path": "/src/audio/blastRecipes.ts",
+            "wireBytes": 20755,
+            "encodedBytes": 20455
+          }
+        ],
+        "mediaRequests": 0,
+        "logs": [
+          ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)", "http://127.0.0.1:5357/favicon.ico"],
+          ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", "http://127.0.0.1:5357/@fs/tmp/cinderfront-stage7d-primary-stage11a-candidate-cache/deps/three.module-PesBWD-3.js?v=84f2d297"]
+        ]
+      },
+      {
+        "ms": 323.7999999523163,
+        "firstReady": 5209.600000023842,
+        "buffers": [
+          {
+            "channels": 1,
+            "length": 110400,
+            "rate": 24000,
+            "duration": 4.6
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 61200,
+            "rate": 24000,
+            "duration": 2.55
+          },
+          {
+            "channels": 1,
+            "length": 22080,
+            "rate": 24000,
+            "duration": 0.92
+          },
+          {
+            "channels": 1,
+            "length": 22080,
+            "rate": 24000,
+            "duration": 0.92
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 30240,
+            "rate": 24000,
+            "duration": 1.26
+          },
+          {
+            "channels": 1,
+            "length": 30240,
+            "rate": 24000,
+            "duration": 1.26
+          },
+          {
+            "channels": 1,
+            "length": 30480,
+            "rate": 24000,
+            "duration": 1.27
+          },
+          {
+            "channels": 1,
+            "length": 30480,
+            "rate": 24000,
+            "duration": 1.27
+          }
+        ],
+        "contextRate": 48000,
+        "baseLatency": 0.005333333333333333,
+        "outputLatency": 0.024,
+        "contexts": 1,
+        "files": [
+          {
+            "path": "/src/audio/blastPlayback.ts",
+            "wireBytes": 6787,
+            "encodedBytes": 6487
+          },
+          {
+            "path": "/src/audio/blastEvents.ts",
+            "wireBytes": 17581,
+            "encodedBytes": 17281
+          },
+          {
+            "path": "/src/audio/blastMixer.ts",
+            "wireBytes": 17040,
+            "encodedBytes": 16740
+          },
+          {
+            "path": "/src/audio/propagation.ts",
+            "wireBytes": 13949,
+            "encodedBytes": 13649
+          },
+          {
+            "path": "/src/audio/blastRecipes.ts",
+            "wireBytes": 20755,
+            "encodedBytes": 20455
+          }
+        ],
+        "mediaRequests": 0,
+        "logs": [
+          ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)", "http://127.0.0.1:5357/favicon.ico"],
+          ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", "http://127.0.0.1:5357/@fs/tmp/cinderfront-stage7d-primary-stage11a-candidate-cache/deps/three.module-PesBWD-3.js?v=84f2d297"]
+        ]
+      },
+      {
+        "ms": 216.30000001192093,
+        "firstReady": 5249,
+        "buffers": [
+          {
+            "channels": 1,
+            "length": 110400,
+            "rate": 24000,
+            "duration": 4.6
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 61200,
+            "rate": 24000,
+            "duration": 2.55
+          },
+          {
+            "channels": 1,
+            "length": 22080,
+            "rate": 24000,
+            "duration": 0.92
+          },
+          {
+            "channels": 1,
+            "length": 22080,
+            "rate": 24000,
+            "duration": 0.92
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 40800,
+            "rate": 24000,
+            "duration": 1.7
+          },
+          {
+            "channels": 1,
+            "length": 30240,
+            "rate": 24000,
+            "duration": 1.26
+          },
+          {
+            "channels": 1,
+            "length": 30240,
+            "rate": 24000,
+            "duration": 1.26
+          },
+          {
+            "channels": 1,
+            "length": 30480,
+            "rate": 24000,
+            "duration": 1.27
+          },
+          {
+            "channels": 1,
+            "length": 30480,
+            "rate": 24000,
+            "duration": 1.27
+          }
+        ],
+        "contextRate": 48000,
+        "baseLatency": 0.005333333333333333,
+        "outputLatency": 0.024,
+        "contexts": 1,
+        "files": [
+          {
+            "path": "/src/audio/blastPlayback.ts",
+            "wireBytes": 6787,
+            "encodedBytes": 6487
+          },
+          {
+            "path": "/src/audio/blastEvents.ts",
+            "wireBytes": 17581,
+            "encodedBytes": 17281
+          },
+          {
+            "path": "/src/audio/blastMixer.ts",
+            "wireBytes": 17040,
+            "encodedBytes": 16740
+          },
+          {
+            "path": "/src/audio/propagation.ts",
+            "wireBytes": 13949,
+            "encodedBytes": 13649
+          },
+          {
+            "path": "/src/audio/blastRecipes.ts",
+            "wireBytes": 20755,
+            "encodedBytes": 20455
+          }
+        ],
+        "mediaRequests": 0,
+        "logs": [
+          ["error", "Failed to load resource: the server responded with a status of 404 (Not Found)", "http://127.0.0.1:5357/favicon.ico"],
+          ["warning", "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", "http://127.0.0.1:5357/@fs/tmp/cinderfront-stage7d-primary-stage11a-candidate-cache/deps/three.module-PesBWD-3.js?v=84f2d297"]
+        ]
+      }
+    ]
+  },
+  "test": {
+    "before": {
+      "files": {
+        "failed": 3,
+        "passed": 82,
+        "total": 85
+      },
+      "counts": {
+        "failed": 6,
+        "passed": 835,
+        "total": 841
+      },
+      "failures": [
+        "src/simulation/stage6bPreservation.test.ts > Stage6B active runtime exact Stage6A preservation > retains fixedGit source audit and unrelated source hashes, partition1",
+        "src/simulation/stage6bPreservation.test.ts > Stage6B active runtime exact Stage6A preservation > retains fixedGit source audit and unrelated source hashes, partition2",
+        "src/simulation/stage6cPreservation.test.ts > Stage6C exact full active world preservation against pre-edit 5f940b5 > retains exact historical bytes and all unrelated live sources, partition 1",
+        "src/simulation/stage6cPreservation.test.ts > Stage6C exact full active world preservation against pre-edit 5f940b5 > retains exact historical bytes and all unrelated live sources, partition 2",
+        "src/simulation/stage7aPreservation.test.ts > Stage7A fixed completed Stage6C preservation > retains every unrelated source and fixed historical byte, partition 1",
+        "src/simulation/stage7aPreservation.test.ts > Stage7A fixed completed Stage6C preservation > retains every unrelated source and fixed historical byte, partition 2"
+      ],
+      "manifestReceipts": [
+        {
+          "path": "package.json",
+          "expected": "1f4652220834be515dcac367f8eccd05cdb0858bee3d9618408d494ed28983a5",
+          "actual": "f09ef009f82284ab08cf5f1ed6579857f00989dbcbcc8874621cce89ecd9966f"
+        },
+        {
+          "path": "package.json",
+          "expected": "1f4652220834be515dcac367f8eccd05cdb0858bee3d9618408d494ed28983a5",
+          "actual": "f09ef009f82284ab08cf5f1ed6579857f00989dbcbcc8874621cce89ecd9966f"
+        },
+        {
+          "path": "package.json",
+          "expected": "1f4652220834be515dcac367f8eccd05cdb0858bee3d9618408d494ed28983a5",
+          "actual": "f09ef009f82284ab08cf5f1ed6579857f00989dbcbcc8874621cce89ecd9966f"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "expected": "bcafe3d222e40f029c208f56047ac40d21c552de1635cad56b80a07d201b6773",
+          "actual": "ddbe5e9cb06039619a6847552e272acc4fdeccc7876a5dea907cef210e8e6b8f"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "expected": "bcafe3d222e40f029c208f56047ac40d21c552de1635cad56b80a07d201b6773",
+          "actual": "ddbe5e9cb06039619a6847552e272acc4fdeccc7876a5dea907cef210e8e6b8f"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "expected": "bcafe3d222e40f029c208f56047ac40d21c552de1635cad56b80a07d201b6773",
+          "actual": "ddbe5e9cb06039619a6847552e272acc4fdeccc7876a5dea907cef210e8e6b8f"
+        }
+      ]
+    },
+    "after": {
+      "files": {
+        "failed": 3,
+        "passed": 83,
+        "total": 86
+      },
+      "counts": {
+        "failed": 6,
+        "passed": 846,
+        "total": 852
+      },
+      "failures": [
+        "src/simulation/stage6bPreservation.test.ts > Stage6B active runtime exact Stage6A preservation > retains fixedGit source audit and unrelated source hashes, partition1",
+        "src/simulation/stage6bPreservation.test.ts > Stage6B active runtime exact Stage6A preservation > retains fixedGit source audit and unrelated source hashes, partition2",
+        "src/simulation/stage6cPreservation.test.ts > Stage6C exact full active world preservation against pre-edit 5f940b5 > retains exact historical bytes and all unrelated live sources, partition 1",
+        "src/simulation/stage6cPreservation.test.ts > Stage6C exact full active world preservation against pre-edit 5f940b5 > retains exact historical bytes and all unrelated live sources, partition 2",
+        "src/simulation/stage7aPreservation.test.ts > Stage7A fixed completed Stage6C preservation > retains every unrelated source and fixed historical byte, partition 1",
+        "src/simulation/stage7aPreservation.test.ts > Stage7A fixed completed Stage6C preservation > retains every unrelated source and fixed historical byte, partition 2"
+      ],
+      "manifestReceipts": [
+        {
+          "path": "package.json",
+          "expected": "1f4652220834be515dcac367f8eccd05cdb0858bee3d9618408d494ed28983a5",
+          "actual": "f09ef009f82284ab08cf5f1ed6579857f00989dbcbcc8874621cce89ecd9966f"
+        },
+        {
+          "path": "package.json",
+          "expected": "1f4652220834be515dcac367f8eccd05cdb0858bee3d9618408d494ed28983a5",
+          "actual": "f09ef009f82284ab08cf5f1ed6579857f00989dbcbcc8874621cce89ecd9966f"
+        },
+        {
+          "path": "package.json",
+          "expected": "1f4652220834be515dcac367f8eccd05cdb0858bee3d9618408d494ed28983a5",
+          "actual": "f09ef009f82284ab08cf5f1ed6579857f00989dbcbcc8874621cce89ecd9966f"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "expected": "bcafe3d222e40f029c208f56047ac40d21c552de1635cad56b80a07d201b6773",
+          "actual": "ddbe5e9cb06039619a6847552e272acc4fdeccc7876a5dea907cef210e8e6b8f"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "expected": "bcafe3d222e40f029c208f56047ac40d21c552de1635cad56b80a07d201b6773",
+          "actual": "ddbe5e9cb06039619a6847552e272acc4fdeccc7876a5dea907cef210e8e6b8f"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "expected": "bcafe3d222e40f029c208f56047ac40d21c552de1635cad56b80a07d201b6773",
+          "actual": "ddbe5e9cb06039619a6847552e272acc4fdeccc7876a5dea907cef210e8e6b8f"
+        }
+      ]
+    }
+  }
+}
