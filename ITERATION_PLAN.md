@@ -22,6 +22,8 @@ The scenario and map specifications should not be casually rewritten during impl
 
 ## Current Sequencing Decision
 
+**Stage 12A, Observation Map and Event Navigation, is COMPLETE.** The HUD shows ten map destinations and the live vessel, convoy and landing groups. All 51 authored events are searchable and can be previewed at their exact times. [Stage 12A acceptance and walkthrough](STAGE12A_ACCEPTANCE.md)
+
 **Stage 11B, Procedural Ambience and Vehicle Audio, is COMPLETE.** The viewer mixes localized sea, quay, surf, creek, wind and fire with machinery that follows Wasp, both aircraft, the support convoy and both landing groups. Matched runs preserve the Stage 11A blast arrivals and the authored scene. [Stage 11B acceptance and recordings](STAGE11B_ACCEPTANCE.md)
 
 **Stage 11A, Procedural Blast Audio and Sound Propagation, is COMPLETE.** The viewer starts silent and can synthesize 36 existing blast sounds on demand. Arrival time, level, stereo direction and tonal rolloff follow the live camera and observation clock. [Stage 11A acceptance and recordings](STAGE11A_ACCEPTANCE.md)
@@ -95,6 +97,7 @@ The intended sequence is:
 19. detail the facility boundaries, entrances and coastal remnants in Stage 10D, with grounded additions and original flags checked in the existing viewer.
 20. introduce procedural blast audio and distance-based sound propagation in Stage 11A, with native playback and an accessible sound control.
 21. add localized procedural ambience and motion-driven vehicle audio in Stage 11B, with native audition and blast mix checks.
+22. add the spectator map and authored event navigation in Stage 12A, with native navigation and playback checks.
 
 This sequencing does not authorize generalized vehicle AI, pathfinding, emergent combat simulation, or nondeterministic outcomes. Movement and reactions remain authored and derived from absolute simulation time.
 
@@ -1336,13 +1339,23 @@ Accept the stage with reproducible near and far recordings, native sequence play
 
 # Stage 11B — Procedural Ambience and Vehicle Audio
 
-**Planned, 2026-12-11, against `cf4c5ba`.** Add geographically distinct offshore, harbor, surf, creek, wind and local fire layers. Align their spatial blend and motion with the active listener, existing shoreline phases and observed scene state. Generate the sound assets from original editable recipes.
+**Original scope, 2026-12-11, against `cf4c5ba`.** The Stage 11B prompt is preserved in `67bc52b`. Add geographically distinct offshore, harbor, surf, creek, wind and local fire layers. Align their spatial blend and motion with the active listener, existing shoreline phases and observed scene state. Generate the sound assets from original editable recipes.
 
 Give Wasp, both F-35Bs, the support convoy, both LCACs and the LAVs sound that follows their existing positions and mechanical phases. Share the Stage 11A session, listener, master controls and output, with bounded loop and voice ownership. Balance the new mix around the accepted blast propagation. Verify pause, seeks, cuts, speed changes and graphics recovery with the original scenario and guide.
 
 Accept the stage with labeled native recordings, a concise audition reel, near and far blast comparisons, and measured mix, playback and resource checks. Record results and limitations in `STAGE11B_ACCEPTANCE.md`, curated media and summaries in `stage11b-evidence/` and optional raw work in `stage11b-review.local/`.
 
 **Complete, 2026-12-11.** Seventeen shared loop buffers use the existing sound session and live camera. Both lead LAVs retain their voice through the steel-to-ground transfer. The uninterrupted guide reached T+190 with all 11 cues and 31 distinct blast arrivals. Matched fuel and ammunition attacks retain their timing and direction, and the measured mix peaked at −9.75 dBFS with zero clipped samples. Render submissions match Stage 11A at all 17 poses. [Stage 11B acceptance and recordings](STAGE11B_ACCEPTANCE.md)
+
+# Stage 12A — Observation Map and Event Navigation
+
+**Original scope against `67bc52b`.** Add an optional HUD panel that presents the existing Ash Harbor layout, named destinations, and live positions for key moving groups. Use the documented map projection and the viewer's resolved state. Give known event locations and current actor positions distinct labels.
+
+List all 51 authored events from the existing timeline and allow paused previews at their original times. Use the existing camera presets for location selection and event framing. Preserve the guide, Highlights and audio behavior. Make the panel work with keyboard navigation, short viewports and touch input.
+
+Verify navigation, marker placement, original playback and sound behavior in the native viewer. Measure open and closed panel costs and resource stability. Record coverage and limitations in `STAGE12A_ACCEPTANCE.md`, curated screenshots and video in `stage12a-evidence/` and optional local diagnostics in `stage12a-review.local/`.
+
+**Complete, 2026-12-12.** The native walkthrough follows the convoy cut, fuel and ammunition previews, both unloading events and the guided aftermath. Controls passed checks at desktop, short and narrow touch sizes. Both uninterrupted guides reached T+190 with the same eleven cues and 31 blast arrivals, and all 17 matched views preserved render submissions. All 99 focused tests passed. The full candidate run with a 15-second test deadline passed 868 tests and reproduced the six inherited manifest-hash failures. [Stage 12A acceptance and evidence](STAGE12A_ACCEPTANCE.md)
 
 # Stage Execution Rules
 

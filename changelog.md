@@ -439,3 +439,9 @@ The recordings compare the fuel cascade at the same master volume and cover the 
 Added localized offshore sea, quay water, beach surf, creek flow, wind and sustained fire to the viewer's optional sound session. Wasp machinery, both F-35Bs, the six support trucks, both LCACs and eight LAVs use their existing motion and contact states. Shared buffers and short audio-clock fades carry the mix through orbits, cuts and ramp transfers.
 
 Matched fuel and ammunition takes preserve Stage 11A arrival timing and stereo direction. The native 1× guide reached T+190 with all 11 cues, and the captured mix peaked at −9.75 dBFS with zero clipped samples. The acceptance report includes the audition reel, both landings, resource counts and browser checks. [Stage 11B acceptance and recordings](STAGE11B_ACCEPTANCE.md)
+
+## Stage 12A — Observation Map and Event Navigation (2026-12-12)
+
+Added a map of Ash Harbor with ten camera destinations and live positions for Wasp, Molniya, the support convoy and both landing groups. All 51 authored events are searchable. The timeline opens the current event, and an event preview pauses at its original time with the corresponding camera and historical map location where available.
+
+The native walkthrough covers the fuel and ammunition previews, both LAV unloadings and a return to the guide. Screenshots show the desktop, short and narrow layouts. The uninterrupted guide reached T+190 with the same 11 cues and 31 blast arrivals as Stage 11B. All 17 matched views preserve render submissions. The 99 focused tests passed, and a full run with a longer test deadline passed 868 tests with the six inherited manifest-hash failures. [Stage 12A acceptance and walkthrough](STAGE12A_ACCEPTANCE.md)

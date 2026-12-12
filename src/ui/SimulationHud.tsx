@@ -1,10 +1,11 @@
-import { Camera, ChevronDown, Factory, Map, Pause, Plane, Play, Radar, Route, RotateCcw, Ship, Warehouse, Waves } from 'lucide-react'
-import { memo, useRef, useState } from 'react'
+import { Camera, ChevronDown, Factory, List, Map, Pause, Plane, Play, Radar, Route, RotateCcw, Ship, Warehouse, Waves, X } from 'lucide-react'
+import { lazy, memo, Suspense, useCallback, useRef, useState } from 'react'
 
 import type { CameraPreset } from '@/scene/camera/cameraStore'
 import type { ObservationCue } from '@/scene/camera/observationCues'
 import type { ReadinessState } from '@/scene/readiness/readinessStore'
 import type { SimulationEvent, SimulationSpeed } from '@/simulation'
+import type { RuntimeWorldState } from '@/simulation/runtime'
 
 import { useCameraStore } from '@/scene/camera/cameraStore'
 import { ENVIRONMENT_DETAILS } from '@/scene/camera/environmentDetails'
@@ -12,6 +13,9 @@ import { HIGHLIGHT_CUES } from '@/scene/camera/observationCues'
 import { formatRuntimeTime, quantizeRuntimeTime, SIMULATION_EVENTS } from '@/simulation'
 
 import { ViewerSoundControls } from './ViewerSoundControls'
+import './observation/hudLayout.css'
+
+const ObservationPanel = lazy(() => import('./observation/ObservationPanel'))
 
 interface TimelineEventView {
   code: SimulationEvent['id']
@@ -56,9 +60,8 @@ interface SimulationHudProps {
   relativeTime: string
   speed: SimulationSpeed
   time: number
+  world: RuntimeWorldState
 }
-
-const EVENT_TIMES = SIMULATION_EVENTS.map((event) => event.atSeconds)
 
 const CAMERA_PRESETS: ReadonlyArray<{
   icon: typeof Map
@@ -106,13 +109,13 @@ const CameraMenu = memo(function CameraMenu() {
   const recenter = useCameraStore((state) => state.recenter)
   return (
     <nav className="ml-auto flex items-center gap-2" aria-label="Camera presets">
-      <label className="font-mono text-[10px] text-(--muted) max-[760px]:sr-only" htmlFor="camera-select">
+      <label className="font-mono text-[10px] text-(--muted) max-[1120px]:sr-only" htmlFor="camera-select">
         Spectator camera
       </label>
       <select
         id="camera-select"
         aria-label="Spectator camera"
-        className="min-h-9 w-[190px] border border-(--hud-edge) bg-[#101e24] px-2 text-[12px] text-(--amber-bright) focus-visible:outline-2 focus-visible:outline-(--amber-bright) max-[760px]:w-[140px]"
+        className="min-h-9 w-[190px] border border-(--hud-edge) bg-[#101e24] px-2 text-[12px] text-(--amber-bright) focus-visible:outline-2 focus-visible:outline-(--amber-bright) max-[1120px]:w-[155px] max-[760px]:w-[140px]"
         value={activePreset}
         onChange={(event) => requestPreset(event.target.value as CameraPreset)}
       >
@@ -149,7 +152,7 @@ const CameraMenu = memo(function CameraMenu() {
   )
 })
 
-const ObservationControls = memo(function ObservationControls({ guided, ready, onToggleGuide, onPreviewHighlight }: Pick<SimulationHudProps, 'onToggleGuide' | 'onPreviewHighlight'> & { guided: boolean; ready: boolean }) {
+const ObservationControls = memo(function ObservationControls({ guided, ready, onToggleGuide, onPreviewHighlight, panelOpen, onTogglePanel }: Pick<SimulationHudProps, 'onToggleGuide' | 'onPreviewHighlight'> & { guided: boolean; ready: boolean; panelOpen: boolean; onTogglePanel: (invoker: HTMLButtonElement) => void }) {
   const highlights = useRef<HTMLDetailsElement>(null)
   const summary = useRef<HTMLElement>(null)
   function closeHighlights() {
@@ -157,8 +160,8 @@ const ObservationControls = memo(function ObservationControls({ guided, ready, o
     summary.current?.focus()
   }
   return (
-    <div className="relative flex shrink-0 items-center gap-2 max-[900px]:order-last max-[900px]:basis-full">
-      <button type="button" aria-pressed={guided} className="min-h-9 border border-(--hud-edge) px-3 text-[11px] whitespace-nowrap text-(--ink) hover:bg-(--hud-soft) aria-pressed:border-[#e9a94d70] aria-pressed:bg-[#e9a94d20] aria-pressed:text-(--amber-bright)" onClick={onToggleGuide}>
+    <div className="observation-control-row relative flex shrink-0 items-center gap-2 max-[1000px]:order-last max-[1000px]:basis-full max-[380px]:gap-1">
+      <button type="button" aria-pressed={guided} className="min-h-9 border border-(--hud-edge) px-3 text-[11px] whitespace-nowrap text-(--ink) hover:bg-(--hud-soft) aria-pressed:border-[#e9a94d70] aria-pressed:bg-[#e9a94d20] aria-pressed:text-(--amber-bright) max-[380px]:px-2" onClick={onToggleGuide}>
         Guided view
       </button>
       <details
@@ -170,7 +173,7 @@ const ObservationControls = memo(function ObservationControls({ guided, ready, o
           }
         }}
       >
-        <summary ref={summary} className="flex min-h-9 cursor-pointer list-none items-center gap-1.5 border border-(--hud-edge) px-3 text-[11px] text-(--ink) hover:bg-(--hud-soft) [&::-webkit-details-marker]:hidden">
+        <summary ref={summary} className="flex min-h-9 cursor-pointer list-none items-center gap-1.5 border border-(--hud-edge) px-3 text-[11px] text-(--ink) hover:bg-(--hud-soft) max-[380px]:px-2 [&::-webkit-details-marker]:hidden">
           Highlights <ChevronDown aria-hidden="true" size={13} />
         </summary>
         <div className="hud-panel absolute top-full left-0 z-10 mt-2 max-h-[min(16rem,calc(100dvh-12rem))] w-[min(19rem,calc(100vw-3rem))] overflow-y-auto overscroll-contain px-2 py-1.5" data-hud-scroll>
@@ -195,6 +198,18 @@ const ObservationControls = memo(function ObservationControls({ guided, ready, o
           </ul>
         </div>
       </details>
+      <button
+        type="button"
+        aria-expanded={panelOpen}
+        aria-controls="observation-panel"
+        className="observation-open flex min-h-9 cursor-pointer items-center gap-1.5 border border-(--hud-edge) px-3 text-[11px] whitespace-nowrap text-(--ink) hover:bg-(--hud-soft) max-[380px]:px-2"
+        onClick={(event) => {
+          if (highlights.current) highlights.current.open = false
+          onTogglePanel(event.currentTarget)
+        }}
+      >
+        <Map size={14} aria-hidden="true" /> Map &amp; events
+      </button>
     </div>
   )
 })
@@ -269,51 +284,99 @@ function formatTimelineBound(timeSeconds: number) {
   return `T+${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
 }
 
-export function SimulationHud({ readiness, battlefieldStatus, duration, latestEvent, localTime, onPreviewHighlight, onRestart, onSeek, onSpeedChange, onToggleGuide, onTogglePlayback, playing, relativeTime, speed, time }: SimulationHudProps) {
+export function SimulationHud({ readiness, battlefieldStatus, duration, latestEvent, localTime, onPreviewHighlight, onRestart, onSeek, onSpeedChange, onToggleGuide, onTogglePlayback, playing, relativeTime, speed, time, world }: SimulationHudProps) {
   const [observationDraft, setObservationDraft] = useState<string | null>(null)
+  const [panelRequest, setPanelRequest] = useState<{ version: number; eventId?: SimulationEvent['id'] } | null>(null)
+  const opener = useRef<HTMLButtonElement>(null)
   const guidedCue = useCameraStore((state) => state.guidedCue)
+  const ready = readiness.phase === 'ready'
+
+  const closePanel = useCallback(() => {
+    setPanelRequest(null)
+    opener.current?.focus({ preventScroll: true })
+  }, [])
+
+  const togglePanel = useCallback(
+    (invoker: HTMLButtonElement) => {
+      if (panelRequest) closePanel()
+      else {
+        opener.current = invoker
+        setPanelRequest({ version: 0 })
+      }
+    },
+    [closePanel, panelRequest],
+  )
+
+  function findCurrentEvent(invoker: HTMLButtonElement) {
+    if (!panelRequest) opener.current = invoker
+    setPanelRequest({ version: (panelRequest?.version ?? 0) + 1, eventId: latestEvent.code })
+  }
 
   return (
-    <div className="hud-shell">
-      <div className="absolute inset-x-3 top-3">
-        <header className="hud-panel relative z-20 flex min-h-[58px] items-center justify-between gap-4 px-3 py-2 max-[900px]:flex-wrap max-[900px]:gap-2">
-          <div className="flex shrink-0 items-center gap-3">
-            <div aria-hidden="true" className="grid size-9 place-items-center border border-[#e9a94d70] bg-[#e9a94d12] font-mono text-[11px] font-bold text-(--amber-bright) max-[380px]:hidden">
-              CF
-            </div>
-            <div>
-              <p className="m-0 font-mono text-[9px] leading-[1.2] font-semibold tracking-[0.17em] text-(--muted) uppercase">Cinderfront</p>
-              <h1 className="m-0 mt-1 text-[15px] leading-none font-semibold tracking-wider uppercase">Ash Harbor</h1>
-            </div>
+    <div className="hud-shell observation-hud">
+      <header className="observation-topbar hud-panel relative z-20 flex min-h-[58px] items-center justify-between gap-4 px-3 py-2 max-[1120px]:gap-2 max-[1000px]:flex-wrap">
+        <div className="flex shrink-0 items-center gap-3">
+          <div aria-hidden="true" className="grid size-9 place-items-center border border-[#e9a94d70] bg-[#e9a94d12] font-mono text-[11px] font-bold text-(--amber-bright) max-[380px]:hidden">
+            CF
           </div>
-          <ObservationControls guided={guidedCue !== null} ready={readiness.phase === 'ready'} onToggleGuide={onToggleGuide} onPreviewHighlight={onPreviewHighlight} />
-          <CameraMenu />
-          <ViewerSoundControls ready={readiness.phase === 'ready'} />
-          <div className="flex shrink-0 flex-col border-l border-(--hud-edge) pl-4 text-right font-mono max-[760px]:hidden" data-testid="mission-clock">
-            <span className="text-[17px] text-(--amber-bright)">{relativeTime}</span>
-            <strong className="text-[10px] font-normal text-(--muted)">{localTime}</strong>
-          </div>
-        </header>
-        <div className="relative mt-3">
-          <OperationalStatus {...battlefieldStatus} />
-          <div className="pointer-events-none absolute top-0 left-0 max-w-[calc(100%-316px)] font-mono text-[10px] leading-4 text-[#c2d1c0] max-[760px]:max-w-[calc(100%-266px)]">
-            <p className="m-0 text-(--amber-bright)">{time >= duration ? 'AFTERMATH OBSERVATION' : 'SCRIPTED OPERATION'}</p>
-            <p className="m-0">{time >= duration ? `Elapsed ${formatRuntimeTime(time - duration).slice(2)} · 51 events complete` : '51 events · 0–180 s'}</p>
-            <p aria-live="polite" aria-atomic="true" className="m-0 mt-1 text-(--amber-bright)" data-testid="observation-mode">
-              {guidedCue ? `Guided view · ${guidedCue.title}` : 'Manual view'}
-            </p>
-            <p className="m-0 mt-1 text-[#9daea9]">Orbit · right-drag pan · scroll zoom</p>
+          <div>
+            <p className="m-0 font-mono text-[9px] leading-[1.2] font-semibold tracking-[0.17em] text-(--muted) uppercase">Cinderfront</p>
+            <h1 className="m-0 mt-1 text-[15px] leading-none font-semibold tracking-wider uppercase">Ash Harbor</h1>
           </div>
         </div>
+        <ObservationControls guided={guidedCue !== null} ready={ready} onToggleGuide={onToggleGuide} onPreviewHighlight={onPreviewHighlight} panelOpen={panelRequest !== null} onTogglePanel={togglePanel} />
+        <CameraMenu />
+        <ViewerSoundControls ready={ready} />
+        <div className="flex shrink-0 flex-col border-l border-(--hud-edge) pl-4 text-right font-mono max-[760px]:hidden" data-testid="mission-clock">
+          <span className="text-[17px] text-(--amber-bright)">{relativeTime}</span>
+          <strong className="text-[10px] font-normal text-(--muted)">{localTime}</strong>
+        </div>
+      </header>
+      <div className="observation-viewport">
+        <div hidden={panelRequest !== null}>
+          <OperationalStatus {...battlefieldStatus} />
+        </div>
+        <div className="pointer-events-none absolute top-0 left-0 max-w-[calc(100%-316px)] font-mono text-[10px] leading-4 text-[#c2d1c0] max-[760px]:max-w-[calc(100%-266px)]">
+          <p className="m-0 text-(--amber-bright)">{time >= duration ? 'AFTERMATH OBSERVATION' : 'SCRIPTED OPERATION'}</p>
+          <p className="m-0">{time >= duration ? `Elapsed ${formatRuntimeTime(time - duration).slice(2)} · 51 events complete` : '51 events · 0–180 s'}</p>
+          <p aria-live="polite" aria-atomic="true" className="m-0 mt-1 text-(--amber-bright)" data-testid="observation-mode">
+            {guidedCue ? `Guided view · ${guidedCue.title}` : 'Manual view'}
+          </p>
+          <p className="m-0 mt-1 text-[#9daea9]">Orbit · right-drag pan · scroll zoom</p>
+        </div>
+        {panelRequest && (
+          <Suspense
+            fallback={
+              <aside className="observation-panel observation-panel-loading hud-panel" id="observation-panel" aria-label="Map and events" aria-busy="true">
+                <p>Loading map and events</p>
+                <button type="button" aria-label="Close map and events" onClick={closePanel}>
+                  <X size={18} aria-hidden="true" />
+                </button>
+              </aside>
+            }
+          >
+            <ObservationPanel key={panelRequest.version} initialEvent={panelRequest.eventId} onClose={closePanel} playing={playing} ready={ready} world={world} />
+          </Suspense>
+        )}
       </div>
 
-      <section className="hud-panel absolute right-3 bottom-3 left-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-2 px-3 py-2 max-[900px]:grid-cols-1" aria-label="Simulation timeline">
+      <section className="hud-panel grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-2 px-3 py-2 max-[900px]:grid-cols-1" aria-label="Simulation timeline">
         <div aria-atomic="true" aria-live="polite" className="flex min-w-0 items-start justify-between gap-3">
           <div>
             <p title={`Event ${latestEvent.code}`} className="sr-only">
               Event {latestEvent.code}
             </p>
-            <strong className="block text-[12px] leading-4 font-medium break-words">{latestEvent.label}</strong>
+            <button
+              type="button"
+              className="flex cursor-pointer items-start gap-1.5 text-left hover:text-(--amber-bright)"
+              aria-label={`${latestEvent.label} · find in Map & events`}
+              aria-controls="observation-panel"
+              title="Find the current event in Map & events"
+              onClick={(event) => findCurrentEvent(event.currentTarget)}
+            >
+              <List size={13} className="mt-0.5 shrink-0 text-(--muted)" aria-hidden="true" />
+              <strong className="text-[12px] leading-4 font-medium break-words">{latestEvent.label}</strong>
+            </button>
           </div>
           <span className="shrink-0 font-mono text-[10px] text-(--amber)">{formatTimelineBound(latestEvent.time)}</span>
         </div>
@@ -333,8 +396,8 @@ export function SimulationHud({ readiness, battlefieldStatus, duration, latestEv
         <div className="timeline-control col-span-full row-start-2 max-[900px]:row-start-3">
           <input disabled={readiness.phase !== 'ready'} aria-label="Seek simulation time" data-testid="timeline-slider" max={duration} min={0} onInput={(event) => onSeek(Number(event.currentTarget.value))} step={0.1} type="range" value={Math.min(time, duration)} />
           <div aria-hidden="true" className="timeline-markers">
-            {EVENT_TIMES.map((eventTime) => (
-              <span key={eventTime} style={{ left: `${(eventTime / duration) * 100}%` }} />
+            {SIMULATION_EVENTS.map((event) => (
+              <span key={event.id} style={{ left: `${(event.atSeconds / duration) * 100}%` }} />
             ))}
           </div>
           <div className="timeline-bounds">
@@ -343,7 +406,7 @@ export function SimulationHud({ readiness, battlefieldStatus, duration, latestEv
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-1.5">
+        <div className="observation-transport flex items-center justify-end gap-1.5">
           <form
             className="flex items-center gap-1.5 font-mono text-[9px] text-(--muted)"
             onSubmit={(event) => {

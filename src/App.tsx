@@ -1,68 +1,16 @@
 import { useEffect, useMemo } from 'react'
 
 import type { ObservationCue } from '@/scene/camera/observationCues'
-import type { Btr80GroundVehicleGroupState, SimulationEvent, SimulationSpeed, T72GroundVehicleGroupState } from '@/simulation'
+import type { Btr80GroundVehicleGroupState, SimulationSpeed, T72GroundVehicleGroupState } from '@/simulation'
 import type { LavGroupState } from '@/simulation/landingCraftTypes'
 
 import { BattlefieldScene } from '@/scene/BattlefieldScene'
 import { useCameraStore } from '@/scene/camera/cameraStore'
 import { playbackReady, useReadiness } from '@/scene/readiness/readinessStore'
 import { deriveRuntimeWorldState, simulationStore, SIMULATION_DURATION_SECONDS, useSimulationStore } from '@/simulation'
+import { EVENT_LABELS } from '@/ui/observation/eventLabels'
+import { previewObservation } from '@/ui/observation/navigation'
 import { SimulationHud } from '@/ui/SimulationHud'
-
-const EVENT_LABELS: Readonly<Record<SimulationEvent['id'], string>> = {
-  scenario_begin: 'Offshore staging active',
-  wasp_offshore_underway: 'Wasp maintaining patrol course',
-  f35_01_launch: 'F-35B 01 STOVL launch',
-  f35_02_launch: 'F-35B 02 STOVL launch',
-  radar_alert: 'Primary search radar alert',
-  air_defense_tracking: 'Radar Hill threat acquisition',
-  pantsir_01_engage: 'Pantsir-S1 missile engagement',
-  fixed_air_defense_engage: 'Fixed air-defense burst',
-  radar_hill_near_hit: 'First strike at SAM battery area',
-  pantsir_01_destroyed: 'Primary Pantsir-S1 destroyed',
-  primary_radar_disabled: 'Primary search radar destroyed',
-  harbor_first_hit: 'Harbor boundary strike',
-  f35_02_harbor_ingress: 'F-35B 02 attacking the harbor district',
-  molniya_departure: 'Molniya emergency harbor departure',
-  talwar_first_hit: 'Talwar takes the first heavy hit',
-  industrial_pipeline_hit: 'Fuel-transfer pipeline ignited',
-  fuel_tank_initial_hit: 'Fuel tank 05 ruptured and burning',
-  fuel_storage_cascade: 'Central fuel-storage cascade',
-  fuel_shock_environment_response: 'Blast front reaches nearby structures',
-  industrial_blackout: 'Industrial feeder partially blacked out',
-  talwar_fuel_leak: 'Talwar fuel leak reaches harbor water',
-  talwar_second_hit: 'Talwar takes a second heavy hit',
-  ammunition_cookoff_begin: 'Ammunition compound cook-off begins',
-  molniya_fragment_damage: 'Molniya damaged but still mobile',
-  ammunition_storage_primary_detonation: 'Primary ammunition bunker detonates',
-  btr_01_disabled: 'BTR-80 01 disabled by secondary blast',
-  btr_survivors_fallback: 'BTR-80 survivors begin withdrawal',
-  defender_armored_reinforcement_move: 'T-72B group begins armored reinforcement',
-  t72_lead_destroyed: 'Lead T-72B destroyed by F-35B 01',
-  t72_survivors_withdraw: 'T-72B survivors begin reverse withdrawal',
-  talwar_severe_list: 'Talwar mission-killed and partially flooded',
-  molniya_open_water: 'Molniya reaches open water',
-  su30_reinforcement_entry: 'Two Su-30MKK reinforcements enter from the northeast',
-  su30_01_damaged: 'Su-30 01 damaged · controlled breakaway',
-  su30_02_cover_withdrawal: 'Su-30 02 covers the damaged aircraft’s withdrawal',
-  aircraft_egress: 'Primary air activity transitions to egress',
-  rescue_convoy_redirect: 'Support convoy redirects to the industrial emergency',
-  rescue_convoy_chokepoint: 'Support convoy brakes in smoke and dust',
-  rescue_route_secondary_hit: 'Unattributed secondary blast blocks the dry-wash bridge',
-  rescue_convoy_abandon_approach: 'Support convoy abandons approach · partial withdrawal',
-  pantsir_02_relocate: 'Pantsir 02 begins local relocation',
-  pantsir_02_destroyed: 'Pantsir 02 destroyed by F-35B 01',
-  lav_group_01_disembark: 'West LAV group begins staggered unloading',
-  lav_group_02_disembark: 'East LAV group begins staggered unloading',
-  lav_inland_spread: 'Leading LAVs advance along both inland roads',
-  scripted_phase_complete: 'Scripted phase complete · observation continues',
-  lcac_departure: 'Both LCACs depart · 8 LAV-25s embarked',
-  lcac_01_shallow_water: 'LCAC 01 reaches the west nearshore gate',
-  lcac_02_shallow_water: 'LCAC 02 reaches the east nearshore gate',
-  lcac_01_beach: 'LCAC 01 beached · bow ramp lowering',
-  lcac_02_beach: 'LCAC 02 beached · bow ramp lowering',
-}
 
 function phaseLabel(value: string) {
   return value.replaceAll('-', ' ')
@@ -95,14 +43,7 @@ function toggleGuide() {
 }
 
 function previewHighlight(cue: ObservationCue) {
-  if (!playbackReady()) return false
-  const camera = useCameraStore.getState()
-  const { pause, seek } = simulationStore.getState()
-  camera.leaveGuide()
-  pause()
-  seek(cue.atSeconds)
-  camera.requestPreset(cue.preset)
-  return true
+  return previewObservation(cue.atSeconds, cue.preset)
 }
 
 function SimulationInterface() {
@@ -197,6 +138,7 @@ function SimulationInterface() {
       relativeTime={world.relativeTimeLabel}
       speed={speed}
       time={time}
+      world={world}
     />
   )
 }

@@ -1,0 +1,135 @@
+.hud-shell.observation-hud {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px;
+}
+
+.observation-viewport {
+  position: relative;
+  min-height: 0;
+}
+
+.observation-panel {
+  position: absolute;
+  z-index: 10;
+  inset: 0 0 0 auto;
+  display: flex;
+  width: clamp(340px, 33vw, 430px);
+  max-width: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: #101e24;
+}
+
+.observation-panel-loading {
+  justify-content: space-between;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 12px;
+}
+
+.observation-open[aria-expanded='true'] {
+  border-color: #e9a94d70;
+  color: var(--amber-bright);
+  background: #e9a94d20;
+}
+
+.observation-open {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 1120px) {
+  .observation-control-row > button {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  .observation-topbar > nav select {
+    width: 145px;
+    font-size: 13px;
+  }
+
+  .observation-topbar [data-testid='mission-clock'] {
+    padding-inline-start: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .observation-panel {
+    width: 100%;
+  }
+
+  .observation-topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .observation-topbar > nav {
+    grid-area: 1 / 2;
+  }
+
+  .observation-topbar > nav select {
+    width: clamp(107px, 34vw, 140px);
+    font-size: 12px;
+  }
+
+  .observation-topbar > [aria-label='Viewer sound'] {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .observation-topbar > .observation-control-row {
+    grid-area: 3 / 1 / auto / -1;
+  }
+
+  .observation-transport {
+    min-width: 0;
+  }
+
+  .observation-transport button {
+    font-size: 12px;
+  }
+
+  .observation-transport > button {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+
+  .observation-transport form input {
+    width: 60px;
+  }
+
+  .observation-transport [aria-label='Playback speed'] button {
+    min-width: 34px;
+    padding-inline: 6px;
+  }
+}
+
+@media (max-width: 440px) {
+  .observation-transport [aria-label='Restart simulation'] {
+    width: 36px;
+  }
+
+  .observation-transport [aria-label='Restart simulation'] span {
+    display: none;
+  }
+}
+
+@media (max-width: 365px) {
+  .observation-control-row > button,
+  .observation-control-row summary {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+
+  .observation-open svg {
+    display: none;
+  }
+
+  .observation-transport {
+    flex-wrap: wrap;
+  }
+}
