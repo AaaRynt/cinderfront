@@ -12,12 +12,12 @@ import { COURTYARD_ENTRY_FOOTPRINT } from '@/scene/world/stage10d/boundaryLayout
 import { MAP_BOUNDS, RADAR_HILL_CENTER, WASP_ANCHOR, WORLD_SIZE_METERS } from '@/scene/world/worldData'
 import { LCAC_IDS } from '@/simulation/landingCraftData'
 
-// The frame and 10 m units match the projection in map-spec.yaml.
-export const MAP_FRAME = { x: 100, y: 80, width: WORLD_SIZE_METERS[0] / 10, height: WORLD_SIZE_METERS[1] / 10 }
-export const MAP_VIEW_BOX = `${MAP_FRAME.x} ${MAP_FRAME.y} ${MAP_FRAME.width} ${MAP_FRAME.height}`
+// The frame and unit conversion match the projection in map-spec.yaml.
+export const METERS_PER_MAP_UNIT = 10
+export const MAP_FRAME = { x: 100, y: 80, width: WORLD_SIZE_METERS[0] / METERS_PER_MAP_UNIT, height: WORLD_SIZE_METERS[1] / METERS_PER_MAP_UNIT }
 
 export function projectMap([x, z]: XZPoint): XZPoint {
-  return [MAP_FRAME.x + (x - MAP_BOUNDS.xMin) / 10, MAP_FRAME.y + (MAP_BOUNDS.zMax - z) / 10]
+  return [MAP_FRAME.x + (x - MAP_BOUNDS.xMin) / METERS_PER_MAP_UNIT, MAP_FRAME.y + (MAP_BOUNDS.zMax - z) / METERS_PER_MAP_UNIT]
 }
 
 export function mapContains([x, z]: XZPoint) {

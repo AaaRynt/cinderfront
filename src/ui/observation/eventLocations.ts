@@ -15,7 +15,7 @@ import { deriveSecondaryPantsirState } from '@/simulation/secondaryPantsir'
 import { deriveMolniyaState, deriveTalwarState } from '@/simulation/stage3'
 import { deriveSu30AircraftState } from '@/simulation/su30Reinforcement'
 import { deriveSupportConvoyState, SUPPORT_BRIDGE_POSITION } from '@/simulation/supportConvoy'
-import { SIMULATION_EVENTS } from '@/simulation/timeline'
+import { hasReachedEvent, SIMULATION_EVENTS } from '@/simulation/timeline'
 import { AIR_GROUND_STRIKE_BY_ID } from '@/simulation/weapons'
 
 import { EVENT_LABELS } from './eventLabels'
@@ -125,6 +125,17 @@ export const OBSERVATION_EVENTS = SIMULATION_EVENTS.map((event, index) => {
 
 export type ObservationEvent = (typeof OBSERVATION_EVENTS)[number]
 export const observationEventsById = new Map<ObservationEventId, ObservationEvent>(OBSERVATION_EVENTS.map((entry) => [entry.event.id, entry]))
+
+export function reachedObservationEventCount(time: number) {
+  let start = 0
+  let end = SIMULATION_EVENTS.length
+  while (start < end) {
+    const middle = Math.floor((start + end) / 2)
+    if (hasReachedEvent(time, SIMULATION_EVENTS[middle]!.atSeconds)) start = middle + 1
+    else end = middle
+  }
+  return start
+}
 
 export function findObservationEvents(query: string) {
   const terms = searchText(query).trim().split(/\s+/).filter(Boolean)

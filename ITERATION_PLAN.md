@@ -22,6 +22,8 @@ The scenario and map specifications should not be casually rewritten during impl
 
 ## Current Sequencing Decision
 
+**Stage 12B, Observation Panel Performance and Map Zoom, is COMPLETE.** The map supports bounded regional zoom and panning, Fit map, and historical event framing. The panel updates its clock, event states and live positions separately. [Stage 12B acceptance and walkthrough](STAGE12B_ACCEPTANCE.md)
+
 **Stage 12A, Observation Map and Event Navigation, is COMPLETE.** The HUD shows ten map destinations and the live vessel, convoy and landing groups. All 51 authored events are searchable and can be previewed at their exact times. [Stage 12A acceptance and walkthrough](STAGE12A_ACCEPTANCE.md)
 
 **Stage 11B, Procedural Ambience and Vehicle Audio, is COMPLETE.** The viewer mixes localized sea, quay, surf, creek, wind and fire with machinery that follows Wasp, both aircraft, the support convoy and both landing groups. Matched runs preserve the Stage 11A blast arrivals and the authored scene. [Stage 11B acceptance and recordings](STAGE11B_ACCEPTANCE.md)
@@ -98,6 +100,7 @@ The intended sequence is:
 20. introduce procedural blast audio and distance-based sound propagation in Stage 11A, with native playback and an accessible sound control.
 21. add localized procedural ambience and motion-driven vehicle audio in Stage 11B, with native audition and blast mix checks.
 22. add the spectator map and authored event navigation in Stage 12A, with native navigation and playback checks.
+23. improve open-panel playback and add regional chart navigation in Stage 12B, with repeated frame and projection measurements.
 
 This sequencing does not authorize generalized vehicle AI, pathfinding, emergent combat simulation, or nondeterministic outcomes. Movement and reactions remain authored and derived from absolute simulation time.
 
@@ -1349,13 +1352,23 @@ Accept the stage with labeled native recordings, a concise audition reel, near a
 
 # Stage 12A — Observation Map and Event Navigation
 
-**Original scope against `67bc52b`.** Add an optional HUD panel that presents the existing Ash Harbor layout, named destinations, and live positions for key moving groups. Use the documented map projection and the viewer's resolved state. Give known event locations and current actor positions distinct labels.
+**Original scope against `67bc52b`.** The Stage 12A prompt is preserved in `46d3841`. Add an optional HUD panel that presents the existing Ash Harbor layout, named destinations, and live positions for key moving groups. Use the documented map projection and the viewer's resolved state. Give known event locations and current actor positions distinct labels.
 
 List all 51 authored events from the existing timeline and allow paused previews at their original times. Use the existing camera presets for location selection and event framing. Preserve the guide, Highlights and audio behavior. Make the panel work with keyboard navigation, short viewports and touch input.
 
 Verify navigation, marker placement, original playback and sound behavior in the native viewer. Measure open and closed panel costs and resource stability. Record coverage and limitations in `STAGE12A_ACCEPTANCE.md`, curated screenshots and video in `stage12a-evidence/` and optional local diagnostics in `stage12a-review.local/`.
 
 **Complete, 2026-12-12.** The native walkthrough follows the convoy cut, fuel and ammunition previews, both unloading events and the guided aftermath. Controls passed checks at desktop, short and narrow touch sizes. Both uninterrupted guides reached T+190 with the same eleven cues and 31 blast arrivals, and all 17 matched views preserved render submissions. All 99 focused tests passed. The full candidate run with a 15-second test deadline passed 868 tests and reproduced the six inherited manifest-hash failures. [Stage 12A acceptance and evidence](STAGE12A_ACCEPTANCE.md)
+
+# Stage 12B — Observation Panel Performance and Map Zoom
+
+**Original scope, 2026-12-12, against `46d3841`.** Repeat the Stage 12A closed, Map and Events timing windows and use matched controls to identify which work contributes to the longer frame intervals. Limit panel updates to changed display values and moving markers. Preserve scene quality, audio and the shared world derivation.
+
+Add bounded zoom and panning with accessible controls and a full-map reset. Use the original equal-scale projection for live actors, destinations and historical event locations. Let **Show on map** frame the selected location. Preserve the exact event preview time, current-time camera selection, navigation focus and the existing authored behavior.
+
+Verify the native desktop and compact viewer with repeated timing trials, a full guided run, coordinate and input checks, and a short walkthrough. Record results and limitations in `STAGE12B_ACCEPTANCE.md`, curated evidence in `stage12b-evidence/` and optional diagnostics in `stage12b-review.local/`.
+
+**Complete, 2026-12-13.** The chart retains its projection from 1× to 4×, with four verified viewport sizes. The matched convoy trace reduced panel render P95 from 1.9 to 0.3 ms. All paired candidate views stayed at or below 18.1 ms frame P95, and the earlier 33 ms baseline result remains unreproduced. The open-map guide reached T+190 with all 11 cues and 31 blast arrivals. All 103 focused tests passed. The default full suite passed 872 tests with the six inherited manifest-hash failures. [Stage 12B acceptance and evidence](STAGE12B_ACCEPTANCE.md)
 
 # Stage Execution Rules
 

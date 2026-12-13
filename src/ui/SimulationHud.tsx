@@ -5,7 +5,6 @@ import type { CameraPreset } from '@/scene/camera/cameraStore'
 import type { ObservationCue } from '@/scene/camera/observationCues'
 import type { ReadinessState } from '@/scene/readiness/readinessStore'
 import type { SimulationEvent, SimulationSpeed } from '@/simulation'
-import type { RuntimeWorldState } from '@/simulation/runtime'
 
 import { useCameraStore } from '@/scene/camera/cameraStore'
 import { ENVIRONMENT_DETAILS } from '@/scene/camera/environmentDetails'
@@ -60,7 +59,6 @@ interface SimulationHudProps {
   relativeTime: string
   speed: SimulationSpeed
   time: number
-  world: RuntimeWorldState
 }
 
 const CAMERA_PRESETS: ReadonlyArray<{
@@ -284,7 +282,7 @@ function formatTimelineBound(timeSeconds: number) {
   return `T+${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
 }
 
-export function SimulationHud({ readiness, battlefieldStatus, duration, latestEvent, localTime, onPreviewHighlight, onRestart, onSeek, onSpeedChange, onToggleGuide, onTogglePlayback, playing, relativeTime, speed, time, world }: SimulationHudProps) {
+export function SimulationHud({ readiness, battlefieldStatus, duration, latestEvent, localTime, onPreviewHighlight, onRestart, onSeek, onSpeedChange, onToggleGuide, onTogglePlayback, playing, relativeTime, speed, time }: SimulationHudProps) {
   const [observationDraft, setObservationDraft] = useState<string | null>(null)
   const [panelRequest, setPanelRequest] = useState<{ version: number; eventId?: SimulationEvent['id'] } | null>(null)
   const opener = useRef<HTMLButtonElement>(null)
@@ -355,7 +353,7 @@ export function SimulationHud({ readiness, battlefieldStatus, duration, latestEv
               </aside>
             }
           >
-            <ObservationPanel key={panelRequest.version} initialEvent={panelRequest.eventId} onClose={closePanel} playing={playing} ready={ready} world={world} />
+            <ObservationPanel key={panelRequest.version} initialEvent={panelRequest.eventId} onClose={closePanel} ready={ready} />
           </Suspense>
         )}
       </div>

@@ -96,11 +96,66 @@
   padding: 10px 10px 11px;
 }
 
+.observation-chart-nav,
+.observation-zoom-actions,
+.observation-pan-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.observation-chart-nav {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  background: #101e24;
+  box-shadow: 0 -10px #101e24;
+}
+
+.observation-chart-nav button {
+  display: grid;
+  min-width: 29px;
+  min-height: 32px;
+  place-items: center;
+  padding: 0 5px;
+  border: 1px solid var(--hud-edge);
+  color: var(--ink);
+  background: #11262d;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.observation-chart-nav button:hover:not(:disabled) {
+  border-color: #e9a94d70;
+  color: var(--amber-bright);
+}
+
+.observation-chart-nav button:focus-visible,
+.observation-chart:focus-visible {
+  outline: 2px solid var(--amber-bright);
+  outline-offset: -2px;
+}
+
 .observation-chart {
   position: relative;
   aspect-ratio: 7 / 5;
   overflow: hidden;
+  contain: paint;
   background: #0b1a22;
+  touch-action: pan-y;
+}
+
+.observation-chart[data-zoomed='true'] {
+  cursor: grab;
+}
+
+.observation-chart[data-dragging='true'] {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .observation-map-chart,
@@ -206,18 +261,39 @@
   stroke-width: 3;
 }
 
-.map-north,
-.map-scale {
-  fill: #bacdc5;
+.observation-map-north,
+.observation-map-scale {
+  position: absolute;
+  display: grid;
+  color: #e0e7db;
   font:
-    29px ui-monospace,
+    9px/1.1 ui-monospace,
     monospace;
+  text-align: center;
+  pointer-events: none;
 }
 
-.map-scale path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
+.observation-map-north {
+  top: 6px;
+  right: 6px;
+  justify-items: center;
+  gap: 2px;
+  padding: 2px 3px;
+  background: #0e2026e0;
+}
+
+.observation-map-scale {
+  bottom: 7px;
+  left: 8px;
+  gap: 2px;
+  white-space: nowrap;
+  background: #0e2026e0;
+}
+
+.observation-map-scale i {
+  height: 4px;
+  border: solid currentColor;
+  border-width: 0 1px 1px;
 }
 
 .observation-pins {
@@ -248,6 +324,10 @@
   border-radius: 50%;
   background: #183029;
   box-shadow: 0 0 0 2px #112326;
+}
+
+.observation-pins button[data-near-event='true'] .observation-pin-dot {
+  opacity: 0;
 }
 
 .observation-pin-label {
@@ -305,7 +385,7 @@
   fill: #6b3a2a;
   fill-opacity: 0.85;
   stroke: #ffcb86;
-  stroke-width: 3;
+  stroke-width: 5;
 }
 
 .map-event-point path {
@@ -430,7 +510,8 @@
 
 .observation-live-list span,
 .observation-live-list li[data-presence='departed'] strong,
-.observation-live-list li[data-presence='outside'] strong {
+.observation-live-list li[data-presence='outside'] strong,
+.observation-live-list li[data-presence='outside-view'] strong {
   color: var(--muted);
 }
 
@@ -625,10 +706,15 @@
     font-size: 9px;
   }
 
-  [data-destination='lcac-west'] .observation-pin-label {
+  [data-zoomed='false'] [data-destination='lcac-west'] .observation-pin-label {
     top: calc(50% + 9px);
     right: calc(50% + 2px);
     bottom: auto;
+  }
+
+  [data-zoomed='false'] [data-destination='radar-hill'] .observation-pin-label {
+    right: calc(50% + 7px);
+    left: auto;
   }
 }
 

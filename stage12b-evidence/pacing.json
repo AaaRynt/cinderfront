@@ -1,0 +1,3947 @@
+{
+  "frozenContract": {
+    "source": "46d3841",
+    "when": "Frozen after two unchanged-reference contexts, before changing application source",
+    "environment": {
+      "dpr": 1,
+      "view": [1280, 720],
+      "screen": [1280, 720, 1280, 720],
+      "buffer": [1280, 720],
+      "attributes": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      },
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "unmodified": true
+    },
+    "windows": {
+      "ammunition": [128, 136, "ammunition"],
+      "east": [166.5, 174.5, "lav-east"],
+      "convoy": [53, 61, "support-convoy"]
+    },
+    "warmup": "Full traversal of each window in each context, then 16 frames after mode setup. Native 1×, volume 72%. No profile, screenshot or audio capture.",
+    "stable60Hz": {
+      "idleMedianMs": [15.7, 17.7],
+      "idleP95MaxMs": 18,
+      "closedP95MaxMs": 20
+    },
+    "thresholds": {
+      "openAndZoomP95MaxMs": 20,
+      "maxClosedDeltaVersusPairedStableReferenceMs": 2,
+      "over50": "An increase relative to closed in both candidate repeats at the same viewport, mode and window counts as recurrent."
+    },
+    "workTargets": {
+      "world": "One full derivation per observed clock value with cache reuse",
+      "closed": "No observation panel render or subscriptions",
+      "stableMap": "Skip panel shell, destination, base and unchanged key renders",
+      "stableEvents": "Skip rows until an authored boundary or input change",
+      "zoom": "Preserve runtime, simulation and scene behavior while changing chart projection"
+    },
+    "baselineControls": [
+      {
+        "context": "R1",
+        "idle": {
+          "frames": 90,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.600000000000364
+        }
+      },
+      {
+        "context": "R2",
+        "idle": {
+          "frames": 90,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.699999999999818
+        }
+      }
+    ],
+    "baselineRecords": [
+      {
+        "key": "frame-R1-ammunition-closed",
+        "version": "reference",
+        "contextId": "R1",
+        "window": "ammunition",
+        "mode": "closed",
+        "begin": 128,
+        "end": 136,
+        "frames": 483,
+        "median": 16.7,
+        "p95": 16.8,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.6,
+        "viewBox": null,
+        "steps": 242
+      },
+      {
+        "key": "frame-R1-ammunition-map",
+        "version": "reference",
+        "contextId": "R1",
+        "window": "ammunition",
+        "mode": "map",
+        "begin": 128,
+        "end": 136,
+        "frames": 482,
+        "median": 16.7,
+        "p95": 16.9,
+        "over33_3": 1,
+        "over50": 0,
+        "max": 33.3,
+        "viewBox": "100 80 1400 1000",
+        "steps": 242
+      },
+      {
+        "key": "frame-R1-ammunition-events",
+        "version": "reference",
+        "contextId": "R1",
+        "window": "ammunition",
+        "mode": "events",
+        "begin": 128,
+        "end": 136,
+        "frames": 477,
+        "median": 16.7,
+        "p95": 17.5,
+        "over33_3": 1,
+        "over50": 0,
+        "max": 50,
+        "viewBox": null,
+        "steps": 241
+      },
+      {
+        "key": "frame-R1-east-map",
+        "version": "reference",
+        "contextId": "R1",
+        "window": "east",
+        "mode": "map",
+        "begin": 166.5,
+        "end": 174.5,
+        "frames": 473,
+        "median": 16.7,
+        "p95": 17.1,
+        "over33_3": 3,
+        "over50": 2,
+        "max": 83,
+        "viewBox": "100 80 1400 1000",
+        "steps": 239
+      },
+      {
+        "key": "frame-R1-east-events",
+        "version": "reference",
+        "contextId": "R1",
+        "window": "east",
+        "mode": "events",
+        "begin": 166.5,
+        "end": 174.5,
+        "frames": 483,
+        "median": 16.7,
+        "p95": 17,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.7,
+        "viewBox": null,
+        "steps": 242
+      },
+      {
+        "key": "frame-R1-east-closed",
+        "version": "reference",
+        "contextId": "R1",
+        "window": "east",
+        "mode": "closed",
+        "begin": 166.5,
+        "end": 174.5,
+        "frames": 482,
+        "median": 16.7,
+        "p95": 17.1,
+        "over33_3": 1,
+        "over50": 0,
+        "max": 33.3,
+        "viewBox": null,
+        "steps": 242
+      },
+      {
+        "key": "frame-R1-convoy-events",
+        "version": "reference",
+        "contextId": "R1",
+        "window": "convoy",
+        "mode": "events",
+        "begin": 53,
+        "end": 61,
+        "frames": 482,
+        "median": 16.7,
+        "p95": 17.4,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.7,
+        "viewBox": null,
+        "steps": 242
+      },
+      {
+        "key": "frame-R1-convoy-closed",
+        "version": "reference",
+        "contextId": "R1",
+        "window": "convoy",
+        "mode": "closed",
+        "begin": 53,
+        "end": 61,
+        "frames": 482,
+        "median": 16.7,
+        "p95": 17.1,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.8,
+        "viewBox": null,
+        "steps": 242
+      },
+      {
+        "key": "frame-R1-convoy-map",
+        "version": "reference",
+        "contextId": "R1",
+        "window": "convoy",
+        "mode": "map",
+        "begin": 53,
+        "end": 61,
+        "frames": 483,
+        "median": 16.7,
+        "p95": 17,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.7,
+        "viewBox": "100 80 1400 1000",
+        "steps": 242
+      },
+      {
+        "key": "frame-R2-convoy-map",
+        "version": "reference",
+        "contextId": "R2",
+        "window": "convoy",
+        "mode": "map",
+        "begin": 53,
+        "end": 61,
+        "frames": 483,
+        "median": 16.7,
+        "p95": 17.2,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.7,
+        "viewBox": "100 80 1400 1000",
+        "steps": 242
+      },
+      {
+        "key": "frame-R2-convoy-closed",
+        "version": "reference",
+        "contextId": "R2",
+        "window": "convoy",
+        "mode": "closed",
+        "begin": 53,
+        "end": 61,
+        "frames": 483,
+        "median": 16.7,
+        "p95": 16.9,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.7,
+        "viewBox": null,
+        "steps": 242
+      },
+      {
+        "key": "frame-R2-convoy-events",
+        "version": "reference",
+        "contextId": "R2",
+        "window": "convoy",
+        "mode": "events",
+        "begin": 53,
+        "end": 61,
+        "frames": 482,
+        "median": 16.7,
+        "p95": 16.9,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.7,
+        "viewBox": null,
+        "steps": 242
+      },
+      {
+        "key": "frame-R2-east-closed",
+        "version": "reference",
+        "contextId": "R2",
+        "window": "east",
+        "mode": "closed",
+        "begin": 166.5,
+        "end": 174.5,
+        "frames": 482,
+        "median": 16.7,
+        "p95": 17,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 33.2,
+        "viewBox": null,
+        "steps": 242
+      },
+      {
+        "key": "frame-R2-east-events",
+        "version": "reference",
+        "contextId": "R2",
+        "window": "east",
+        "mode": "events",
+        "begin": 166.5,
+        "end": 174.5,
+        "frames": 480,
+        "median": 16.7,
+        "p95": 16.8,
+        "over33_3": 3,
+        "over50": 0,
+        "max": 33.4,
+        "viewBox": null,
+        "steps": 242
+      },
+      {
+        "key": "frame-R2-east-map",
+        "version": "reference",
+        "contextId": "R2",
+        "window": "east",
+        "mode": "map",
+        "begin": 166.5,
+        "end": 174.5,
+        "frames": 482,
+        "median": 16.7,
+        "p95": 17.1,
+        "over33_3": 1,
+        "over50": 0,
+        "max": 33.4,
+        "viewBox": "100 80 1400 1000",
+        "steps": 242
+      },
+      {
+        "key": "frame-R2-ammunition-events",
+        "version": "reference",
+        "contextId": "R2",
+        "window": "ammunition",
+        "mode": "events",
+        "begin": 128,
+        "end": 136,
+        "frames": 483,
+        "median": 16.7,
+        "p95": 16.8,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.7,
+        "viewBox": null,
+        "steps": 242
+      },
+      {
+        "key": "frame-R2-ammunition-map",
+        "version": "reference",
+        "contextId": "R2",
+        "window": "ammunition",
+        "mode": "map",
+        "begin": 128,
+        "end": 136,
+        "frames": 483,
+        "median": 16.7,
+        "p95": 16.8,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.6,
+        "viewBox": "100 80 1400 1000",
+        "steps": 242
+      },
+      {
+        "key": "frame-R2-ammunition-closed",
+        "version": "reference",
+        "contextId": "R2",
+        "window": "ammunition",
+        "mode": "closed",
+        "begin": 128,
+        "end": 136,
+        "frames": 483,
+        "median": 16.7,
+        "p95": 16.8,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.6,
+        "viewBox": null,
+        "steps": 242
+      }
+    ]
+  },
+  "initialUnchangedReferences": [
+    {
+      "version": "reference",
+      "contextId": "R1",
+      "windowOrder": "forward",
+      "environment": {
+        "dpr": 1,
+        "view": [1280, 720],
+        "screen": [1280, 720, 1280, 720],
+        "buffer": [1280, 720],
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "unmodified": true
+      },
+      "idle": {
+        "frames": 90,
+        "median": 16.7,
+        "p95": 16.8,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.6
+      },
+      "rows": [
+        {
+          "key": "frame-R1-ammunition-closed",
+          "version": "reference",
+          "contextId": "R1",
+          "window": "ammunition",
+          "mode": "closed",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.6,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R1-ammunition-map",
+          "version": "reference",
+          "contextId": "R1",
+          "window": "ammunition",
+          "mode": "map",
+          "begin": 128,
+          "end": 136,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 16.9,
+          "over33_3": 1,
+          "over50": 0,
+          "max": 33.3,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-R1-ammunition-events",
+          "version": "reference",
+          "contextId": "R1",
+          "window": "ammunition",
+          "mode": "events",
+          "begin": 128,
+          "end": 136,
+          "frames": 477,
+          "median": 16.7,
+          "p95": 17.5,
+          "over33_3": 1,
+          "over50": 0,
+          "max": 50,
+          "viewBox": null,
+          "steps": 241
+        },
+        {
+          "key": "frame-R1-east-map",
+          "version": "reference",
+          "contextId": "R1",
+          "window": "east",
+          "mode": "map",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 473,
+          "median": 16.7,
+          "p95": 17.1,
+          "over33_3": 3,
+          "over50": 2,
+          "max": 83,
+          "viewBox": "100 80 1400 1000",
+          "steps": 239
+        },
+        {
+          "key": "frame-R1-east-events",
+          "version": "reference",
+          "contextId": "R1",
+          "window": "east",
+          "mode": "events",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R1-east-closed",
+          "version": "reference",
+          "contextId": "R1",
+          "window": "east",
+          "mode": "closed",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.1,
+          "over33_3": 1,
+          "over50": 0,
+          "max": 33.3,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R1-convoy-events",
+          "version": "reference",
+          "contextId": "R1",
+          "window": "convoy",
+          "mode": "events",
+          "begin": 53,
+          "end": 61,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.4,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R1-convoy-closed",
+          "version": "reference",
+          "contextId": "R1",
+          "window": "convoy",
+          "mode": "closed",
+          "begin": 53,
+          "end": 61,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.1,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.8,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R1-convoy-map",
+          "version": "reference",
+          "contextId": "R1",
+          "window": "convoy",
+          "mode": "map",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        }
+      ]
+    },
+    {
+      "version": "reference",
+      "contextId": "R2",
+      "windowOrder": "reverse",
+      "environment": {
+        "dpr": 1,
+        "view": [1280, 720],
+        "screen": [1280, 720, 1280, 720],
+        "buffer": [1280, 720],
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "unmodified": true
+      },
+      "idle": {
+        "frames": 90,
+        "median": 16.7,
+        "p95": 16.8,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.7
+      },
+      "rows": [
+        {
+          "key": "frame-R2-convoy-map",
+          "version": "reference",
+          "contextId": "R2",
+          "window": "convoy",
+          "mode": "map",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.2,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-R2-convoy-closed",
+          "version": "reference",
+          "contextId": "R2",
+          "window": "convoy",
+          "mode": "closed",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 16.9,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R2-convoy-events",
+          "version": "reference",
+          "contextId": "R2",
+          "window": "convoy",
+          "mode": "events",
+          "begin": 53,
+          "end": 61,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 16.9,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R2-east-closed",
+          "version": "reference",
+          "contextId": "R2",
+          "window": "east",
+          "mode": "closed",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 33.2,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R2-east-events",
+          "version": "reference",
+          "contextId": "R2",
+          "window": "east",
+          "mode": "events",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 480,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 3,
+          "over50": 0,
+          "max": 33.4,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R2-east-map",
+          "version": "reference",
+          "contextId": "R2",
+          "window": "east",
+          "mode": "map",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.1,
+          "over33_3": 1,
+          "over50": 0,
+          "max": 33.4,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-R2-ammunition-events",
+          "version": "reference",
+          "contextId": "R2",
+          "window": "ammunition",
+          "mode": "events",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R2-ammunition-map",
+          "version": "reference",
+          "contextId": "R2",
+          "window": "ammunition",
+          "mode": "map",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.6,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-R2-ammunition-closed",
+          "version": "reference",
+          "contextId": "R2",
+          "window": "ammunition",
+          "mode": "closed",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.6,
+          "viewBox": null,
+          "steps": 242
+        }
+      ]
+    }
+  ],
+  "alternatingContexts": [
+    {
+      "version": "candidate",
+      "contextId": "C1",
+      "windowOrder": "reverse",
+      "environment": {
+        "dpr": 1,
+        "view": [1280, 720],
+        "screen": [1280, 720, 1280, 720],
+        "buffer": [1280, 720],
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "unmodified": true
+      },
+      "idle": {
+        "frames": 90,
+        "median": 16.7,
+        "p95": 16.8,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.2
+      },
+      "rows": [
+        {
+          "key": "frame-C1-convoy-map",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "convoy",
+          "mode": "map",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.1,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-convoy-zoom",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "convoy",
+          "mode": "zoom",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.6,
+          "viewBox": "800 305.00061736600253 700 500",
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-convoy-closed",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "convoy",
+          "mode": "closed",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.1,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-convoy-events",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "convoy",
+          "mode": "events",
+          "begin": 53,
+          "end": 61,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 16.9,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.6,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-east-closed",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "east",
+          "mode": "closed",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-east-zoom",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "east",
+          "mode": "zoom",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": "800 580 700 500",
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-east-events",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "east",
+          "mode": "events",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.6,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-east-map",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "east",
+          "mode": "map",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.1,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.6,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-ammunition-events",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "ammunition",
+          "mode": "events",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-ammunition-zoom",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "ammunition",
+          "mode": "zoom",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": "610.9963250717061 152.00419717420147 700 500",
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-ammunition-map",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "ammunition",
+          "mode": "map",
+          "begin": 128,
+          "end": 136,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.6,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-C1-ammunition-closed",
+          "version": "candidate",
+          "contextId": "C1",
+          "window": "ammunition",
+          "mode": "closed",
+          "begin": 128,
+          "end": 136,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        }
+      ]
+    },
+    {
+      "version": "reference",
+      "contextId": "R3",
+      "windowOrder": "forward",
+      "environment": {
+        "dpr": 1,
+        "view": [1280, 720],
+        "screen": [1280, 720, 1280, 720],
+        "buffer": [1280, 720],
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "unmodified": true
+      },
+      "idle": {
+        "frames": 90,
+        "median": 16.7,
+        "p95": 16.8,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.4
+      },
+      "rows": [
+        {
+          "key": "frame-R3-ammunition-closed",
+          "version": "reference",
+          "contextId": "R3",
+          "window": "ammunition",
+          "mode": "closed",
+          "begin": 128,
+          "end": 136,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.6,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R3-ammunition-map",
+          "version": "reference",
+          "contextId": "R3",
+          "window": "ammunition",
+          "mode": "map",
+          "begin": 128,
+          "end": 136,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-R3-ammunition-events",
+          "version": "reference",
+          "contextId": "R3",
+          "window": "ammunition",
+          "mode": "events",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R3-east-map",
+          "version": "reference",
+          "contextId": "R3",
+          "window": "east",
+          "mode": "map",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 481,
+          "median": 16.7,
+          "p95": 16.8,
+          "over33_3": 2,
+          "over50": 0,
+          "max": 33.7,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-R3-east-events",
+          "version": "reference",
+          "contextId": "R3",
+          "window": "east",
+          "mode": "events",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 481,
+          "median": 16.7,
+          "p95": 16.9,
+          "over33_3": 1,
+          "over50": 0,
+          "max": 33.3,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R3-east-closed",
+          "version": "reference",
+          "contextId": "R3",
+          "window": "east",
+          "mode": "closed",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.2,
+          "over33_3": 1,
+          "over50": 0,
+          "max": 33.6,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R3-convoy-events",
+          "version": "reference",
+          "contextId": "R3",
+          "window": "convoy",
+          "mode": "events",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.6,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R3-convoy-closed",
+          "version": "reference",
+          "contextId": "R3",
+          "window": "convoy",
+          "mode": "closed",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.2,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R3-convoy-map",
+          "version": "reference",
+          "contextId": "R3",
+          "window": "convoy",
+          "mode": "map",
+          "begin": 53,
+          "end": 61,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.2,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 17.7,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        }
+      ]
+    },
+    {
+      "version": "reference",
+      "contextId": "R4",
+      "windowOrder": "reverse",
+      "environment": {
+        "dpr": 1,
+        "view": [1280, 720],
+        "screen": [1280, 720, 1280, 720],
+        "buffer": [1280, 720],
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "unmodified": true
+      },
+      "idle": {
+        "frames": 90,
+        "median": 16.7,
+        "p95": 16.9,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 17.6
+      },
+      "rows": [
+        {
+          "key": "frame-R4-convoy-map",
+          "version": "reference",
+          "contextId": "R4",
+          "window": "convoy",
+          "mode": "map",
+          "begin": 53,
+          "end": 61,
+          "frames": 481,
+          "median": 16.7,
+          "p95": 17.5,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 33.3,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-R4-convoy-closed",
+          "version": "reference",
+          "contextId": "R4",
+          "window": "convoy",
+          "mode": "closed",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.8,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.5,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R4-convoy-events",
+          "version": "reference",
+          "contextId": "R4",
+          "window": "convoy",
+          "mode": "events",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.7,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.6,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R4-east-closed",
+          "version": "reference",
+          "contextId": "R4",
+          "window": "east",
+          "mode": "closed",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.4,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R4-east-events",
+          "version": "reference",
+          "contextId": "R4",
+          "window": "east",
+          "mode": "events",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.6,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R4-east-map",
+          "version": "reference",
+          "contextId": "R4",
+          "window": "east",
+          "mode": "map",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 481,
+          "median": 16.7,
+          "p95": 17.7,
+          "over33_3": 2,
+          "over50": 0,
+          "max": 33.3,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-R4-ammunition-events",
+          "version": "reference",
+          "contextId": "R4",
+          "window": "ammunition",
+          "mode": "events",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.6,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.6,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-R4-ammunition-map",
+          "version": "reference",
+          "contextId": "R4",
+          "window": "ammunition",
+          "mode": "map",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.6,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.6,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-R4-ammunition-closed",
+          "version": "reference",
+          "contextId": "R4",
+          "window": "ammunition",
+          "mode": "closed",
+          "begin": 128,
+          "end": 136,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.7,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.7,
+          "viewBox": null,
+          "steps": 242
+        }
+      ]
+    },
+    {
+      "version": "candidate",
+      "contextId": "C2",
+      "windowOrder": "forward",
+      "environment": {
+        "dpr": 1,
+        "view": [1280, 720],
+        "screen": [1280, 720, 1280, 720],
+        "buffer": [1280, 720],
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "unmodified": true
+      },
+      "idle": {
+        "frames": 90,
+        "median": 16.7,
+        "p95": 16.8,
+        "over33_3": 0,
+        "over50": 0,
+        "max": 18.5
+      },
+      "rows": [
+        {
+          "key": "frame-C2-ammunition-closed",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "ammunition",
+          "mode": "closed",
+          "begin": 128,
+          "end": 136,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 18.1,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-ammunition-map",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "ammunition",
+          "mode": "map",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.3,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.6,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-ammunition-zoom",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "ammunition",
+          "mode": "zoom",
+          "begin": 128,
+          "end": 136,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.6,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.7,
+          "viewBox": "610.9963250717061 152.00419717420147 700 500",
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-ammunition-events",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "ammunition",
+          "mode": "events",
+          "begin": 128,
+          "end": 136,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.7,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-east-map",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "east",
+          "mode": "map",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 481,
+          "median": 16.7,
+          "p95": 18.1,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 33.3,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-east-events",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "east",
+          "mode": "events",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.9,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.6,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-east-zoom",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "east",
+          "mode": "zoom",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 18,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.7,
+          "viewBox": "800 580 700 500",
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-east-closed",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "east",
+          "mode": "closed",
+          "begin": 166.5,
+          "end": 174.5,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 18,
+          "over33_3": 1,
+          "over50": 0,
+          "max": 33.4,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-convoy-events",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "convoy",
+          "mode": "events",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.5,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.7,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-convoy-closed",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "convoy",
+          "mode": "closed",
+          "begin": 53,
+          "end": 61,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.5,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.6,
+          "viewBox": null,
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-convoy-zoom",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "convoy",
+          "mode": "zoom",
+          "begin": 53,
+          "end": 61,
+          "frames": 483,
+          "median": 16.7,
+          "p95": 17.9,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.7,
+          "viewBox": "800 305.00061736600253 700 500",
+          "steps": 242
+        },
+        {
+          "key": "frame-C2-convoy-map",
+          "version": "candidate",
+          "contextId": "C2",
+          "window": "convoy",
+          "mode": "map",
+          "begin": 53,
+          "end": 61,
+          "frames": 482,
+          "median": 16.7,
+          "p95": 17.7,
+          "over33_3": 0,
+          "over50": 0,
+          "max": 18.7,
+          "viewBox": "100 80 1400 1000",
+          "steps": 242
+        }
+      ]
+    }
+  ],
+  "pairedDeltas": [
+    {
+      "window": "ammunition",
+      "candidate": "C1",
+      "reference": "R3",
+      "stable60HzPair": true,
+      "closedP95Delta": 0.2,
+      "closedWithinBudget": true,
+      "map": {
+        "p95": 17,
+        "vsClosedP95": 0,
+        "referenceVsClosedP95": -0.0,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "events": {
+        "p95": 16.8,
+        "vsClosedP95": -0.2,
+        "referenceVsClosedP95": 0.0,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "zoom": {
+        "p95": 17,
+        "vsClosedP95": 0,
+        "referenceVsClosedP95": null,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": null,
+        "within20Ms": true
+      }
+    },
+    {
+      "window": "east",
+      "candidate": "C1",
+      "reference": "R3",
+      "stable60HzPair": true,
+      "closedP95Delta": -0.4,
+      "closedWithinBudget": true,
+      "map": {
+        "p95": 17.1,
+        "vsClosedP95": 0.3,
+        "referenceVsClosedP95": -0.4,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "events": {
+        "p95": 16.8,
+        "vsClosedP95": 0.0,
+        "referenceVsClosedP95": -0.3,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "zoom": {
+        "p95": 16.8,
+        "vsClosedP95": 0.0,
+        "referenceVsClosedP95": null,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": null,
+        "within20Ms": true
+      }
+    },
+    {
+      "window": "convoy",
+      "candidate": "C1",
+      "reference": "R3",
+      "stable60HzPair": true,
+      "closedP95Delta": -0.1,
+      "closedWithinBudget": true,
+      "map": {
+        "p95": 17.1,
+        "vsClosedP95": -0.0,
+        "referenceVsClosedP95": -0.0,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "events": {
+        "p95": 16.9,
+        "vsClosedP95": -0.2,
+        "referenceVsClosedP95": -0.2,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "zoom": {
+        "p95": 17,
+        "vsClosedP95": -0.1,
+        "referenceVsClosedP95": null,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": null,
+        "within20Ms": true
+      }
+    },
+    {
+      "window": "ammunition",
+      "candidate": "C2",
+      "reference": "R4",
+      "stable60HzPair": true,
+      "closedP95Delta": 0.4,
+      "closedWithinBudget": true,
+      "map": {
+        "p95": 17.3,
+        "vsClosedP95": -0.8,
+        "referenceVsClosedP95": -0.1,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "events": {
+        "p95": 17.7,
+        "vsClosedP95": -0.4,
+        "referenceVsClosedP95": -0.1,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "zoom": {
+        "p95": 17.6,
+        "vsClosedP95": -0.5,
+        "referenceVsClosedP95": null,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": null,
+        "within20Ms": true
+      }
+    },
+    {
+      "window": "east",
+      "candidate": "C2",
+      "reference": "R4",
+      "stable60HzPair": true,
+      "closedP95Delta": 0.6,
+      "closedWithinBudget": true,
+      "map": {
+        "p95": 18.1,
+        "vsClosedP95": 0.1,
+        "referenceVsClosedP95": 0.3,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "events": {
+        "p95": 17.9,
+        "vsClosedP95": -0.1,
+        "referenceVsClosedP95": 0.2,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "zoom": {
+        "p95": 18,
+        "vsClosedP95": 0,
+        "referenceVsClosedP95": null,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": null,
+        "within20Ms": true
+      }
+    },
+    {
+      "window": "convoy",
+      "candidate": "C2",
+      "reference": "R4",
+      "stable60HzPair": true,
+      "closedP95Delta": -0.3,
+      "closedWithinBudget": true,
+      "map": {
+        "p95": 17.7,
+        "vsClosedP95": 0.2,
+        "referenceVsClosedP95": -0.3,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "events": {
+        "p95": 17.5,
+        "vsClosedP95": 0.0,
+        "referenceVsClosedP95": -0.1,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": 0,
+        "within20Ms": true
+      },
+      "zoom": {
+        "p95": 17.9,
+        "vsClosedP95": 0.4,
+        "referenceVsClosedP95": null,
+        "intervalsAbove50VsClosed": 0,
+        "referenceIntervalsAbove50VsClosed": null,
+        "within20Ms": true
+      }
+    }
+  ],
+  "recurrentIncreasesAbove50Ms": [],
+  "diagnostics": {
+    "reference": [
+      {
+        "mode": "closed",
+        "preset": "ammunition",
+        "start": 130,
+        "end": 134,
+        "commits": {
+          "HUD": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 143.5,
+                "p50": 0.7,
+                "p95": 2.8,
+                "max": 3.9
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          },
+          "Observation panel": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          },
+          "scene": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 121,
+                "total": 494,
+                "p50": 1.9,
+                "p95": 11.2,
+                "max": 14
+              },
+              "effects": {
+                "n": 121,
+                "total": 18,
+                "p50": 0.2,
+                "p95": 0.2,
+                "max": 0.3
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          }
+        },
+        "world": {
+          "other": {
+            "calls": 61,
+            "misses": 0,
+            "ms": 0
+          },
+          "hud": {
+            "calls": 242,
+            "misses": 121,
+            "ms": 33.79999899864197
+          },
+          "scene": {
+            "calls": 242,
+            "misses": 0,
+            "ms": 0
+          },
+          "camera": {
+            "calls": 120,
+            "misses": 0,
+            "ms": 0.10000002384185791
+          }
+        },
+        "browserWork": {
+          "UpdateLayoutTree": {
+            "events": 47,
+            "duration": {
+              "n": 47,
+              "total": 1.054,
+              "p50": 0.018,
+              "p95": 0.051,
+              "max": 0.093
+            }
+          },
+          "Layout": {
+            "events": 122,
+            "duration": {
+              "n": 122,
+              "total": 15.555,
+              "p50": 0.114,
+              "p95": 0.197,
+              "max": 0.578
+            }
+          },
+          "PrePaint": {
+            "events": 376,
+            "duration": {
+              "n": 375,
+              "total": 9.358,
+              "p50": 0.023,
+              "p95": 0.057,
+              "max": 0.181
+            }
+          },
+          "Paint": {
+            "events": 362,
+            "duration": {
+              "n": 362,
+              "total": 13.488,
+              "p50": 0.023,
+              "p95": 0.092,
+              "max": 0.155
+            }
+          },
+          "Layerize": {
+            "events": 244,
+            "duration": {
+              "n": 189,
+              "total": 3.732,
+              "p50": 0.022,
+              "p95": 0.054,
+              "max": 0.175
+            }
+          },
+          "Commit": {
+            "events": 494,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "ActivateLayerTree": {
+            "events": 244,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "CompositeLayers": {
+            "events": 0,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "DrawFrame": {
+            "events": 244,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          }
+        },
+        "metrics": {
+          "LayoutCount": 122,
+          "RecalcStyleCount": 47,
+          "LayoutDuration": 0.01621,
+          "RecalcStyleDuration": 0.0010610000000000003,
+          "ScriptDuration": 1.8083340000000003,
+          "TaskDuration": 1.9442059999999994
+        },
+        "counts": {},
+        "steps": 121,
+        "mutations": {
+          "actorTransform": 0,
+          "eventReached": 0,
+          "viewBox": 0,
+          "heading": 0,
+          "other": 0
+        },
+        "boundary": [],
+        "frames": {
+          "n": 240,
+          "total": 4001.9,
+          "p50": 16.7,
+          "p95": 17.6,
+          "max": 18.7,
+          "over33_3": 0,
+          "over50": 0
+        },
+        "mountLatencyMs": 130.40000009536743,
+        "traceBytes": 44926033
+      },
+      {
+        "mode": "map",
+        "preset": "support-convoy",
+        "start": 53,
+        "end": 57,
+        "commits": {
+          "HUD": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 221,
+                "p50": 1.1,
+                "p95": 4.6,
+                "max": 5.4
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 2,
+                "total": 4.7,
+                "p50": 2.3,
+                "p95": 2.4,
+                "max": 2.4
+              },
+              "effects": {
+                "n": 2,
+                "total": 8.6,
+                "p50": 0,
+                "p95": 8.6,
+                "max": 8.6
+              }
+            }
+          },
+          "Observation panel": {
+            "mount": {
+              "render": {
+                "n": 1,
+                "total": 2.3,
+                "p50": 2.3,
+                "p95": 2.3,
+                "max": 2.3
+              },
+              "effects": {
+                "n": 1,
+                "total": 8.6,
+                "p50": 8.6,
+                "p95": 8.6,
+                "max": 8.6
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 87.7,
+                "p50": 0.4,
+                "p95": 1.9,
+                "max": 2.6
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          },
+          "scene": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 121,
+                "total": 413.4,
+                "p50": 1.8,
+                "p95": 10.4,
+                "max": 11.3
+              },
+              "effects": {
+                "n": 121,
+                "total": 5.9,
+                "p50": 0,
+                "p95": 0.1,
+                "max": 0.2
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          }
+        },
+        "world": {
+          "other": {
+            "calls": 61,
+            "misses": 0,
+            "ms": 0
+          },
+          "hud": {
+            "calls": 242,
+            "misses": 121,
+            "ms": 29.00000023841858
+          },
+          "scene": {
+            "calls": 242,
+            "misses": 0,
+            "ms": 0
+          },
+          "camera": {
+            "calls": 120,
+            "misses": 0,
+            "ms": 0.20000004768371582
+          }
+        },
+        "browserWork": {
+          "UpdateLayoutTree": {
+            "events": 125,
+            "duration": {
+              "n": 125,
+              "total": 4.181,
+              "p50": 0.031,
+              "p95": 0.059,
+              "max": 0.102
+            }
+          },
+          "Layout": {
+            "events": 122,
+            "duration": {
+              "n": 122,
+              "total": 18.72,
+              "p50": 0.149,
+              "p95": 0.219,
+              "max": 0.319
+            }
+          },
+          "PrePaint": {
+            "events": 376,
+            "duration": {
+              "n": 374,
+              "total": 12.005,
+              "p50": 0.025,
+              "p95": 0.081,
+              "max": 0.139
+            }
+          },
+          "Paint": {
+            "events": 368,
+            "duration": {
+              "n": 368,
+              "total": 14.287,
+              "p50": 0.023,
+              "p95": 0.098,
+              "max": 0.134
+            }
+          },
+          "Layerize": {
+            "events": 244,
+            "duration": {
+              "n": 178,
+              "total": 12.622,
+              "p50": 0.09,
+              "p95": 0.119,
+              "max": 0.233
+            }
+          },
+          "Commit": {
+            "events": 494,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "ActivateLayerTree": {
+            "events": 243,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "CompositeLayers": {
+            "events": 0,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "DrawFrame": {
+            "events": 244,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          }
+        },
+        "metrics": {
+          "LayoutCount": 125,
+          "RecalcStyleCount": 133,
+          "LayoutDuration": 0.026030000000000005,
+          "RecalcStyleDuration": 0.006776,
+          "ScriptDuration": 2.0089710000000007,
+          "TaskDuration": 2.206843
+        },
+        "counts": {
+          "ObservationPanel": {
+            "before": 4,
+            "stable": 244,
+            "boundary": 0,
+            "after": 0
+          },
+          "ObservationMap": {
+            "before": 4,
+            "stable": 244,
+            "boundary": 0,
+            "after": 0
+          },
+          "MapBase": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveMarker": {
+            "before": 20,
+            "stable": 1220,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveMapKey": {
+            "before": 4,
+            "stable": 244,
+            "boundary": 0,
+            "after": 0
+          }
+        },
+        "steps": 121,
+        "mutations": {
+          "actorTransform": 242,
+          "eventReached": 0,
+          "viewBox": 0,
+          "heading": 4,
+          "other": 0
+        },
+        "boundary": [],
+        "frames": {
+          "n": 240,
+          "total": 4000,
+          "p50": 16.7,
+          "p95": 17.2,
+          "max": 18.6,
+          "over33_3": 0,
+          "over50": 0
+        },
+        "mountLatencyMs": 964.5,
+        "traceBytes": 44297905
+      },
+      {
+        "mode": "events",
+        "preset": "ammunition",
+        "start": 130,
+        "end": 134,
+        "commits": {
+          "HUD": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 171.9,
+                "p50": 0.8,
+                "p95": 3.4,
+                "max": 4.6
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 2,
+                "total": 3.4,
+                "p50": 1.7,
+                "p95": 1.7,
+                "max": 1.7
+              },
+              "effects": {
+                "n": 2,
+                "total": 1,
+                "p50": 0.1,
+                "p95": 0.9,
+                "max": 0.9
+              }
+            }
+          },
+          "Observation panel": {
+            "mount": {
+              "render": {
+                "n": 1,
+                "total": 1.2,
+                "p50": 1.2,
+                "p95": 1.2,
+                "max": 1.2
+              },
+              "effects": {
+                "n": 1,
+                "total": 0.9,
+                "p50": 0.9,
+                "p95": 0.9,
+                "max": 0.9
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 36.6,
+                "p50": 0.2,
+                "p95": 0.7,
+                "max": 0.9
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 1,
+                "total": 1.7,
+                "p50": 1.7,
+                "p95": 1.7,
+                "max": 1.7
+              },
+              "effects": {
+                "n": 1,
+                "total": 0.1,
+                "p50": 0.1,
+                "p95": 0.1,
+                "max": 0.1
+              }
+            }
+          },
+          "scene": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 121,
+                "total": 422.6,
+                "p50": 1.8,
+                "p95": 9.6,
+                "max": 11.3
+              },
+              "effects": {
+                "n": 121,
+                "total": 15.5,
+                "p50": 0.1,
+                "p95": 0.2,
+                "max": 0.3
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          }
+        },
+        "world": {
+          "other": {
+            "calls": 62,
+            "misses": 0,
+            "ms": 0
+          },
+          "hud": {
+            "calls": 242,
+            "misses": 121,
+            "ms": 31.19999873638153
+          },
+          "scene": {
+            "calls": 242,
+            "misses": 0,
+            "ms": 0
+          },
+          "camera": {
+            "calls": 120,
+            "misses": 0,
+            "ms": 0
+          }
+        },
+        "browserWork": {
+          "UpdateLayoutTree": {
+            "events": 47,
+            "duration": {
+              "n": 47,
+              "total": 1.027,
+              "p50": 0.017,
+              "p95": 0.049,
+              "max": 0.073
+            }
+          },
+          "Layout": {
+            "events": 122,
+            "duration": {
+              "n": 122,
+              "total": 15.769,
+              "p50": 0.119,
+              "p95": 0.212,
+              "max": 0.315
+            }
+          },
+          "PrePaint": {
+            "events": 377,
+            "duration": {
+              "n": 377,
+              "total": 9.498,
+              "p50": 0.022,
+              "p95": 0.059,
+              "max": 0.263
+            }
+          },
+          "Paint": {
+            "events": 367,
+            "duration": {
+              "n": 367,
+              "total": 15.076,
+              "p50": 0.024,
+              "p95": 0.106,
+              "max": 0.227
+            }
+          },
+          "Layerize": {
+            "events": 245,
+            "duration": {
+              "n": 180,
+              "total": 3.974,
+              "p50": 0.022,
+              "p95": 0.075,
+              "max": 0.107
+            }
+          },
+          "Commit": {
+            "events": 496,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "ActivateLayerTree": {
+            "events": 245,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "CompositeLayers": {
+            "events": 0,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "DrawFrame": {
+            "events": 245,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          }
+        },
+        "metrics": {
+          "LayoutCount": 125,
+          "RecalcStyleCount": 57,
+          "LayoutDuration": 0.018651,
+          "RecalcStyleDuration": 0.002444,
+          "ScriptDuration": 1.7675180000000008,
+          "TaskDuration": 1.9166760000000007
+        },
+        "counts": {
+          "ObservationPanel": {
+            "before": 6,
+            "stable": 118,
+            "boundary": 6,
+            "after": 120
+          },
+          "ObservationMap": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "MapBase": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveMarker": {
+            "before": 10,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveMapKey": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "EventList": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 2,
+            "after": 2
+          }
+        },
+        "steps": 121,
+        "mutations": {
+          "actorTransform": 0,
+          "eventReached": 2,
+          "viewBox": 0,
+          "heading": 4,
+          "other": 368
+        },
+        "boundary": [
+          [33886.5, 132.03333333333322, true, "eventReached", "ammunition_storage_primary_detonation", "true"],
+          [34886.39999997616, 133.03333333333316, true, "eventReached", "btr_01_disabled", "true"]
+        ],
+        "frames": {
+          "n": 241,
+          "total": 4016.7,
+          "p50": 16.7,
+          "p95": 17.7,
+          "max": 18.5,
+          "over33_3": 0,
+          "over50": 0
+        },
+        "mountLatencyMs": 212,
+        "traceBytes": 46934267
+      }
+    ],
+    "candidate": [
+      {
+        "mode": "closed",
+        "preset": "ammunition",
+        "start": 130,
+        "end": 134,
+        "commits": {
+          "HUD": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 144.2,
+                "p50": 0.7,
+                "p95": 2.7,
+                "max": 3.8
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          },
+          "Observation panel": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          },
+          "scene": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 121,
+                "total": 498.2,
+                "p50": 1.9,
+                "p95": 11.5,
+                "max": 15
+              },
+              "effects": {
+                "n": 121,
+                "total": 18.8,
+                "p50": 0.2,
+                "p95": 0.3,
+                "max": 0.3
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          }
+        },
+        "world": {
+          "other": {
+            "calls": 61,
+            "misses": 0,
+            "ms": 0
+          },
+          "hud": {
+            "calls": 242,
+            "misses": 121,
+            "ms": 33.39999973773956
+          },
+          "scene": {
+            "calls": 242,
+            "misses": 0,
+            "ms": 0
+          },
+          "camera": {
+            "calls": 120,
+            "misses": 0,
+            "ms": 0.2999999523162842
+          }
+        },
+        "browserWork": {
+          "UpdateLayoutTree": {
+            "events": 47,
+            "duration": {
+              "n": 47,
+              "total": 1.008,
+              "p50": 0.018,
+              "p95": 0.047,
+              "max": 0.061
+            }
+          },
+          "Layout": {
+            "events": 122,
+            "duration": {
+              "n": 122,
+              "total": 14.434,
+              "p50": 0.115,
+              "p95": 0.173,
+              "max": 0.2
+            }
+          },
+          "PrePaint": {
+            "events": 376,
+            "duration": {
+              "n": 376,
+              "total": 9.255,
+              "p50": 0.024,
+              "p95": 0.057,
+              "max": 0.099
+            }
+          },
+          "Paint": {
+            "events": 362,
+            "duration": {
+              "n": 362,
+              "total": 13.478,
+              "p50": 0.023,
+              "p95": 0.09,
+              "max": 0.125
+            }
+          },
+          "Layerize": {
+            "events": 244,
+            "duration": {
+              "n": 183,
+              "total": 3.631,
+              "p50": 0.022,
+              "p95": 0.053,
+              "max": 0.132
+            }
+          },
+          "Commit": {
+            "events": 494,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "ActivateLayerTree": {
+            "events": 244,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "CompositeLayers": {
+            "events": 0,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "DrawFrame": {
+            "events": 244,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          }
+        },
+        "metrics": {
+          "LayoutCount": 122,
+          "RecalcStyleCount": 47,
+          "LayoutDuration": 0.015040999999999999,
+          "RecalcStyleDuration": 0.0010069999999999996,
+          "ScriptDuration": 1.791017,
+          "TaskDuration": 1.91736
+        },
+        "counts": {},
+        "steps": 121,
+        "mutations": {
+          "actorTransform": 0,
+          "eventReached": 0,
+          "viewBox": 0,
+          "heading": 0,
+          "other": 0
+        },
+        "boundary": [],
+        "frames": {
+          "n": 240,
+          "total": 3999.9,
+          "p50": 16.7,
+          "p95": 18,
+          "max": 18.5,
+          "over33_3": 0,
+          "over50": 0
+        },
+        "mountLatencyMs": 129.39999997615814,
+        "traceBytes": 42193590
+      },
+      {
+        "mode": "map",
+        "preset": "support-convoy",
+        "start": 53,
+        "end": 57,
+        "commits": {
+          "HUD": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 159.6,
+                "p50": 0.8,
+                "p95": 3.5,
+                "max": 4.5
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 2,
+                "total": 5.7,
+                "p50": 2.3,
+                "p95": 3.4,
+                "max": 3.4
+              },
+              "effects": {
+                "n": 2,
+                "total": 7.7,
+                "p50": 0,
+                "p95": 7.7,
+                "max": 7.7
+              }
+            }
+          },
+          "Observation panel": {
+            "mount": {
+              "render": {
+                "n": 1,
+                "total": 3.4,
+                "p50": 3.4,
+                "p95": 3.4,
+                "max": 3.4
+              },
+              "effects": {
+                "n": 1,
+                "total": 7.7,
+                "p50": 7.7,
+                "p95": 7.7,
+                "max": 7.7
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 17.1,
+                "p50": 0.1,
+                "p95": 0.3,
+                "max": 0.7
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          },
+          "scene": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 121,
+                "total": 441.1,
+                "p50": 1.9,
+                "p95": 10.2,
+                "max": 11.9
+              },
+              "effects": {
+                "n": 121,
+                "total": 5.3,
+                "p50": 0,
+                "p95": 0.1,
+                "max": 0.2
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          }
+        },
+        "world": {
+          "other": {
+            "calls": 305,
+            "misses": 0,
+            "ms": 0
+          },
+          "hud": {
+            "calls": 242,
+            "misses": 121,
+            "ms": 31.09999930858612
+          },
+          "scene": {
+            "calls": 242,
+            "misses": 0,
+            "ms": 0
+          },
+          "camera": {
+            "calls": 120,
+            "misses": 0,
+            "ms": 0
+          }
+        },
+        "browserWork": {
+          "UpdateLayoutTree": {
+            "events": 125,
+            "duration": {
+              "n": 125,
+              "total": 4.03,
+              "p50": 0.029,
+              "p95": 0.048,
+              "max": 0.151
+            }
+          },
+          "Layout": {
+            "events": 122,
+            "duration": {
+              "n": 122,
+              "total": 18.246,
+              "p50": 0.145,
+              "p95": 0.211,
+              "max": 0.249
+            }
+          },
+          "PrePaint": {
+            "events": 379,
+            "duration": {
+              "n": 379,
+              "total": 12.136,
+              "p50": 0.024,
+              "p95": 0.084,
+              "max": 0.148
+            }
+          },
+          "Paint": {
+            "events": 368,
+            "duration": {
+              "n": 368,
+              "total": 13.981,
+              "p50": 0.023,
+              "p95": 0.098,
+              "max": 0.238
+            }
+          },
+          "Layerize": {
+            "events": 246,
+            "duration": {
+              "n": 188,
+              "total": 13.288,
+              "p50": 0.094,
+              "p95": 0.131,
+              "max": 0.266
+            }
+          },
+          "Commit": {
+            "events": 498,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "ActivateLayerTree": {
+            "events": 246,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "CompositeLayers": {
+            "events": 0,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "DrawFrame": {
+            "events": 246,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          }
+        },
+        "metrics": {
+          "LayoutCount": 125,
+          "RecalcStyleCount": 133,
+          "LayoutDuration": 0.02547300000000001,
+          "RecalcStyleDuration": 0.007073,
+          "ScriptDuration": 1.9220030000000001,
+          "TaskDuration": 2.118226999999999
+        },
+        "counts": {
+          "ObservationPanel": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "PanelClock": {
+            "before": 2,
+            "stable": 8,
+            "boundary": 0,
+            "after": 0
+          },
+          "ObservationMap": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "ChartNavigation": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveChart": {
+            "before": 2,
+            "stable": 242,
+            "boundary": 0,
+            "after": 0
+          },
+          "MapBase": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveMarker": {
+            "before": 10,
+            "stable": 484,
+            "boundary": 0,
+            "after": 0
+          },
+          "DestinationPins": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "MapRuler": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveMapKey": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "DestinationList": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          }
+        },
+        "steps": 121,
+        "mutations": {
+          "actorTransform": 242,
+          "eventReached": 0,
+          "viewBox": 0,
+          "heading": 4,
+          "other": 0
+        },
+        "boundary": [],
+        "frames": {
+          "n": 241,
+          "total": 4016.7,
+          "p50": 16.7,
+          "p95": 17.4,
+          "max": 18.5,
+          "over33_3": 0,
+          "over50": 0
+        },
+        "mountLatencyMs": 962.9000000953674,
+        "traceBytes": 39552852
+      },
+      {
+        "mode": "events",
+        "preset": "ammunition",
+        "start": 130,
+        "end": 134,
+        "commits": {
+          "HUD": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 146.2,
+                "p50": 0.7,
+                "p95": 2.7,
+                "max": 3.3
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 2,
+                "total": 5.2,
+                "p50": 2.2,
+                "p95": 3,
+                "max": 3
+              },
+              "effects": {
+                "n": 2,
+                "total": 1.5,
+                "p50": 0.1,
+                "p95": 1.4,
+                "max": 1.4
+              }
+            }
+          },
+          "Observation panel": {
+            "mount": {
+              "render": {
+                "n": 1,
+                "total": 2.1,
+                "p50": 2.1,
+                "p95": 2.1,
+                "max": 2.1
+              },
+              "effects": {
+                "n": 1,
+                "total": 1.4,
+                "p50": 1.4,
+                "p95": 1.4,
+                "max": 1.4
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 0.4,
+                "p50": 0,
+                "p95": 0,
+                "max": 0.2
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 1,
+                "total": 2.2,
+                "p50": 2.2,
+                "p95": 2.2,
+                "max": 2.2
+              },
+              "effects": {
+                "n": 1,
+                "total": 0.1,
+                "p50": 0.1,
+                "p95": 0.1,
+                "max": 0.1
+              }
+            }
+          },
+          "scene": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 121,
+                "total": 452.3,
+                "p50": 1.9,
+                "p95": 9.5,
+                "max": 10.6
+              },
+              "effects": {
+                "n": 121,
+                "total": 15.7,
+                "p50": 0.1,
+                "p95": 0.2,
+                "max": 0.3
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          }
+        },
+        "world": {
+          "other": {
+            "calls": 63,
+            "misses": 0,
+            "ms": 0
+          },
+          "hud": {
+            "calls": 242,
+            "misses": 121,
+            "ms": 30.399999737739563
+          },
+          "scene": {
+            "calls": 242,
+            "misses": 0,
+            "ms": 0
+          },
+          "camera": {
+            "calls": 120,
+            "misses": 0,
+            "ms": 0
+          }
+        },
+        "browserWork": {
+          "UpdateLayoutTree": {
+            "events": 47,
+            "duration": {
+              "n": 47,
+              "total": 1.012,
+              "p50": 0.018,
+              "p95": 0.051,
+              "max": 0.055
+            }
+          },
+          "Layout": {
+            "events": 122,
+            "duration": {
+              "n": 122,
+              "total": 15.619,
+              "p50": 0.123,
+              "p95": 0.195,
+              "max": 0.285
+            }
+          },
+          "PrePaint": {
+            "events": 376,
+            "duration": {
+              "n": 376,
+              "total": 9.355,
+              "p50": 0.023,
+              "p95": 0.062,
+              "max": 0.115
+            }
+          },
+          "Paint": {
+            "events": 367,
+            "duration": {
+              "n": 367,
+              "total": 14.912,
+              "p50": 0.024,
+              "p95": 0.1,
+              "max": 0.387
+            }
+          },
+          "Layerize": {
+            "events": 244,
+            "duration": {
+              "n": 198,
+              "total": 3.959,
+              "p50": 0.022,
+              "p95": 0.071,
+              "max": 0.107
+            }
+          },
+          "Commit": {
+            "events": 494,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "ActivateLayerTree": {
+            "events": 243,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "CompositeLayers": {
+            "events": 0,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "DrawFrame": {
+            "events": 244,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          }
+        },
+        "metrics": {
+          "LayoutCount": 125,
+          "RecalcStyleCount": 57,
+          "LayoutDuration": 0.019041000000000002,
+          "RecalcStyleDuration": 0.0027069999999999993,
+          "ScriptDuration": 1.7707379999999997,
+          "TaskDuration": 1.9166150000000002
+        },
+        "counts": {
+          "ObservationPanel": {
+            "before": 4,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "PanelClock": {
+            "before": 4,
+            "stable": 2,
+            "boundary": 2,
+            "after": 4
+          },
+          "ObservationMap": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "ChartNavigation": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveChart": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "MapBase": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveMarker": {
+            "before": 10,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "DestinationPins": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "MapRuler": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveMapKey": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "DestinationList": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "EventList": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 2,
+            "after": 2
+          },
+          "EventRow": {
+            "before": 102,
+            "stable": 0,
+            "boundary": 2,
+            "after": 2
+          }
+        },
+        "steps": 121,
+        "mutations": {
+          "actorTransform": 0,
+          "eventReached": 2,
+          "viewBox": 0,
+          "heading": 4,
+          "other": 2
+        },
+        "boundary": [
+          [33754.5, 132.03333333333322, true, "eventReached", "ammunition_storage_primary_detonation", "true"],
+          [34755, 133.03333333333316, true, "eventReached", "btr_01_disabled", "true"]
+        ],
+        "frames": {
+          "n": 240,
+          "total": 4000,
+          "p50": 16.7,
+          "p95": 17.4,
+          "max": 18.4,
+          "over33_3": 0,
+          "over50": 0
+        },
+        "mountLatencyMs": 211.5,
+        "traceBytes": 42857856
+      },
+      {
+        "mode": "zoom",
+        "preset": "support-convoy",
+        "start": 53,
+        "end": 57,
+        "commits": {
+          "HUD": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 114.4,
+                "p50": 0.7,
+                "p95": 2.5,
+                "max": 3.4
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 3,
+                "total": 4,
+                "p50": 0.7,
+                "p95": 2.6,
+                "max": 2.6
+              },
+              "effects": {
+                "n": 3,
+                "total": 1.2,
+                "p50": 0,
+                "p95": 1.2,
+                "max": 1.2
+              }
+            }
+          },
+          "Observation panel": {
+            "mount": {
+              "render": {
+                "n": 1,
+                "total": 2,
+                "p50": 2,
+                "p95": 2,
+                "max": 2
+              },
+              "effects": {
+                "n": 1,
+                "total": 1.2,
+                "p50": 1.2,
+                "p95": 1.2,
+                "max": 1.2
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 122,
+                "total": 10.6,
+                "p50": 0.1,
+                "p95": 0.2,
+                "max": 0.3
+              },
+              "effects": {
+                "n": 122,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 2,
+                "total": 1.4,
+                "p50": 0.7,
+                "p95": 0.7,
+                "max": 0.7
+              },
+              "effects": {
+                "n": 2,
+                "total": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0
+              }
+            }
+          },
+          "scene": {
+            "mount": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            },
+            "playback": {
+              "render": {
+                "n": 121,
+                "total": 351,
+                "p50": 1.8,
+                "p95": 8.8,
+                "max": 11.4
+              },
+              "effects": {
+                "n": 121,
+                "total": 4.8,
+                "p50": 0,
+                "p95": 0.1,
+                "max": 0.2
+              }
+            },
+            "interaction": {
+              "render": {
+                "n": 0,
+                "total": 0
+              },
+              "effects": {
+                "n": 0,
+                "total": 0
+              }
+            }
+          }
+        },
+        "world": {
+          "other": {
+            "calls": 305,
+            "misses": 0,
+            "ms": 0.10000002384185791
+          },
+          "hud": {
+            "calls": 242,
+            "misses": 121,
+            "ms": 28.40000021457672
+          },
+          "scene": {
+            "calls": 242,
+            "misses": 0,
+            "ms": 0.10000002384185791
+          },
+          "camera": {
+            "calls": 120,
+            "misses": 0,
+            "ms": 0
+          }
+        },
+        "browserWork": {
+          "UpdateLayoutTree": {
+            "events": 125,
+            "duration": {
+              "n": 125,
+              "total": 4.067,
+              "p50": 0.03,
+              "p95": 0.049,
+              "max": 0.176
+            }
+          },
+          "Layout": {
+            "events": 122,
+            "duration": {
+              "n": 122,
+              "total": 18.394,
+              "p50": 0.146,
+              "p95": 0.218,
+              "max": 0.244
+            }
+          },
+          "PrePaint": {
+            "events": 376,
+            "duration": {
+              "n": 375,
+              "total": 12.369,
+              "p50": 0.024,
+              "p95": 0.085,
+              "max": 0.133
+            }
+          },
+          "Paint": {
+            "events": 369,
+            "duration": {
+              "n": 369,
+              "total": 14.421,
+              "p50": 0.023,
+              "p95": 0.099,
+              "max": 0.205
+            }
+          },
+          "Layerize": {
+            "events": 244,
+            "duration": {
+              "n": 188,
+              "total": 12.912,
+              "p50": 0.093,
+              "p95": 0.126,
+              "max": 0.144
+            }
+          },
+          "Commit": {
+            "events": 494,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "ActivateLayerTree": {
+            "events": 243,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "CompositeLayers": {
+            "events": 0,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          },
+          "DrawFrame": {
+            "events": 244,
+            "duration": {
+              "n": 0,
+              "total": 0
+            }
+          }
+        },
+        "metrics": {
+          "LayoutCount": 126,
+          "RecalcStyleCount": 139,
+          "LayoutDuration": 0.020039,
+          "RecalcStyleDuration": 0.006024999999999999,
+          "ScriptDuration": 1.6108969999999996,
+          "TaskDuration": 1.7861429999999974
+        },
+        "counts": {
+          "ObservationPanel": {
+            "before": 6,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "PanelClock": {
+            "before": 6,
+            "stable": 8,
+            "boundary": 0,
+            "after": 0
+          },
+          "ObservationMap": {
+            "before": 6,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "ChartNavigation": {
+            "before": 6,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveChart": {
+            "before": 6,
+            "stable": 242,
+            "boundary": 0,
+            "after": 0
+          },
+          "MapBase": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveMarker": {
+            "before": 12,
+            "stable": 242,
+            "boundary": 0,
+            "after": 0
+          },
+          "DestinationPins": {
+            "before": 6,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "MapRuler": {
+            "before": 6,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "LiveMapKey": {
+            "before": 6,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          },
+          "DestinationList": {
+            "before": 2,
+            "stable": 0,
+            "boundary": 0,
+            "after": 0
+          }
+        },
+        "steps": 121,
+        "mutations": {
+          "actorTransform": 121,
+          "eventReached": 0,
+          "viewBox": 0,
+          "heading": 4,
+          "other": 0
+        },
+        "boundary": [],
+        "frames": {
+          "n": 240,
+          "total": 4000,
+          "p50": 16.7,
+          "p95": 17,
+          "max": 18.7,
+          "over33_3": 0,
+          "over50": 0
+        },
+        "mountLatencyMs": 246.79999995231628,
+        "traceBytes": 36596475
+      }
+    ]
+  }
+}

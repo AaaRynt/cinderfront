@@ -2,10 +2,11 @@ import { beforeAll, describe, expect, it } from 'vitest'
 
 import { LANDING_SITES } from '@/scene/world/landing/landingSiteData'
 import { deriveRuntimeWorldState } from '@/simulation/runtime'
-import { SIMULATION_EVENTS } from '@/simulation/timeline'
+import { getReachedSimulationEvents, SIMULATION_EVENTS } from '@/simulation/timeline'
 
-import { findObservationEvents, OBSERVATION_EVENTS, observationEventsById } from './eventLocations'
-import { liveMapMarkers, mapContains, MAP_DESTINATIONS, MAP_VIEW_BOX, poseXZ, projectMap } from './mapPositions'
+import { findObservationEvents, OBSERVATION_EVENTS, observationEventsById, reachedObservationEventCount } from './eventLocations'
+import { liveMapMarkers, mapContains, MAP_DESTINATIONS, poseXZ, projectMap } from './mapPositions'
+import { frameMapEvent, MAP_OVERVIEW, mapRuler, mapViewBox, mapViewContains, mapViewHeight, mapViewWidth, normalizedMapPoint, panMap, zoomMap } from './mapViewport'
 
 beforeAll(() => {
   deriveRuntimeWorldState(0)
@@ -19,7 +20,7 @@ beforeAll(() => {
 
 describe('north-up observation chart', () => {
   it('uses the technical map frame with equal ten-metre units', () => {
-    expect(MAP_VIEW_BOX).toBe('100 80 1400 1000')
+    expect(mapViewBox(MAP_OVERVIEW)).toBe('100 80 1400 1000')
     expect(projectMap([-7000, 5000])).toEqual([100, 80])
     expect(projectMap([7000, -5000])).toEqual([1500, 1080])
     expect(projectMap([-4800, -2700])).toEqual([320, 850])
@@ -70,6 +71,41 @@ describe('north-up observation chart', () => {
     expect(markers.find(({ id }) => id === 'wasp')).toMatchObject({ position: [7010, 30], presence: 'outside', status: 'Outside map' })
     expect(markers.find(({ id }) => id === 'molniya')).toMatchObject({ presence: 'departed', status: 'Departed' })
   })
+
+  it('zooms on both axes, clamps panning and keeps the ruler proportional', () => {
+    const view = zoomMap(MAP_OVERVIEW, 2)
+    expect(mapViewBox(view)).toBe('450 330 700 500')
+    expect(normalizedMapPoint(view, [800, 580])).toEqual([0.5, 0.5])
+    expect(mapViewWidth(view) / mapViewHeight(view)).toBe(1.4)
+    expect(panMap(view, -1600, -1200)).toEqual({ x: 100, y: 80, zoom: 2 })
+    const edge = panMap(view, 1600, 1200)
+    expect(edge).toEqual({ x: 800, y: 580, zoom: 2 })
+    expect(panMap(edge, 10, 10)).toBe(edge)
+    expect(mapViewContains(edge, 1220, 850)).toBe(true)
+    expect(mapViewContains(edge, 790, 850)).toBe(false)
+    expect(zoomMap(edge, 12).zoom).toBe(4)
+    expect(zoomMap(edge, 0)).toBe(MAP_OVERVIEW)
+    for (const zoom of [1, 2, 3.25, 4]) {
+      const sized = zoomMap(view, zoom)
+      const { meters, percent } = mapRuler(sized)
+      expect((percent / 100) * mapViewWidth(sized) * 10).toBeCloseTo(meters, 8)
+    }
+  })
+
+  it('frames historical positions and region edges inside the authored extent', () => {
+    const point = { kind: 'point', position: [-545, 2050] } as const
+    const view = frameMapEvent(point)
+    expect(view.zoom).toBe(3)
+    for (const coordinate of normalizedMapPoint(view, projectMap(point.position))) expect(coordinate).toBeCloseTo(0.5, 10)
+    const region = observationEventsById.get('ammunition_cookoff_begin')?.place?.anchor?.(116)
+    expect(region?.kind).toBe('region')
+    if (region?.kind !== 'region' || !('outline' in region.region)) throw new Error('Expected the ammunition compound outline')
+    const regional = frameMapEvent(region)
+    expect(regional.zoom).toBeGreaterThan(1)
+    expect(region.region.outline.every((xz) => mapViewContains(regional, ...projectMap(xz)))).toBe(true)
+    expect(frameMapEvent({ kind: 'point', position: [7200, 0] })).toBe(MAP_OVERVIEW)
+    expect(frameMapEvent()).toBe(MAP_OVERVIEW)
+  })
 })
 
 describe('authored event entries', () => {
@@ -81,6 +117,11 @@ describe('authored event entries', () => {
     expect(findObservationEvents(' fuel 92 ').map(({ event }) => event.id)).toEqual(['fuel_storage_cascade'])
     expect(findObservationEvents('')).toBe(OBSERVATION_EVENTS)
     expect(findObservationEvents('nothing here')).toEqual([])
+  })
+
+  it('matches reach counts at every boundary, including ties and backward seeks', () => {
+    const samples = [7200, ...SIMULATION_EVENTS.flatMap(({ atSeconds }) => [atSeconds + 0.001, atSeconds - 0.001, atSeconds]).reverse()]
+    for (const time of samples) expect(reachedObservationEventCount(time)).toBe(getReachedSimulationEvents(time).length)
   })
 
   it('resolves historical impact points, area events and location-free previews', () => {

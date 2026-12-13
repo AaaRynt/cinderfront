@@ -445,3 +445,9 @@ Matched fuel and ammunition takes preserve Stage 11A arrival timing and stereo d
 Added a map of Ash Harbor with ten camera destinations and live positions for Wasp, Molniya, the support convoy and both landing groups. All 51 authored events are searchable. The timeline opens the current event, and an event preview pauses at its original time with the corresponding camera and historical map location where available.
 
 The native walkthrough covers the fuel and ammunition previews, both LAV unloadings and a return to the guide. Screenshots show the desktop, short and narrow layouts. The uninterrupted guide reached T+190 with the same 11 cues and 31 blast arrivals as Stage 11B. All 17 matched views preserve render submissions. The 99 focused tests passed, and a full run with a longer test deadline passed 868 tests with the six inherited manifest-hash failures. [Stage 12A acceptance and walkthrough](STAGE12A_ACCEPTANCE.md)
+
+## Stage 12B — Observation Panel Performance and Map Zoom (2026-12-13)
+
+Added regional chart navigation from 1× to 4× with drag, keyboard and touch-accessible controls. **Show on map** frames historical locations and **Fit map** restores the overview. The clock, event rows and live markers now update at their own display cadence.
+
+In repeated native timing, all candidate panes reached 18.1 ms frame P95 or less. The convoy trace reduced panel render P95 from 1.9 to 0.3 ms. The uninterrupted guide matched all 11 cues and 31 arrivals through T+190. All 103 focused tests passed, and the default full suite passed 872 tests with the six inherited manifest-hash failures. [Stage 12B acceptance and walkthrough](STAGE12B_ACCEPTANCE.md)

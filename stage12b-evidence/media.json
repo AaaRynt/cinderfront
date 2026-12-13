@@ -1,0 +1,254 @@
+{
+  "walkthrough": {
+    "file": "walkthrough.mp4",
+    "capturedFrames": 1369,
+    "encodedFrames": 704,
+    "seconds": 23.466667,
+    "synchronizationMaxVideoSnapMs": 78.894,
+    "viewport": [1280, 720],
+    "fps": 30,
+    "recordedVolume": 0.72,
+    "audioSampleRate": 48000,
+    "bytes": 2159616,
+    "sha256": "b91f4bc269671f6ca220fd39634edcb808d72bb617b7dc4c283ba9febdba71be",
+    "steps": {
+      "starting observation": {
+        "time": 51.2,
+        "playing": false,
+        "speed": 1,
+        "reset": 1,
+        "preset": "support-convoy",
+        "request": 1,
+        "guided": null,
+        "wall": 6731.399999976158,
+        "view": null,
+        "videoAtSeconds": 0.001
+      },
+      "opened full map": {
+        "time": 51.2,
+        "playing": false,
+        "speed": 1,
+        "reset": 1,
+        "preset": "support-convoy",
+        "request": 1,
+        "guided": null,
+        "wall": 7564.399999976158,
+        "view": "100 80 1400 1000",
+        "videoAtSeconds": 0.834
+      },
+      "regional zoom": {
+        "time": 51.2,
+        "playing": false,
+        "speed": 1,
+        "reset": 1,
+        "preset": "support-convoy",
+        "request": 1,
+        "guided": null,
+        "wall": 8237.299999952316,
+        "view": "450 330 700 500",
+        "videoAtSeconds": 1.507
+      },
+      "panned to Harbor and Service courtyard": {
+        "time": 51.2,
+        "playing": false,
+        "speed": 1,
+        "reset": 1,
+        "preset": "support-convoy",
+        "request": 1,
+        "guided": null,
+        "wall": 8918.200000047684,
+        "view": "128.0001365827008 110.00281396948353 700 500",
+        "videoAtSeconds": 2.187
+      },
+      "fit returns to overview": {
+        "time": 51.2,
+        "playing": false,
+        "speed": 1,
+        "reset": 1,
+        "preset": "support-convoy",
+        "request": 1,
+        "guided": null,
+        "wall": 9838.799999952316,
+        "view": "100 80 1400 1000",
+        "videoAtSeconds": 3.108
+      },
+      "Inspection bay map cut": {
+        "time": 51.733333333333306,
+        "playing": true,
+        "speed": 1,
+        "reset": 1,
+        "preset": "inspection-bay",
+        "request": 2,
+        "guided": null,
+        "wall": 10408,
+        "view": "100 80 1400 1000",
+        "videoAtSeconds": 3.677
+      },
+      "fuel preview": {
+        "time": 92,
+        "playing": false,
+        "speed": 1,
+        "reset": 2,
+        "preset": "fuel-shock",
+        "request": 3,
+        "guided": null,
+        "wall": 13445.899999976158,
+        "view": null,
+        "videoAtSeconds": 6.715
+      },
+      "framed historical fuel pin": {
+        "time": 92,
+        "playing": false,
+        "speed": 1,
+        "reset": 2,
+        "preset": "fuel-shock",
+        "request": 3,
+        "guided": null,
+        "wall": 13611.700000047684,
+        "view": "512.1666666666666 208.33333333333334 466.6666666666667 333.3333333333333",
+        "videoAtSeconds": 6.881
+      },
+      "fuel wave after preview": {
+        "time": 94.4333333333332,
+        "playing": true,
+        "speed": 1,
+        "reset": 2,
+        "preset": "fuel-shock",
+        "request": 3,
+        "guided": null,
+        "wall": 16971.299999952316,
+        "view": "512.1666666666666 208.33333333333334 466.6666666666667 333.3333333333333",
+        "videoAtSeconds": 10.24
+      },
+      "late ammunition preview": {
+        "time": 132,
+        "playing": false,
+        "speed": 1,
+        "reset": 3,
+        "preset": "ammunition",
+        "request": 4,
+        "guided": null,
+        "wall": 17072.5,
+        "view": null,
+        "videoAtSeconds": 10.342
+      },
+      "back to cook-off entry": {
+        "time": 116,
+        "playing": false,
+        "speed": 1,
+        "reset": 4,
+        "preset": "ammunition",
+        "request": 5,
+        "guided": null,
+        "wall": 19662.600000023842,
+        "view": null,
+        "videoAtSeconds": 12.932
+      },
+      "west LAV preview": {
+        "time": 160,
+        "playing": false,
+        "speed": 1,
+        "reset": 5,
+        "preset": "lav-west",
+        "request": 6,
+        "guided": null,
+        "wall": 20452.100000023842,
+        "view": null,
+        "videoAtSeconds": 13.721
+      },
+      "east LAV preview": {
+        "time": 166,
+        "playing": false,
+        "speed": 1,
+        "reset": 6,
+        "preset": "lav-east",
+        "request": 7,
+        "guided": null,
+        "wall": 21239,
+        "view": null,
+        "videoAtSeconds": 14.508
+      },
+      "phase complete with same camera": {
+        "time": 180,
+        "playing": false,
+        "speed": 1,
+        "reset": 7,
+        "preset": "lav-east",
+        "request": 7,
+        "guided": null,
+        "wall": 22016.600000023842,
+        "view": null,
+        "videoAtSeconds": 15.286
+      },
+      "guided aftermath": {
+        "time": 185.4999999999997,
+        "playing": true,
+        "speed": 1,
+        "reset": 7,
+        "preset": "lcac-east",
+        "request": 8,
+        "guided": 173,
+        "wall": 28386.399999976158,
+        "view": null,
+        "videoAtSeconds": 21.656
+      },
+      "late aftermath map": {
+        "time": 7200,
+        "playing": false,
+        "speed": 1,
+        "reset": 8,
+        "preset": "fuel-storage",
+        "request": 9,
+        "guided": null,
+        "wall": 29373.899999976158,
+        "view": "100 80 1400 1000",
+        "videoAtSeconds": 22.643
+      }
+    },
+    "finalNativeState": {
+      "time": 7200,
+      "playing": false,
+      "speed": 1,
+      "reset": 8,
+      "preset": "fuel-storage",
+      "request": 9,
+      "guided": null,
+      "wall": 30230.5,
+      "view": "100 80 1400 1000"
+    }
+  },
+  "stills": {
+    "desktop-overview.png": {
+      "bytes": 488575,
+      "sha256": "30740d0f9c12182bbeedc52aded5e289d1a91a4114ee481603f9a1954d46a98e"
+    },
+    "harbor-regional.png": {
+      "bytes": 469736,
+      "sha256": "daa5ba1934a4cad0b9b660cc0c298bc61b6dd017e322936c685a383b5443e068"
+    },
+    "historical-fuel.png": {
+      "bytes": 468489,
+      "sha256": "8dde8a1868c9c65f3ff4459a172d669191c38037e3d750166877c48ed2f43a22"
+    },
+    "landing-approaches.png": {
+      "bytes": 573585,
+      "sha256": "17791947d3b93f97be402d53e7fa1931d7bb66456f42c8dd7a9bc98d03e6e2a1"
+    },
+    "short-viewport.png": {
+      "bytes": 233624,
+      "sha256": "15992bfb902398b9eb8393fb14420a57732bf496d77ad425f5d091b10f2e7e76"
+    },
+    "narrow-touch.png": {
+      "bytes": 104808,
+      "sha256": "e5de0870ccec4618101f003867b255a08d9126e52338adb826b14449de9a85ce"
+    },
+    "320px-overview.png": {
+      "bytes": 92241,
+      "sha256": "aa21cadd45a880c867584f76ec6fddf37fb92a7acfb659d51ac68663476ec7eb"
+    },
+    "late-aftermath.png": {
+      "bytes": 574679,
+      "sha256": "be9dfc9ba506588ff6c963d97e630d16f9be8f5555f8c12754843313bc454c1d"
+    }
+  }
+}

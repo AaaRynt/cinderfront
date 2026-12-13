@@ -138,7 +138,6 @@ function SimulationInterface() {
       relativeTime={world.relativeTimeLabel}
       speed={speed}
       time={time}
-      world={world}
     />
   )
 }

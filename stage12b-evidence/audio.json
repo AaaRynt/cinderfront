@@ -1,0 +1,254 @@
+{
+  "settings": {
+    "master": 0.72,
+    "nativeSampleRate": 48000,
+    "speed": 1
+  },
+  "catalogEntries": 36,
+  "matched": {
+    "fuel-100m": {
+      "referenceOverview": {
+        "eye": [-641.6389978134513, 69.64555518921551, 2050],
+        "target": [-545, 43.9375, 2050],
+        "preset": "fuel-shock",
+        "observationRange": [91.2, 98.4],
+        "arrival": {
+          "time": 92.29154519041373,
+          "pan": -1.906767056523346e-16,
+          "distance": 99.99999999999996,
+          "cutoff": 6831.635100293931,
+          "gain": 0.6152327065902158
+        },
+        "dispatchAtObservation": 92.29999999999994,
+        "attacks": ["central-bund-spill-ignition", "fuel_storage_cascade", "tank-04-shell-flashover"],
+        "attackRmsDbfs": -17.332,
+        "attackStereoLeftMinusRightDb": 0.019,
+        "fullPeakDbfs": -9.809,
+        "fullRmsDbfs": -27.851,
+        "loopStemRmsReferredToMasterDbfs": -44.603,
+        "attackWithoutLoopStemRmsDbfs": -17.288,
+        "loopStemFit": {
+          "delaySamples": 288,
+          "gain": 1.0171088376912683,
+          "beforeAttackCorrelation": 0.9738827245731053
+        },
+        "graphBuffers": 29,
+        "graphContextCount": 1,
+        "continuousIds": ["attacker_f35_02", "fire:central-bund-hero-cascade", "fire:central-bund-pool-fire-2", "fire:tank-05-direct-hit", "fire:tank-05-feed-line-rupture", "wind"]
+      },
+      "candidateRegional": {
+        "eye": [-641.6389978134513, 69.64555518921551, 2050],
+        "target": [-545, 43.9375, 2050],
+        "preset": "fuel-shock",
+        "observationRange": [91.2, 98.4],
+        "arrival": {
+          "time": 92.29154519041373,
+          "pan": -1.906767056523346e-16,
+          "distance": 99.99999999999996,
+          "cutoff": 6831.635100293931,
+          "gain": 0.6152327065902158
+        },
+        "dispatchAtObservation": 92.29999999999994,
+        "attacks": ["central-bund-spill-ignition", "fuel_storage_cascade", "tank-04-shell-flashover"],
+        "attackRmsDbfs": -17.327,
+        "attackStereoLeftMinusRightDb": 0.011,
+        "fullPeakDbfs": -9.806,
+        "fullRmsDbfs": -27.851,
+        "loopStemRmsReferredToMasterDbfs": -44.538,
+        "attackWithoutLoopStemRmsDbfs": -17.283,
+        "loopStemFit": {
+          "delaySamples": 288,
+          "gain": 1.0247927631257052,
+          "beforeAttackCorrelation": 0.9742950120548846
+        },
+        "graphBuffers": 29,
+        "graphContextCount": 1,
+        "continuousIds": ["attacker_f35_02", "fire:central-bund-hero-cascade", "fire:central-bund-pool-fire-2", "fire:tank-05-direct-hit", "fire:tank-05-feed-line-rupture", "wind"]
+      },
+      "mixedAttackAlignment": {
+        "sampleLag": 0,
+        "correlation": 0.999969
+      },
+      "attackAlignmentAfterLoopStemRemoval": {
+        "sampleLag": 0,
+        "correlation": 0.99997
+      }
+    },
+    "fuel-1000m": {
+      "referenceOverview": {
+        "eye": [-1511.389978134513, 301.01805189215514, 2050],
+        "target": [-545, 43.9375, 2050],
+        "preset": "fuel-shock",
+        "observationRange": [91.2, 99],
+        "arrival": {
+          "time": 94.91545189619043,
+          "pan": -1.906767056523346e-16,
+          "distance": 999.9999999999998,
+          "cutoff": 2144.982076455245,
+          "gain": 0.13193991884489142
+        },
+        "dispatchAtObservation": 94.93333333333312,
+        "attacks": ["central-bund-spill-ignition", "fuel_storage_cascade", "tank-04-shell-flashover"],
+        "attackRmsDbfs": -29.312,
+        "attackStereoLeftMinusRightDb": 0.297,
+        "fullPeakDbfs": -19.63,
+        "fullRmsDbfs": -36.267,
+        "loopStemRmsReferredToMasterDbfs": -38.172,
+        "attackWithoutLoopStemRmsDbfs": -30.122,
+        "loopStemFit": {
+          "delaySamples": 288,
+          "gain": 1.0248924899975653,
+          "beforeAttackCorrelation": 0.9999999999992438
+        },
+        "graphBuffers": 29,
+        "graphContextCount": 1,
+        "continuousIds": ["wind"]
+      },
+      "candidateRegional": {
+        "eye": [-1511.389978134513, 301.01805189215514, 2050],
+        "target": [-545, 43.9375, 2050],
+        "preset": "fuel-shock",
+        "observationRange": [91.2, 99],
+        "arrival": {
+          "time": 94.91545189619043,
+          "pan": -1.906767056523346e-16,
+          "distance": 999.9999999999998,
+          "cutoff": 2144.982076455245,
+          "gain": 0.13193991884489142
+        },
+        "dispatchAtObservation": 94.93333333333312,
+        "attacks": ["central-bund-spill-ignition", "fuel_storage_cascade", "tank-04-shell-flashover"],
+        "attackRmsDbfs": -29.314,
+        "attackStereoLeftMinusRightDb": 0.296,
+        "fullPeakDbfs": -19.001,
+        "fullRmsDbfs": -36.262,
+        "loopStemRmsReferredToMasterDbfs": -38.18,
+        "attackWithoutLoopStemRmsDbfs": -30.122,
+        "loopStemFit": {
+          "delaySamples": 288,
+          "gain": 1.0248925398562247,
+          "beforeAttackCorrelation": 0.9999999999992426
+        },
+        "graphBuffers": 29,
+        "graphContextCount": 1,
+        "continuousIds": ["wind"]
+      },
+      "mixedAttackAlignment": {
+        "sampleLag": 0,
+        "correlation": 1.0
+      },
+      "attackAlignmentAfterLoopStemRemoval": {
+        "sampleLag": 0,
+        "correlation": 1.0
+      }
+    },
+    "ammo": {
+      "referenceOverview": {
+        "eye": [1648, 278, 1483],
+        "target": [1780, 48, 2080],
+        "preset": "ammunition",
+        "observationRange": [115.2, 140],
+        "arrival": {
+          "time": 133.51774764259554,
+          "pan": 0.67438907737721,
+          "distance": 520.5874408651737,
+          "cutoff": 3342.2419245385845,
+          "gain": 0.2295047918899316
+        },
+        "dispatchAtObservation": 133.5333333333323,
+        "attacks": [
+          "tank-02-vent-flashover",
+          "ammo-cookoff-02",
+          "ammo-cookoff-01",
+          "ammo-cookoff-03",
+          "ammo-cookoff-04",
+          "ammo-cookoff-06",
+          "ammo-cookoff-05",
+          "ammo-cookoff-07",
+          "ammo-cookoff-08",
+          "ammo-cookoff-09",
+          "rescue_route_secondary_hit",
+          "talwar_second_hit",
+          "ammunition_storage_primary_detonation",
+          "pantsir_02_destroyed",
+          "btr_01_disabled",
+          "ammo-afterburst-1"
+        ],
+        "attackRmsDbfs": -27.38,
+        "attackStereoLeftMinusRightDb": -8.818,
+        "fullPeakDbfs": -14.289,
+        "fullRmsDbfs": -38.461,
+        "loopStemRmsReferredToMasterDbfs": -37.167,
+        "attackWithoutLoopStemRmsDbfs": -27.716,
+        "loopStemFit": {
+          "delaySamples": 288,
+          "gain": 1.024949299773975,
+          "beforeAttackCorrelation": 0.999991665599339
+        },
+        "graphBuffers": 29,
+        "graphContextCount": 1,
+        "continuousIds": ["wind"]
+      },
+      "candidateRegional": {
+        "eye": [1648, 278, 1483],
+        "target": [1780, 48, 2080],
+        "preset": "ammunition",
+        "observationRange": [115.2, 140],
+        "arrival": {
+          "time": 133.51774764259554,
+          "pan": 0.67438907737721,
+          "distance": 520.5874408651737,
+          "cutoff": 3342.2419245385845,
+          "gain": 0.2295047918899316
+        },
+        "dispatchAtObservation": 133.5333333333323,
+        "attacks": [
+          "tank-02-vent-flashover",
+          "ammo-cookoff-02",
+          "ammo-cookoff-01",
+          "ammo-cookoff-03",
+          "ammo-cookoff-04",
+          "ammo-cookoff-06",
+          "ammo-cookoff-05",
+          "ammo-cookoff-07",
+          "ammo-cookoff-08",
+          "ammo-cookoff-09",
+          "rescue_route_secondary_hit",
+          "talwar_second_hit",
+          "ammunition_storage_primary_detonation",
+          "pantsir_02_destroyed",
+          "btr_01_disabled",
+          "ammo-afterburst-1"
+        ],
+        "attackRmsDbfs": -27.38,
+        "attackStereoLeftMinusRightDb": -8.816,
+        "fullPeakDbfs": -14.289,
+        "fullRmsDbfs": -38.454,
+        "loopStemRmsReferredToMasterDbfs": -37.162,
+        "attackWithoutLoopStemRmsDbfs": -27.716,
+        "loopStemFit": {
+          "delaySamples": 288,
+          "gain": 1.025075091011708,
+          "beforeAttackCorrelation": 0.9999915161996175
+        },
+        "graphBuffers": 29,
+        "graphContextCount": 1,
+        "continuousIds": ["wind"]
+      },
+      "mixedAttackAlignment": {
+        "sampleLag": 0,
+        "correlation": 1.0
+      },
+      "attackAlignmentAfterLoopStemRemoval": {
+        "sampleLag": 0,
+        "correlation": 1.0
+      }
+    }
+  },
+  "analysis": "The full captures and level measurements use the native post-master signal. To compare the blast waveform, the separately recorded continuous stem is aligned and scaled using a 73 ms pre-attack window, then subtracted from the master for the correlation measurement.",
+  "nativePreview": {
+    "observationTime": 92,
+    "digitalSilenceWindowAfterSeek": [0.2, 0.55],
+    "maxAbsoluteAmplitude": 0.0
+  }
+}
